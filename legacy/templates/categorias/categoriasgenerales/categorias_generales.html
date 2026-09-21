@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías de Belleza</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/categorias/categoriasgenerales/categoria_general.css') }}">
+     <script src="{{ url_for('static', filename='js/categorias/categoriasgenerales.js') }}"></script>
+</head>
+
+<body>
+<!-- Sección de Categorías -->
+<section class="seccion-categorias">
+    <div class="contenedor-categorias">
+        
+        <a href="{{ url_for('main.categoria_maquillaje') }}" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_1_categoria.png') }}" alt="Maquillaje">
+            </div>
+            <span class="nombre-categoria">Maquillaje</span>
+        </a>
+
+        <a href="#" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_2_categoria.png') }}" alt="Cuidado Facial">
+            </div>
+            <span class="nombre-categoria">Cuidado Facial</span>
+        </a>
+
+        <a href="#" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_3_categoria.png') }}" alt="Cabello">
+            </div>
+            <span class="nombre-categoria">Cabello</span>
+        </a>
+
+        <a href="#" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_4_categoria.png') }}" alt="Accesorios">
+            </div>
+            <span class="nombre-categoria">Accesorios</span>
+        </a>
+
+        <a href="#" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_5_categoria.png') }}" alt="Fragancias">
+            </div>
+            <span class="nombre-categoria">Fragancias</span>
+        </a>
+
+        <a href="#" class="tarjeta-categoria">
+            <div class="circulo-imagen">
+                <img src="{{ url_for('static', filename='img/categorias/maquillaje/categorias_generales/imagen_6_categoria.png') }}" alt="Cuidado Corporal">
+            </div>
+            <span class="nombre-categoria">Cuidado Corporal</span>
+        </a>
+
+    </div>
+</section>
+<br>
+<br>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/paso-2.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-pestaña.png') }}">
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito-chekout.css') }}">
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito.css') }}">
+    <script src="{{ url_for('static', filename='js/carrito/paso2.js') }}"></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar__inner">
+            <span class="logo">Nubia<span class="logo__dot">.</span></span>
+            <div class="topbar__secure">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" stroke="currentColor"
+                        stroke-width="1.6" stroke-linejoin="round" /></svg>
+                Compra 100% segura
+            </div>
+        </div>
+    </header>
+     <nav class="aruma-pasos" aria-label="Progreso de la compra">
+        <ol class="aruma-pasos__lista">
+            <li class="aruma-pasos__paso aruma-pasos__paso--activo" data-paso="carrito">
+                <span class="aruma-pasos__icono">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <span class="aruma-pasos__etiqueta">Carrito</span>
+            </li>
+            <li class="aruma-pasos__paso" data-paso="datos">
+                <span class="aruma-pasos__icono">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M5 20c1.2-3.8 4.2-5.8 7-5.8s5.8 2 7 5.8" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" /></svg>
+                </span>
+                <span class="aruma-pasos__etiqueta">Datos</span>
+            </li>
+            <li class="aruma-pasos__paso" data-paso="envio">
+                <span class="aruma-pasos__icono">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                        <path d="M14 10h4l3 3v3h-7v-6z" stroke="currentColor" stroke-width="1.7"
+                            stroke-linejoin="round" />
+                        <circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="17.5" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5" /></svg>
+                </span>
+                <span class="aruma-pasos__etiqueta">Envío</span>
+            </li>
+            <li class="aruma-pasos__paso" data-paso="pago">
+                <span class="aruma-pasos__icono">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M3 10.5h18" stroke="currentColor" stroke-width="1.7" /></svg>
+                </span>
+                <span class="aruma-pasos__etiqueta">Pago</span>
+            </li>
+        </ol>
+        <div class="aruma-pasos__linea"><span class="aruma-pasos__linea-activa" style="width: 0%"></span></div>
+    </nav>
+
+    <main class="checkout">
+
+        <!-- Barra de progreso superior (solo mobile) -->
+        <div class="progress-mobile" aria-hidden="true">
+            <div class="progress-mobile__fill" id="progressFill"></div>
+        </div>
+
+        <div class="checkout__grid">
+
+            <!-- ================= COLUMNA IZQUIERDA: PASOS ================= -->
+            <section class="steps" id="steps">
+
+                <!-- Riel de progreso vertical -->
+                <div class="steps__rail" aria-hidden="true">
+                    <div class="steps__rail-fill" id="railFill"></div>
+                </div>
+
+                <!-- ---------- PASO 1 ---------- -->
+                <article class="step is-active" data-step="1" id="step-1">
+                    <button type="button" class="step__header" data-toggle="1">
+                        <span class="step__badge"><span class="step__num">1</span><svg class="step__check"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" /></svg></span>
+                        <span class="step__title-wrap">
+                            <span class="step__title">Datos personales y de facturación</span>
+                            <span class="step__summary" id="summary-1"></span>
+                        </span>
+                        <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" /></svg>
+                    </button>
+
+                    <div class="step__panel" id="panel-1">
+                        <div class="step__panel-inner">
+                            <p class="step__hint">Solicitamos únicamente la información esencial para la finalización de
+                                la compra.</p>
+
+                            <form id="form-1" novalidate>
+                                <div class="field">
+                                    <label for="correo">Correo</label>
+                                    <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com"
+                                        required>
+                                    <span class="field__error"></span>
+                                </div>
+
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="nombre">Nombre</label>
+                                        <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apellidos">Apellidos</label>
+                                        <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos"
+                                            required>
+                                        <span class="field__error"></span>
+                                    </div>
+                                </div>
+
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="tipo_doc">Tipo de Documento</label>
+                                        <select id="tipo_doc" name="tipo_doc" required>
+                                            <option value="" disabled selected>Seleccionar</option>
+                                            <option value="DNI">DNI</option>
+                                            <option value="CE">Carné de Extranjería</option>
+                                            <option value="PASAPORTE">Pasaporte</option>
+                                        </select>
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="num_doc">Documento de Identidad</label>
+                                        <input type="text" id="num_doc" name="num_doc" placeholder="N.° de documento"
+                                            required>
+                                        <span class="field__error"></span>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <label for="telefono">Teléfono / Whatsapp</label>
+                                    <input type="tel" id="telefono" name="telefono" placeholder="+51 936 597 426"
+                                        required>
+                                    <span class="field__error"></span>
+                                </div>
+
+                                <div class="field">
+                                    <label>Comprobante de pago</label>
+                                    <div class="pill-toggle" id="comprobante">
+                                        <label class="pill-option is-selected">
+                                            <input type="radio" name="comprobante" value="boleta" checked>
+                                            <span class="pill-option__radio"></span>
+                                            Boleta
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <path d="M6 3h9l3 3v15H6V3Z" stroke="currentColor" stroke-width="1.5"
+                                                    stroke-linejoin="round" />
+                                                <path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.5"
+                                                    stroke-linecap="round" /></svg>
+                                        </label>
+                                        <label class="pill-option">
+                                            <input type="radio" name="comprobante" value="factura">
+                                            <span class="pill-option__radio"></span>
+                                            Factura
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                                <path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="1.5"
+                                                    stroke-linejoin="round" />
+                                                <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.5"
+                                                    stroke-linecap="round" /></svg>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="field-row field-row--factura" id="camposFactura" hidden>
+                                    <div class="field">
+                                        <label for="ruc">RUC</label>
+                                        <input type="text" id="ruc" name="ruc" placeholder="20123456789">
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="razon_social">Razón Social</label>
+                                        <input type="text" id="razon_social" name="razon_social"
+                                            placeholder="Nombre de la empresa">
+                                        <span class="field__error"></span>
+                                    </div>
+                                </div>
+
+                                <label class="checkbox">
+                                    <input type="checkbox" id="guardar_datos" name="guardar_datos">
+                                    <span class="checkbox__box"></span>
+                                    Permito guardar mis datos de forma segura para mis siguientes pedidos.
+                                </label>
+
+                                <button type="submit" class="btn-continuar">Continuar</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ---------- PASO 2 ---------- -->
+                <article class="step" data-step="2" id="step-2">
+                    <button type="button" class="step__header" data-toggle="2" disabled>
+                        <span class="step__badge"><span class="step__num">2</span><svg class="step__check"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" /></svg></span>
+                        <span class="step__title-wrap">
+                            <span class="step__title">Domicilio y entrega</span>
+                            <span class="step__summary" id="summary-2"></span>
+                        </span>
+                        <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" /></svg>
+                    </button>
+
+                    <div class="step__panel" id="panel-2">
+                        <div class="step__panel-inner">
+
+                            <div class="field">
+                                <label>Tipo de entrega</label>
+                                <div class="pill-toggle" id="entrega">
+                                    <label class="pill-option is-selected">
+                                        <input type="radio" name="tipo_entrega" value="delivery" checked>
+                                        <span class="pill-option__radio"></span>
+                                        Delivery
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                            <path d="M3 7h11v9H3V7Zm11 3h4l3 3v3h-7v-6Z" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linejoin="round" />
+                                            <circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5" />
+                                            <circle cx="17.5" cy="18" r="1.6" stroke="currentColor"
+                                                stroke-width="1.5" /></svg>
+                                    </label>
+                                    <label class="pill-option">
+                                        <input type="radio" name="tipo_entrega" value="recojo">
+                                        <span class="pill-option__radio"></span>
+                                        Recojo en tienda
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 9v11h16V9M2 9l2-5h16l2 5M2 9h20" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linejoin="round" /></svg>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <form id="form-2" novalidate>
+                                <div class="field" id="campoDireccion">
+                                    <label for="direccion">Dirección</label>
+                                    <input type="text" id="direccion" name="direccion"
+                                        placeholder="Av. Ejemplo 123, Dpto. 4B" required>
+                                    <span class="field__error"></span>
+                                </div>
+
+                                <div class="field-row" id="campoUbicacion">
+                                    <div class="field">
+                                        <label for="distrito">Distrito</label>
+                                        <select id="distrito" name="distrito" required>
+                                            <option value="" disabled selected>Seleccionar</option>
+                                            <option>Miraflores</option>
+                                            <option>San Isidro</option>
+                                            <option>Surco</option>
+                                            <option>Barranco</option>
+                                            <option>La Molina</option>
+                                            <option>Otro</option>
+                                        </select>
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="referencia">Referencia</label>
+                                        <input type="text" id="referencia" name="referencia"
+                                            placeholder="Cerca a / entre calles">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-continuar">Continuar</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ---------- PASO 3 ---------- -->
+                <article class="step" data-step="3" id="step-3">
+                    <button type="button" class="step__header" data-toggle="3" disabled>
+                        <span class="step__badge"><span class="step__num">3</span><svg class="step__check"
+                                viewBox="0 0 24 24" fill="none">
+                                <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round" /></svg></span>
+                        <span class="step__title-wrap">
+                            <span class="step__title">Pago</span>
+                            <span class="step__summary" id="summary-3"></span>
+                        </span>
+                        <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" /></svg>
+                    </button>
+
+                    <div class="step__panel" id="panel-3">
+                        <div class="step__panel-inner">
+
+                            <div class="field">
+                                <label>Método de pago</label>
+                                <div class="pill-toggle pill-toggle--3" id="metodoPago">
+                                    <label class="pill-option is-selected">
+                                        <input type="radio" name="metodo_pago" value="tarjeta" checked>
+                                        <span class="pill-option__radio"></span>
+                                        Tarjeta
+                                    </label>
+                                    <label class="pill-option">
+                                        <input type="radio" name="metodo_pago" value="yape_plin">
+                                        <span class="pill-option__radio"></span>
+                                        Yape / Plin
+                                    </label>
+                                    <label class="pill-option">
+                                        <input type="radio" name="metodo_pago" value="contraentrega">
+                                        <span class="pill-option__radio"></span>
+                                        Contraentrega
+                                    </label>
+                                </div>
+                            </div>
+
+                            <form id="form-3" novalidate>
+                                <div id="pagoTarjeta">
+                                    <div class="field">
+                                        <label for="num_tarjeta">Número de tarjeta</label>
+                                        <input type="text" id="num_tarjeta" name="num_tarjeta"
+                                            placeholder="0000 0000 0000 0000" maxlength="19">
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field">
+                                        <label for="nombre_tarjeta">Nombre en la tarjeta</label>
+                                        <input type="text" id="nombre_tarjeta" name="nombre_tarjeta"
+                                            placeholder="Como figura en la tarjeta">
+                                        <span class="field__error"></span>
+                                    </div>
+                                    <div class="field-row">
+                                        <div class="field">
+                                            <label for="vencimiento">Vencimiento</label>
+                                            <input type="text" id="vencimiento" name="vencimiento" placeholder="MM/AA"
+                                                maxlength="5">
+                                            <span class="field__error"></span>
+                                        </div>
+                                        <div class="field">
+                                            <label for="cvv">CVV</label>
+                                            <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4">
+                                            <span class="field__error"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="pagoAlterno" class="pago-alterno" hidden>
+                                    <p></p>
+                                </div>
+
+                                <button type="submit" class="btn-continuar btn-finalizar">Finalizar compra</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= COLUMNA DERECHA: RESUMEN ================= -->
+            <aside class="cart" id="cart">
+                <h2 class="cart__title">Resumen de la compra</h2>
+
+                <div class="cart__items">
+                    {% for item, prod in resumen.productos %}
+                    <div class="cart__item">
+                        <img src="{{ url_for('static', filename='img/productos/' + prod.imagen) }}"
+                            alt="{{ prod.nombre }}">
+                        <div class="cart__item-info">
+                            <p class="cart__item-name">{{ prod.nombre }}</p>
+                            <p class="cart__item-price">S/ {{ '%.2f'|format(prod.precio_venta) }} (Cant:
+                                {{ item.cantidad }})</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="cart__totals">
+                    <div class="cart__row"><span>Subtotal</span><span>S/ {{ '%.2f'|format(resumen.subtotal) }}</span>
+                    </div>
+                    <div class="cart__row cart__row--descuento"><span>Descuento</span><span>-S/
+                            {{ '%.2f'|format(resumen.descuento) }}</span></div>
+                    <div class="cart__row"><span>Gastos de envío</span><span id="envioTexto">S/
+                            {{ '%.2f'|format(resumen.envio) }}</span></div>
+                    <div class="cart__row cart__row--total"><span>Total</span><span id="totalTexto">S/
+                            {{ '%.2f'|format(resumen.total) }}</span></div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+
+
+    <div class="toast" id="toast"></div>
+
+</body>
+
+</html>

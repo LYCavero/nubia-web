@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Boleta de Venta Electrónica - NUBIA</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/boleta.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-pestaña.png') }}">
+</head>
+<body>
+
+  <div class="boleta">
+
+      <img style="width: 200px; height: auto;justify-content: center;" src="{{ url_for('static', filename='img/logo.png') }}" alt="Accesorios">
+
+    <div class="empresa">
+    
+      <p>TIENDAS NUBIA S.A.C.</p>
+      <p>R.U.C. 20600657888</p>
+      <p>AV. JAVIER PRADO ESTE NRO. 6210 INT. 1201 - LOS OLIVOS - LIMA - LIMA</p>
+    </div>
+
+<div class="titulo">
+      <p><strong>BOLETA DE VENTA ELECTRONICA</strong></p>
+      <p><strong>B108 - {{ "ARM-%08d" | format(orden.id_orden) }}</strong></p>
+    </div>
+
+    <div class="datos">
+      <div class="fila"><span>Fecha Emisión</span><span>: {{ orden.fecha_orden.strftime('%d/%m/%Y') if orden.fecha_orden else '' }}</span></div>
+      <div class="fila"><span>Hora</span><span>: {{ orden.fecha_orden.strftime('%H:%M:%S') if orden.fecha_orden else '' }}</span></div>
+      <div class="fila"><span>Tda. N°</span><span>: 108</span></div>
+      <div class="fila"><span>Reg. N°</span><span>: 108-2</span></div>
+      <div class="fila"><span>Cajero</span><span>: Josmel Crisostomo</span></div>
+      <div class="fila"><span>Cliente</span><span>: {{ orden.usuario.nombre if orden.usuario else 'CLIENTE VARIO' }}</span></div>
+      <div class="fila"><span>N° Doc.</span><span>: {{ orden.usuario.num_doc if orden.usuario and orden.usuario.num_doc else '-' }}</span></div>
+    </div>
+
+    <div class="linea"></div>
+
+   <table class="productos">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>CANT.</th>
+          <th>P. UNIT.</th>
+          <th>DSCTO</th>
+          <th>P. C/D</th>
+          <th>TOTAL</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in orden.detalles %}
+        <tr>
+          <td>{{ item.producto.sku }}</td>
+          <td>{{ "%.2f" | format(item.cantidad) }}</td>
+          <td>{{ "%.2f" | format(item.precio_unitario) }}</td>
+          <td>0.00</td>
+          <td>{{ "%.2f" | format(item.precio_unitario) }}</td>
+          <td>{{ "%.2f" | format(item.cantidad * item.precio_unitario) }}</td>
+        </tr>
+        <tr class="descripcion">
+          <td colspan="6">{{ item.producto.nombre }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="linea"></div>
+
+    <div class="totales">
+      <div class="fila"><span>OP. GRAVADA</span><span>S/ {{ "%.2f" | format(orden.subtotal) }}</span></div>
+      <div class="fila"><span>OP. GRATUITAS</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>OP. EXONERADA</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>OP. INAFECTA</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>TOT. DSCTO</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>I.S.C.</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>ICBPER</span><span>S/ 0.00</span></div>
+      <div class="fila"><span>I.G.V. 18.00%</span><span>S/ {{ "%.2f" | format(orden.impuesto) }}</span></div>
+      <div class="fila total-final"><span>IMPORTE TOTAL</span><span>S/ {{ "%.2f" | format(orden.total) }}</span></div>
+    </div>
+   
+
+    <div class="linea"></div>
+
+    <p class="literal">Son: {{ "%.2f" | format(orden.total) }} SOLES</p>
+
+    <div class="linea doble"></div>
+
+    <div class="qr-wrap">
+      <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NUBIA-B108-00074681" alt="Código QR">
+    </div>
+
+    <p class="nota">
+      Por disposición de la SUNAT se deberá presentar el ticket de venta para
+      cambios y devoluciones (el cambio se generará a través del mismo canal
+      de compra tienda física o vía nubia.pe), el producto deberá estar en buen
+      estado, con empaque y sellos y/o etiquetas originales. Tiene 7 días para
+      generar el cambio desde la fecha de compra. Los artículos en liquidación
+      y/o accesorios personales, son artículos de venta final, no podrán ser
+      cambiados o devueltos.
+    </p>
+
+    <p class="subtitulo">Servicio Técnico</p>
+    <p class="nota">
+      Los productos eléctricos deberán pasar por una revisión técnica, la
+      duración de dicha revisión será estipulada por la marca representante del
+      producto y se verá directamente con el proveedor (se debe presentar
+      comprobante de venta y esquela de garantía).
+    </p>
+
+    <p class="nota">
+      Tiendas Nubia S.A.C. no se responsabiliza por la demora o procesos que
+      se ejecuten con las entidades bancarias con tarjetas débito, crédito o
+      similares.
+    </p>
+
+    <p class="nota pie">
+      Autorizado mediante Resolución de Intendencia SUNAT.
+      Representación impresa de Boleta de Venta Electrónica.
+    </p>
+
+  </div>
+
+  <button class="btn-imprimir no-print" onclick="window.print()">Imprimir boleta</button>
+
+</body>
+</html>

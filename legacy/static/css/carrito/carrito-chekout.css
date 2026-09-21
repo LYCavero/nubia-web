@@ -1,0 +1,108 @@
+/* ===========================================================
+   Aruma · Tokens de diseño
+   Paleta e identidad tomadas de la marca Aruma (rosa/magenta)
+   =========================================================== */
+
+:root {
+  /* Color */
+  --aruma-rosa: #EC0C7C;
+  --aruma-rosa-oscuro: #C10A66;
+  --aruma-rosa-claro: #FDE7F3;
+  --aruma-rosa-humo: #FFF3F9;
+  --aruma-negro: #17161A;
+  --aruma-gris-900: #2B2A31;
+  --aruma-gris-600: #6E6C78;
+  --aruma-gris-400: #A7A5B0;
+  --aruma-gris-200: #E7E5EC;
+  --aruma-gris-100: #F4F3F7;
+  --aruma-blanco: #FFFFFF;
+  --aruma-verde: #17A567;
+  --aruma-fondo-pagina: #FAFAFC;
+
+  /* Tipografía */
+  --fuente-display: 'Poppins', 'Segoe UI', sans-serif;
+  --fuente-texto: 'Inter', 'Segoe UI', sans-serif;
+
+  /* Forma */
+  --radio-sm: 8px;
+  --radio-md: 14px;
+  --radio-lg: 22px;
+  --radio-pastilla: 999px;
+
+  /* Sombra */
+  --sombra-tarjeta: 0 2px 4px rgba(23, 22, 26, 0.04), 0 12px 28px -12px rgba(23, 22, 26, 0.10);
+  --sombra-flotante: 0 18px 40px -14px rgba(236, 12, 124, 0.35);
+
+  /* Movimiento */
+  --curva-suave: cubic-bezier(.22, 1, .36, 1);
+  --duracion-rapida: 160ms;
+  --duracion-media: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.aruma-cuerpo {
+  margin: 0;
+  background: var(--aruma-fondo-pagina);
+  color: var(--aruma-negro);
+  font-family: var(--fuente-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Encabezado compartido entre carrito y éxito */
+.aruma-encabezado {
+  background: var(--aruma-blanco);
+  border-bottom: 1px solid var(--aruma-gris-200);
+}
+
+.aruma-encabezado__contenido {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aruma-logotipo {
+  font-family: var(--fuente-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: var(--aruma-rosa);
+  text-decoration: none;
+}
+
+.aruma-sitio-seguro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aruma-negro);
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+
+.aruma-sitio-seguro__icono { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Foco visible accesible en toda la app */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--aruma-rosa);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

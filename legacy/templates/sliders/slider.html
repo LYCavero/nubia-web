@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo más vendido | Slider de productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sliders/slider-1.css') }}">
+    <script src="{{ url_for('static', filename='js/slider-productos.js') }}"></script>
+</head>
+
+<body>
+
+    <main class="pagina">
+        <section class="slider-seccion" aria-label="Lo más vendido">
+
+            <div class="slider-encabezado">
+                <h2 class="slider-titulo">Lo más vendido</h2>
+                <a href="#" class="slider-vertodos">Ver todos</a>
+            </div>
+
+            <div class="slider-contenedor">
+
+                <button class="slider-flecha slider-flecha--izq" id="flechaIzq" aria-label="Ver productos anteriores">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+
+                <div class="slider-viewport" id="sliderViewport">
+                    <ul class="slider-pista" id="sliderPista">
+                        {% for p in productos %}
+                        <li class="tarjeta" data-id="{{ p.id }}">
+                           
+                            <a href="{{ url_for('main.detalle_producto', producto_id=p.id) }}" class="tarjeta-enlace">
+                                <div class="tarjeta-imagen-wrap">
+                                    {% if p.etiqueta %}
+                                    <span class="tarjeta-etiqueta">{{ p.etiqueta }}</span>
+                                    {% endif %}
+                                    <button class="tarjeta-favorito" aria-label="Agregar a favoritos" type="button"
+                                        onclick="event.preventDefault();">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                            stroke="currentColor" stroke-width="1.8">
+                                            <path
+                                                d="M12 21s-7.5-4.6-10-9.1C.6 8.8 2 5 5.6 4.2c2-.4 4 .5 5.1 2.2 1.1-1.7 3.1-2.6 5.1-2.2C19.4 5 20.8 8.8 19.4 11.9 16.9 16.4 12 21 12 21z" />
+                                        </svg>
+                                    </button>
+                                    <img src="{{ url_for('static', filename='img/productos/' + p.imagen) }}"
+                                        alt="{{ p.nombre }}" loading="lazy">
+                                </div>
+
+                                <div class="tarjeta-info">
+                                    <p class="tarjeta-marca">{{ p.marca }}</p>
+                                    <p class="tarjeta-nombre">{{ p.nombre }}</p>
+
+                                    <div class="tarjeta-precios">
+                                        <span class="precio-actual">S/ {{ "%.2f"|format(p.precio) }}</span>
+                                        {% if p.precio_anterior %}
+                                        <span class="precio-anterior">S/ {{ "%.2f"|format(p.precio_anterior) }}</span>
+                                        <span class="precio-descuento">-{{ p.descuento }}%</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- El botón de agregar al carrito se queda fuera del enlace principal para evitar conflictos de clics -->
+                            <div style="padding: 0 15px 15px 15px;">
+                                <button class="btn-agregar" type="button" data-id="{{ p.id }}">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <button class="slider-flecha slider-flecha--der" id="flechaDer" aria-label="Ver más productos">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="slider-puntos" id="sliderPuntos" aria-hidden="true"></div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+
+</body>
+
+</html>

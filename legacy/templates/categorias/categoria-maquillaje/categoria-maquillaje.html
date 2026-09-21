@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nubia | Maquillajes</title>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/categorias/categorias-maquillaje/categorias-maquillaje.css') }}">
+    <script src="{{ url_for('static', filename='js/categorias/categorias/maquillaje.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-pestaña.png') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+
+<body>
+    <div class="barra-anuncio">✨ Envío gratis desde S/99 · Hasta 6 cuotas sin intereses · Únete a Magenta Points ✨</div>
+
+    <header class="encabezado">
+        <nav class="contenedor-nav">
+            <a href="#inicio"
+                class="logo-aruma"><span>n</span><span>u</span><span>b</span><span>i</span><span>a</span></a>
+
+            <div class="buscador">
+                <input type="text" placeholder="Buscar producto">
+                <div class="iconos-buscador">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="7" width="18" height="13" rx="2" />
+                        <path d="M8 7l1.5-3h5L16 7" />
+                        <circle cx="12" cy="13.5" r="3.5" /></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="2" width="6" height="12" rx="3" />
+                        <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+                        <line x1="12" y1="18" x2="12" y2="22" /></svg>
+                    <div class="icono-lupa">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <circle cx="11" cy="11" r="7" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acciones-nav">
+                <a href="{{ url_for('main.login') }}" class="accion-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
+                    <span class="texto"><span>Hola,</span><span class="destacado">inicia sesión</span></span>
+                </a>
+
+                <a href="#tienda" class="accion-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M3 9l1-5h16l1 5" />
+                        <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9" />
+                        <path d="M9 20v-6h6v6" /></svg>
+                    <span class="texto"><span>Encuentra</span><span class="destacado">tu tienda</span></span>
+                </a>
+
+                <a href="#puntos" class="magenta-points">
+                    <span class="magenta">magenta</span><span class="points">points</span>
+                </a>
+
+                <a href="#" id="btnAbrirCarrito" class="icono-carrito">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+                    <span class="contador" id="cart-count">0</span>
+                </a>
+
+                <div class="icono-menu-movil" id="iconoMenuMovil">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </nav>
+
+
+        {% include 'carrito/carrito_lateral.html' %}
+
+
+
+        <ul class="menu-principal" id="menuPrincipal">
+            <li><a href="#categorias">Belleza coreana</a></li>
+            <li><a href="#destacado">Nuestra esencia</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#puntos">Magenta Points</a></li>
+            <li><a href="#testimonios">Comunidad</a></li>
+        </ul>
+    </header>
+
+    <section class="hero_maquillaje">
+        <div class="hero__texto">
+            <img style="height: 100%;"
+                src="{{ url_for('static', filename='img/categorias/maquillaje/nubia_colecction.png') }}"
+                alt="Banner Maquillaje">
+        </div>
+
+    </section>
+
+    <div class="contenedor">
+
+        <nav class="migas" aria-label="breadcrumb">
+            <a href="/">Home</a><span>/</span><span>Maquillaje</span>
+        </nav>
+
+        <div class="encabezado-pagina">
+            <h2 class="titulo-pagina">Maquillaje</h2>
+            <div class="orden">
+                <label for="orden-select">Ordenar por</label>
+                <select id="orden-select">
+                    <option value="relevancia">Relevancia</option>
+                    <option value="precio_asc">Menor precio</option>
+                    <option value="precio_desc">Mayor precio</option>
+                    <option value="descuento">Mayor descuento</option>
+                </select>
+            </div>
+        </div>
+        <p class="resultados-contador"><span id="contador-resultados">{{ total }}</span> resultados</p>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="sidebar__cabecera">
+                    <h3>Filtrar por</h3>
+                    <button id="btn-limpiar" class="link-tenue">Limpiar todo</button>
+                </div>
+
+                <div id="lista-categorias" class="acordeon">
+                    {% for cat in categorias %}
+                    <div class="acordeon__item" data-cat-id="{{ cat.id }}">
+                        <button class="acordeon__cabecera" type="button">
+                            <span>{{ cat.nombre }}</span>
+                            <svg class="acordeon__flecha" viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acordeon__contenido">
+                            <ul class="lista-opciones">
+                                {% for opcion in cat.opciones %}
+                                <li>
+                                    <label>
+                                        <input type="checkbox" class="chk-filtro" data-cat="{{ cat.id }}"
+                                            value="{{ opcion }}">
+                                        <span>{{ opcion }}</span>
+                                    </label>
+                                    <button class="btn-quitar-opcion" title="Eliminar esta opción"
+                                        data-cat="{{ cat.id }}" data-opcion="{{ opcion }}">&times;</button>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            <form class="form-agregar-opcion" data-cat="{{ cat.id }}">
+                                <input type="text" placeholder="Agregar opción…" class="input-nueva-opcion"
+                                    maxlength="40">
+                                <button type="submit" class="btn-agregar-opcion" title="Agregar opción">+</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <form id="form-nueva-categoria" class="form-nueva-categoria">
+                    <input type="text" id="input-nueva-categoria" placeholder="+ Nueva categoría…" maxlength="40">
+                </form>
+            </aside>
+            <main class="contenido">
+                <div id="grilla-productos" class="grilla-productos">
+                    {% for p in productos %}
+                    <article class="tarjeta" data-marca="{{ p.marca }}" data-precio="{{ p.precio }}">
+                        <div class="tarjeta__imagen" style="--color-producto: {{ p.color }};">
+                            {% if p.etiqueta %}<span class="tarjeta__etiqueta">{{ p.etiqueta }}</span>{% endif %}
+                            <button class="tarjeta__favorito" aria-label="Agregar a favoritos">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 21s-7.5-4.6-10-9.2C.4 8.3 2 4.5 5.7 4.5c2 0 3.4 1 4.3 2.3.9-1.3 2.3-2.3 4.3-2.3 3.7 0 5.3 3.8 3.7 7.3C19.5 16.4 12 21 12 21z" />
+                                </svg>
+                            </button>
+                            <div class="tarjeta__icono icono-{{ p.icono }}"></div>
+                        </div>
+                        <div class="tarjeta__imagen">
+                            <img src="{{ url_for('static', filename='img/productos/' + p.imagen) }}"
+                                alt="{{ p.nombre }}" loading="lazy">
+                        </div>
+
+                        <div class="tarjeta__info">
+                          <p class="tarjeta__marca">
+    {% if p.id_marca == 4 %} Maybelline
+    {% elif p.id_marca == 5 %} Petrizzio
+    {% elif p.id_marca == 6 %} Sheglam
+    {% else %} Nivea
+    {% endif %}
+</p>
+                            <p class="tarjeta__nombre">{{ p.nombre }}</p>
+                            <div class="tarjeta__precios">
+                                <span class="precio-actual">S/ {{ "%.2f"|format(p.precio_venta) }}</span>
+                                {% if p.precio_anterior %}
+                                <span class="precio-anterior">S/ {{ "%.2f"|format(p.precio_anterior) }}</span>
+                                <span class="precio-descuento">-{{ p.descuento }}%</span>
+                                {% endif %}
+                            </div>
+                            <button class="btn-anadir">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="9" cy="21" r="1" />
+                                    <circle cx="19" cy="21" r="1" />
+                                    <path d="M2 2h3l2.6 12.6a2 2 0 0 0 2 1.4h8.8a2 2 0 0 0 2-1.6L22 6H6" /></svg>
+                                Añadir
+                            </button>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                <p id="sin-resultados" class="sin-resultados oculto">No encontramos productos con esos filtros. Prueba
+                    quitando alguno.</p>
+            </main>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

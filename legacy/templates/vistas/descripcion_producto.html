@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nubia | Maquillaje, Skincare, Cabello y Fragancias - {{ producto.nombre }}</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/vistas/vista_producto.css') }}">
+      <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-pestaña.png') }}">
+      
+         <link rel="stylesheet" href="{{ url_for('static', filename='css/inicio.css') }}">
+          <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+
+<body>
+     <div class="barra-anuncio">✨ Envío gratis desde S/99 · Hasta 6 cuotas sin intereses · Únete a Magenta Points ✨</div>
+<header class="encabezado">
+  <nav class="contenedor-nav">
+    <a href="#inicio" class="logo-aruma"><span>n</span><span>u</span><span>b</span><span>i</span><span>a</span></a>
+    
+    <div class="buscador">
+      <input type="text" placeholder="Buscar producto">
+      <div class="iconos-buscador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7l1.5-3h5L16 7" />
+          <circle cx="12" cy="13.5" r="3.5" /></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="2" width="6" height="12" rx="3" />
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+          <line x1="12" y1="18" x2="12" y2="22" /></svg>
+        <div class="icono-lupa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="acciones-nav">
+      <a href="{{ url_for('main.login') }}" class="accion-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
+        <span class="texto"><span>Hola,</span><span class="destacado">inicia sesión</span></span>
+      </a>
+
+      <a href="#tienda" class="accion-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l1-5h16l1 5" />
+          <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9" />
+          <path d="M9 20v-6h6v6" /></svg>
+        <span class="texto"><span>Encuentra</span><span class="destacado">tu tienda</span></span>
+      </a>
+
+      <a href="#puntos" class="magenta-points">
+        <span class="magenta">magenta</span><span class="points">points</span>
+      </a>
+
+      <a href="#" id="btnAbrirCarrito" class="icono-carrito">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" /></svg>
+                    <span class="contador" id="cart-count">0</span>
+                </a>
+
+      <div class="icono-menu-movil" id="iconoMenuMovil">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+  </nav>
+{% include 'carrito/carrito_lateral.html' %}
+  <ul class="menu-principal" id="menuPrincipal">
+    <li><a href="#categorias">Belleza coreana</a></li>
+    <li><a href="#destacado">Nuestra esencia</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#puntos">Magenta Points</a></li>
+    <li><a href="#testimonios">Comunidad</a></li>
+  </ul>
+</header>
+    <nav class="ruta-navegacion" aria-label="Ruta de navegación">
+        <a href="{{ url_for('main.inicio') }}">Home</a>
+        <span class="separador">/</span>
+        <a href="#">Cuidado del cabello</a>
+        <span class="separador">/</span>
+        <a href="#">Limpieza y tratamiento</a>
+        <span class="separador">/</span>
+        <a href="#">Acondicionador</a>
+        <span class="separador">/</span>
+        <span class="ruta-actual">{{ producto.nombre }}</span>
+    </nav>
+
+    <main class="contenedor-producto">
+
+        <section class="galeria-producto">
+      <div class="marco-imagen" style="position: relative; display: flex; justify-content: center; align-items: center;">
+        
+        <!-- Imagen dinámica limpia -->
+        <img class="imagen-producto-raster" src="{{ url_for('static', filename='img/productos/' + producto.imagen) }}" alt="{{ producto.nombre }}" style="max-width: 100%; height: auto; display: block;">
+        
+        <!-- Insignia viral opcional -->
+        <div class="insignia-viral" style="position: absolute; top: 15px; right: 15px;">
+          <span class="insignia-texto">Viral en</span>
+          <svg class="insignia-icono" viewBox="0 0 24 24" fill="white" width="20" height="20">
+            <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+        <section class="informacion-producto">
+
+            <!-- Marca dinámica -->
+            <p class="marca">{{ producto.marca.nombre }}</p>
+
+            <!-- Título dinámico -->
+            <h1 class="titulo-producto">{{ producto.nombre }}</h1>
+
+            <!-- Referencia o SKU dinámico -->
+            <p class="referencia">Ref /: {{ producto.sku }}</p>
+
+            <!-- Precio dinámico -->
+          <p class="precio">S/ {{ producto.precio_venta }}</p>
+
+            <form action="{{ url_for('main.agregar_carrito', producto_id=producto.id_producto) }}" method="POST">
+                <div class="fila-compra">
+                    <div class="selector-cantidad">
+                        <button type="button" class="boton-cantidad" aria-label="Disminuir cantidad">-</button>
+                        <span class="valor-cantidad">1</span>
+                        <button type="button" class="boton-cantidad" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                    <button type="submit" class="boton-comprar">Comprar ahora</button>
+                </div>
+            </form>
+
+            <div class="fila-stock">
+                <div class="texto-stock">
+                    <svg class="icono-caja" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+                        <path d="M3 8v8l9 5 9-5V8" />
+                        <path d="M12 13v8" />
+                    </svg>
+                    <span>Consulta disponibilidad de stock en nuestras tiendas físicas</span>
+                </div>
+                <a href="#" class="enlace-consultar">Consultar Stock</a>
+            </div>
+
+            <div class="franja-cuotas">
+                <span>Hasta 6 cuotas sin intereses <sup>*</sup> Aplican TyC</span>
+                <div class="logos-bancos">
+                    <span class="logo-banco">&gt;BCP&gt;</span>
+                    <span class="logo-banco">Diners Club</span>
+                    <span class="logo-banco">BBVA</span>
+                    <span class="logo-banco">Interbank</span>
+                </div>
+            </div>
+
+            <div class="tarjetas-beneficios">
+                <div class="tarjeta-beneficio">
+                    <svg class="icono-beneficio" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <path d="M4 8l8-5 8 5v11a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1V8z" />
+                    </svg>
+                    <div>
+                        <p class="titulo-beneficio">Retiro en tienda</p>
+                        <p class="descripcion-beneficio">Compra online y retira en tienda ¡Gratis!</p>
+                    </div>
+                </div>
+                <div class="tarjeta-beneficio">
+                    <svg class="icono-beneficio" viewBox="0 0 24 24" width="26" height="26" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <path d="M3 7h11v9H3z" />
+                        <path d="M14 10h4l3 3v3h-7z" />
+                        <circle cx="7" cy="18" r="1.6" />
+                        <circle cx="17.5" cy="18" r="1.6" />
+                    </svg>
+                    <div>
+                        <p class="titulo-beneficio">Delivery 24 hrs</p>
+                        <p class="descripcion-beneficio">¡Gratis! Para compras mayores a S/99</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-descripcion">
+                <button class="encabezado-descripcion" aria-expanded="true">
+                    <span>Descripción</span>
+                    <svg class="icono-flecha" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M6 15l6-6 6 6" />
+                    </svg>
+                </button>
+                <!-- Descripción detallada dinámica de la base de datos -->
+                <p class="texto-descripcion">{{ producto.descripcion }}</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

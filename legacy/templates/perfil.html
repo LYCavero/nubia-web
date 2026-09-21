@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - ArumaLink</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 600px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0px 4px 12px rgba(0,0,0,0.1);">
+        <h2>Mi Perfil de Usuario</h2>
+        <hr>
+        <p><strong>Nombre de Usuario:</strong> {{ session.get('nombre_usuario') }}</p>
+        <p><strong>ID de Usuario:</strong> {{ session.get('usuario_id') }}</p>
+        
+        <br>
+        <a href="{{ url_for('main.index') }}" style="display: inline-block; padding: 10px 15px; background: #e91e63; color: #fff; text-decoration: none; border-radius: 5px;">Volver al Inicio</a>
+        <a href="{{ url_for('main.logout') }}" style="display: inline-block; padding: 10px 15px; background: #ccc; color: #333; text-decoration: none; border-radius: 5px; margin-left: 10px;">Cerrar Sesión</a>
+    </div>
+</body>
+</html>
