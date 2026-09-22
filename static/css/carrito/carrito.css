@@ -1,0 +1,596 @@
+/* ===========================================================
+   Aruma · Vista de carrito / checkout
+   =========================================================== */
+
+/* --- Barra de pasos ------------------------------------------------- */
+.aruma-pasos {
+  max-width: 720px;
+  margin: 36px auto 8px;
+  padding: 0 24px;
+  position: relative;
+}
+
+.aruma-pasos__lista {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.aruma-pasos__paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--aruma-gris-400);
+}
+
+.aruma-pasos__icono {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--aruma-blanco);
+  border: 2px solid var(--aruma-gris-200);
+  transition: all var(--duracion-media) var(--curva-suave);
+}
+
+.aruma-pasos__icono svg { width: 20px; height: 20px; }
+
+.aruma-pasos__paso--activo .aruma-pasos__icono {
+  background: var(--aruma-rosa);
+  border-color: var(--aruma-rosa);
+  color: var(--aruma-blanco);
+  box-shadow: 0 0 0 6px var(--aruma-rosa-claro);
+  animation: aruma-pulso-paso 2.2s ease-in-out infinite;
+}
+
+.aruma-pasos__paso--activo { color: var(--aruma-negro); }
+
+.aruma-pasos__etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.aruma-pasos__linea {
+  position: absolute;
+  top: 22px;
+  left: 46px;
+  right: 46px;
+  height: 2px;
+  background: var(--aruma-gris-200);
+  z-index: 1;
+}
+
+.aruma-pasos__linea-activa {
+  display: block;
+  height: 100%;
+  background: var(--aruma-rosa);
+  transition: width var(--duracion-media) var(--curva-suave);
+}
+
+@keyframes aruma-pulso-paso {
+  0%, 100% { box-shadow: 0 0 0 6px var(--aruma-rosa-claro); }
+  50% { box-shadow: 0 0 0 9px var(--aruma-rosa-claro); }
+}
+
+/* --- Layout principal ------------------------------------------------ */
+.aruma-principal {
+  max-width: 1180px;
+  margin: 28px auto 80px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* --- Tarjeta de productos --------------------------------------------- */
+.aruma-tarjeta-productos {
+  background: var(--aruma-blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-tarjeta);
+  padding: 8px 28px 20px;
+  animation: aruma-aparecer-arriba var(--duracion-media) var(--curva-suave) both;
+}
+
+.aruma-tarjeta-productos__cabecera {
+  display: grid;
+  grid-template-columns: 1fr 160px 120px 44px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--aruma-gris-200);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--aruma-gris-600);
+}
+
+.aruma-tarjeta-productos__col-cantidad { text-align: center; }
+.aruma-tarjeta-productos__col-precio { text-align: right; padding-right: 44px; }
+
+.aruma-lista-productos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.aruma-fila-producto {
+  display: grid;
+  grid-template-columns: 1fr 160px 120px 44px;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--aruma-gris-100);
+  transition: opacity var(--duracion-media) var(--curva-suave), transform var(--duracion-media) var(--curva-suave), max-height var(--duracion-media) var(--curva-suave), padding var(--duracion-media) var(--curva-suave);
+  animation: aruma-aparecer-fila 420ms var(--curva-suave) both;
+}
+
+.aruma-fila-producto:last-child { border-bottom: none; }
+
+.aruma-fila-producto--saliendo {
+  opacity: 0;
+  transform: translateX(24px) scale(0.98);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+@keyframes aruma-aparecer-fila {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aruma-fila-producto__info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.aruma-miniatura {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radio-md);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--color-miniatura) 18%, white);
+  color: var(--color-miniatura);
+  transition: transform var(--duracion-rapida) var(--curva-suave);
+}
+
+.aruma-miniatura svg { width: 28px; height: 28px; }
+
+.aruma-fila-producto:hover .aruma-miniatura { transform: scale(1.06) rotate(-2deg); }
+
+.aruma-fila-producto__nombre {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--aruma-negro);
+}
+
+/* Selector de cantidad +/- */
+.aruma-selector-cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px solid var(--aruma-gris-200);
+  border-radius: var(--radio-pastilla);
+  width: fit-content;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.aruma-selector-cantidad__boton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--aruma-negro);
+  cursor: pointer;
+  transition: background var(--duracion-rapida) ease, color var(--duracion-rapida) ease;
+}
+
+.aruma-selector-cantidad__boton:hover { background: var(--aruma-rosa-claro); color: var(--aruma-rosa-oscuro); }
+.aruma-selector-cantidad__boton:active { transform: scale(0.92); }
+
+.aruma-selector-cantidad__valor {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.aruma-selector-cantidad__valor--rebote { animation: aruma-rebote-cantidad 320ms var(--curva-suave); }
+
+@keyframes aruma-rebote-cantidad {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); color: var(--aruma-rosa); }
+  100% { transform: scale(1); }
+}
+
+.aruma-fila-producto__precio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding-right: 44px;
+}
+
+.aruma-precio-anterior {
+  font-size: 12px;
+  color: var(--aruma-gris-400);
+  text-decoration: line-through;
+}
+
+.aruma-precio-actual {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--aruma-negro);
+}
+
+.aruma-boton-eliminar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--aruma-gris-400);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background var(--duracion-rapida) ease, color var(--duracion-rapida) ease, transform var(--duracion-rapida) ease;
+}
+
+.aruma-boton-eliminar svg { width: 18px; height: 18px; }
+
+.aruma-boton-eliminar:hover {
+  background: #FDEBEE;
+  color: #E23B4E;
+  transform: scale(1.06);
+}
+
+.aruma-carrito-vacio {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--aruma-gris-600);
+  animation: aruma-aparecer-arriba var(--duracion-media) var(--curva-suave) both;
+}
+
+.aruma-enlace-tienda {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--aruma-rosa);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* --- Barra lateral ----------------------------------------------------- */
+.aruma-barra-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: aruma-aparecer-arriba var(--duracion-media) var(--curva-suave) both;
+  animation-delay: 60ms;
+}
+
+@keyframes aruma-aparecer-arriba {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aruma-caja-cupon {
+  background: var(--aruma-blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-tarjeta);
+  overflow: hidden;
+}
+
+.aruma-caja-cupon__cabecera {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--aruma-negro);
+}
+
+.aruma-caja-cupon__icono { width: 20px; height: 20px; color: var(--aruma-rosa); flex-shrink: 0; }
+.aruma-caja-cupon__cabecera span:nth-child(2) { flex: 1; text-align: left; }
+
+.aruma-caja-cupon__flecha {
+  width: 18px; height: 18px;
+  color: var(--aruma-gris-600);
+  transition: transform var(--duracion-media) var(--curva-suave);
+}
+
+.aruma-caja-cupon__cabecera[aria-expanded="true"] .aruma-caja-cupon__flecha { transform: rotate(180deg); }
+
+.aruma-caja-cupon__cuerpo {
+  display: grid;
+
+  transition: grid-template-rows var(--duracion-media) var(--curva-suave);
+}
+
+.aruma-caja-cupon__cuerpo--abierto { grid-template-rows: 1fr; }
+
+.aruma-caja-cupon__cuerpo > * { overflow: hidden; }
+
+.aruma-formulario-cupon {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 18px;
+}
+
+.aruma-formulario-cupon__entrada {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radio-pastilla);
+  border: 1.5px solid var(--aruma-gris-200);
+  font-family: var(--fuente-texto);
+  font-size: 13.5px;
+  background: var(--aruma-gris-100);
+  transition: border-color var(--duracion-rapida) ease, background var(--duracion-rapida) ease;
+}
+
+.aruma-formulario-cupon__entrada:focus {
+  border-color: var(--aruma-rosa);
+  background: var(--aruma-blanco);
+  outline: none;
+}
+
+.aruma-formulario-cupon__boton {
+  padding: 12px 22px;
+  border-radius: var(--radio-pastilla);
+  border: none;
+  background: var(--aruma-rosa);
+  color: var(--aruma-blanco);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--duracion-rapida) ease, transform var(--duracion-rapida) ease;
+}
+
+.aruma-formulario-cupon__boton:hover { background: var(--aruma-rosa-oscuro); }
+.aruma-formulario-cupon__boton:active { transform: scale(0.96); }
+.aruma-formulario-cupon__boton[disabled] { opacity: 0.6; cursor: progress; }
+
+.aruma-formulario-cupon__mensaje {
+  margin: -6px 20px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 0;
+}
+
+.aruma-formulario-cupon__mensaje--exito { color: var(--aruma-verde); }
+.aruma-formulario-cupon__mensaje--error { color: #E23B4E; animation: aruma-sacudir 380ms; }
+
+@keyframes aruma-sacudir {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.aruma-beneficios-texto {
+  margin: 4px 4px 0;
+  font-size: 13.5px;
+  color: var(--aruma-negro);
+  text-align: center;
+}
+
+.aruma-beneficios-texto__enlace { color: var(--aruma-rosa); font-weight: 700; text-decoration: none; }
+
+.aruma-barra-rosa {
+  height: 4px;
+  border-radius: var(--radio-pastilla);
+  background: linear-gradient(90deg, var(--aruma-rosa-claro), var(--aruma-rosa), var(--aruma-rosa-claro));
+  background-size: 200% 100%;
+  animation: aruma-brillo-barra 3.5s linear infinite;
+}
+
+@keyframes aruma-brillo-barra {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.aruma-lista-ventajas {
+  list-style: none;
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--aruma-blanco);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-tarjeta);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.aruma-lista-ventajas li { display: flex; align-items: center; gap: 10px; }
+.aruma-lista-ventajas svg { width: 20px; height: 20px; color: var(--aruma-rosa); flex-shrink: 0; }
+
+.aruma-banner-cuotas {
+  background: linear-gradient(135deg, var(--aruma-rosa-claro), var(--aruma-rosa-humo));
+  border: 1px solid var(--aruma-rosa-claro);
+  border-radius: var(--radio-md);
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.aruma-banner-cuotas p { margin: 0 0 8px; font-size: 13.5px; }
+.aruma-banner-cuotas p span { color: var(--aruma-gris-600); font-weight: 400; font-size: 11px; }
+
+.aruma-banner-cuotas__bancos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--aruma-gris-600);
+}
+
+.aruma-banner-cuotas__bancos span {
+  background: var(--aruma-blanco);
+  padding: 4px 10px;
+  border-radius: var(--radio-pastilla);
+  border: 1px solid var(--aruma-gris-200);
+}
+
+/* --- Resumen de compra --------------------------------------------- */
+.aruma-resumen-compra {
+  background: var(--aruma-blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-tarjeta);
+  padding: 22px 22px 24px;
+}
+
+.aruma-resumen-compra__titulo {
+  margin: 0 0 14px;
+  font-family: var(--fuente-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.aruma-resumen-compra__linea {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--aruma-negro);
+}
+
+.aruma-resumen-compra__linea--descuento .aruma-cifra { color: var(--aruma-verde); font-weight: 700; }
+.aruma-resumen-compra__linea span:first-child { font-weight: 600; }
+
+.aruma-resumen-compra__aviso-envio {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--aruma-gris-600);
+  background: var(--aruma-gris-100);
+  padding: 8px 10px;
+  border-radius: var(--radio-sm);
+}
+
+.aruma-resumen-compra__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0 20px;
+  margin-top: 8px;
+  border-top: 1.5px dashed var(--aruma-gris-200);
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.aruma-cifra--total { font-size: 22px; color: var(--aruma-rosa); }
+
+.aruma-cifra--actualizando { animation: aruma-destello-cifra 480ms var(--curva-suave); }
+
+@keyframes aruma-destello-cifra {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.08); color: var(--aruma-rosa); }
+  100% { transform: scale(1); }
+}
+
+.aruma-boton-finalizar {
+  position: relative;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radio-pastilla);
+  background: var(--aruma-rosa);
+  color: var(--aruma-blanco);
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--sombra-flotante);
+  transition: transform var(--duracion-rapida) var(--curva-suave), background var(--duracion-rapida) ease, box-shadow var(--duracion-rapida) ease;
+}
+
+.aruma-boton-finalizar:hover { background: var(--aruma-rosa-oscuro); transform: translateY(-2px); }
+.aruma-boton-finalizar:active { transform: translateY(0) scale(0.98); }
+
+.aruma-boton-finalizar[disabled] { cursor: progress; opacity: 0.9; }
+
+.aruma-boton-finalizar__cargando {
+  display: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: var(--aruma-blanco);
+  position: absolute;
+  right: 20px; top: 50%;
+  margin-top: -9px;
+  animation: aruma-girar 700ms linear infinite;
+}
+
+.aruma-boton-finalizar--cargando .aruma-boton-finalizar__cargando { display: block; }
+.aruma-boton-finalizar--cargando .aruma-boton-finalizar__texto { opacity: 0.75; }
+
+@keyframes aruma-girar { to { transform: rotate(360deg); } }
+
+/* ==================================================================
+   Responsive
+   ================================================================== */
+@media (max-width: 980px) {
+  .aruma-principal { grid-template-columns: 1fr; }
+  .aruma-tarjeta-productos { order: 1; }
+  .aruma-barra-lateral { order: 2; }
+}
+
+@media (max-width: 720px) {
+  .aruma-pasos__etiqueta { display: none; }
+  .aruma-pasos__linea { left: 22px; right: 22px; }
+
+  .aruma-tarjeta-productos__cabecera { display: none; }
+
+  .aruma-fila-producto {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "info      eliminar"
+      "cantidad  precio";
+    row-gap: 12px;
+  }
+  .aruma-fila-producto__info { grid-area: info; }
+  .aruma-boton-eliminar { grid-area: eliminar; }
+  .aruma-selector-cantidad { grid-area: cantidad; margin: 0; }
+  .aruma-fila-producto__precio { grid-area: precio; padding-right: 0; }
+
+  .aruma-miniatura { width: 54px; height: 54px; }
+}
+
+@media (max-width: 480px) {
+  .aruma-encabezado__contenido { padding: 16px; }
+  .aruma-logotipo { font-size: 24px; }
+  .aruma-sitio-seguro span { display: none; }
+  .aruma-principal { padding: 0 14px; margin-top: 18px; }
+  .aruma-tarjeta-productos { padding: 4px 14px 14px; border-radius: var(--radio-md); }
+  .aruma-fila-producto__nombre { font-size: 13.5px; }
+}

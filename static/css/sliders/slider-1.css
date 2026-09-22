@@ -1,0 +1,355 @@
+:root {
+  --color-magenta: #e6007e;
+  --color-magenta-suave: #fdeaf3;
+  --color-texto: #1a1a1a;
+  --color-texto-suave: #6b6b6b;
+  --color-borde: #ececec;
+  --color-fondo: #ffffff;
+  --color-descuento-bg: #ffe1ec;
+  --color-descuento-texto: #d6006e;
+  --sombra-tarjeta: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --sombra-tarjeta-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
+  --radio: 14px;
+  --transicion: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-texto);
+  background: #fafafa;
+}
+
+.pagina {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ---------- Encabezado de la sección ---------- */
+
+.slider-encabezado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.slider-titulo {
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-texto);
+}
+
+.slider-vertodos {
+  color: var(--color-texto);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease;
+}
+
+.slider-vertodos:hover {
+  border-color: var(--color-texto);
+}
+
+/* ---------- Contenedor del slider ---------- */
+
+.slider-contenedor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.slider-pista {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 4px 2px 10px;
+  gap: 22px;
+  will-change: transform;
+  transition: transform var(--transicion);
+}
+
+/* ---------- Flechas ---------- */
+
+.slider-flecha {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--color-borde);
+  background: #fff;
+  color: var(--color-texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  z-index: 2;
+}
+
+.slider-flecha:hover {
+  background: var(--color-magenta);
+  border-color: var(--color-magenta);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(230, 0, 126, 0.35);
+}
+
+.slider-flecha:active {
+  transform: scale(0.92);
+}
+
+.slider-flecha:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: #fff;
+  color: var(--color-texto);
+  border-color: var(--color-borde);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+
+.tarjeta {
+  flex: 0 0 calc((100% - 22px * 4) / 5);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 300ms ease, transform 300ms ease;
+}
+
+.tarjeta:hover {
+  box-shadow: var(--sombra-tarjeta-hover);
+  transform: translateY(-4px);
+}
+
+.tarjeta-imagen-wrap {
+  position: relative;
+  background: #f6f6f6;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tarjeta-imagen-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.tarjeta:hover .tarjeta-imagen-wrap img {
+  transform: scale(1.05);
+}
+
+.tarjeta-etiqueta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--color-magenta-suave);
+  color: var(--color-magenta);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.tarjeta-favorito {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+  z-index: 1;
+}
+
+.tarjeta-favorito:hover {
+  color: var(--color-magenta);
+  transform: scale(1.1);
+}
+
+.tarjeta-info {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.tarjeta-marca {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tarjeta-nombre {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-texto-suave);
+  line-height: 1.35;
+  min-height: 35px;
+}
+
+.tarjeta-precios {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+.precio-actual {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.precio-anterior {
+  font-size: 13px;
+  color: var(--color-texto-suave);
+  text-decoration: line-through;
+}
+
+.precio-descuento {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-descuento-texto);
+  background: var(--color-descuento-bg);
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* ---------- Botón agregar al carrito ---------- */
+
+.btn-agregar {
+  margin-top: auto;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 30px;
+  border: 1.5px solid var(--color-magenta);
+  background: #fff;
+  color: var(--color-magenta);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, transform 150ms ease, box-shadow 220ms ease;
+}
+
+.btn-agregar:hover {
+  background: var(--color-magenta);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(230, 0, 126, 0.3);
+}
+
+.btn-agregar:active {
+  transform: scale(0.97);
+}
+
+.btn-agregar.agregado {
+  background: #1fae5f;
+  border-color: #1fae5f;
+  color: #fff;
+}
+
+/* ---------- Puntos indicadores ---------- */
+
+.slider-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.slider-puntos .punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-borde);
+  cursor: pointer;
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.slider-puntos .punto.activo {
+  background: var(--color-magenta);
+  transform: scale(1.2);
+}
+
+/* ---------- Toast de confirmación ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 20px);
+  background: var(--color-texto);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease, transform 250ms ease;
+  z-index: 10;
+}
+
+.toast.mostrar {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1100px) {
+  .tarjeta {
+    flex: 0 0 calc((100% - 22px * 2) / 3);
+  }
+}
+
+@media (max-width: 720px) {
+  .tarjeta {
+    flex: 0 0 calc((100% - 22px) / 2);
+  }
+  .slider-titulo {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 460px) {
+  .tarjeta {
+    flex: 0 0 calc(100% - 30px);
+  }
+  .slider-flecha {
+    width: 34px;
+    height: 34px;
+  }
+}

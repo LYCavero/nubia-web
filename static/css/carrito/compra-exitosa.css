@@ -1,0 +1,192 @@
+/* ===========================================================
+   Aruma · Vista de compra exitosa
+   =========================================================== */
+
+.aruma-confeti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.aruma-exito {
+  max-width: 620px;
+  margin: 48px auto 90px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 6;
+}
+
+.aruma-exito__tarjeta {
+  background: var(--aruma-blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-tarjeta);
+  padding: 44px 36px 36px;
+  text-align: center;
+  animation: aruma-entrada-tarjeta 520ms var(--curva-suave) both;
+}
+
+@keyframes aruma-entrada-tarjeta {
+  from { opacity: 0; transform: translateY(22px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Marca de verificación dibujada --- */
+.aruma-marca-verificacion {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 22px;
+}
+
+.aruma-marca-verificacion svg { width: 100%; height: 100%; }
+
+.aruma-marca-verificacion__aro {
+  stroke: var(--aruma-rosa);
+  stroke-width: 3;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  animation: aruma-dibujar-aro 560ms var(--curva-suave) 120ms forwards;
+}
+
+.aruma-marca-verificacion__palomita {
+  stroke: var(--aruma-rosa);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: aruma-dibujar-palomita 380ms var(--curva-suave) 620ms forwards;
+}
+
+@keyframes aruma-dibujar-aro { to { stroke-dashoffset: 0; } }
+@keyframes aruma-dibujar-palomita { to { stroke-dashoffset: 0; } }
+
+.aruma-exito__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aruma-rosa);
+}
+
+.aruma-exito__titulo {
+  margin: 0 0 8px;
+  font-family: var(--fuente-display);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.aruma-exito__subtitulo {
+  margin: 0 0 26px;
+  color: var(--aruma-gris-600);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.aruma-ficha-pedido {
+  background: var(--aruma-gris-100);
+  border-radius: var(--radio-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.aruma-ficha-pedido__fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.aruma-ficha-pedido__fila span { color: var(--aruma-gris-600); }
+.aruma-ficha-pedido__fila strong { font-weight: 700; }
+
+.aruma-resumen-articulos {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  text-align: left;
+  border-top: 1px solid var(--aruma-gris-200);
+}
+
+.aruma-resumen-articulos__fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--aruma-gris-200);
+  font-size: 13.5px;
+}
+
+.aruma-resumen-articulos__cantidad { color: var(--aruma-gris-600); font-weight: 700; }
+.aruma-resumen-articulos__nombre { flex: 1; font-weight: 500; }
+.aruma-resumen-articulos__precio { font-weight: 700; }
+
+.aruma-totales-finales {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.aruma-totales-finales__fila {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13.5px;
+  color: var(--aruma-gris-600);
+}
+
+.aruma-totales-finales__fila--descuento span:last-child { color: var(--aruma-verde); font-weight: 700; }
+
+.aruma-totales-finales__fila--total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--aruma-gris-200);
+  font-family: var(--fuente-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--aruma-negro);
+}
+
+.aruma-exito__acciones {
+  display: flex;
+  gap: 12px;
+}
+
+.aruma-boton-primario,
+.aruma-boton-secundario {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radio-pastilla);
+  font-family: var(--fuente-display);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform var(--duracion-rapida) var(--curva-suave), background var(--duracion-rapida) ease, box-shadow var(--duracion-rapida) ease;
+}
+
+.aruma-boton-primario {
+  border: none;
+  background: var(--aruma-rosa);
+  color: var(--aruma-blanco);
+  box-shadow: var(--sombra-flotante);
+}
+
+.aruma-boton-primario:hover { background: var(--aruma-rosa-oscuro); transform: translateY(-2px); }
+
+.aruma-boton-secundario {
+  border: 1.5px solid var(--aruma-gris-200);
+  background: var(--aruma-blanco);
+  color: var(--aruma-negro);
+}
+
+.aruma-boton-secundario:hover { border-color: var(--aruma-rosa); color: var(--aruma-rosa-oscuro); }
+
+@media (max-width: 480px) {
+  .aruma-exito__tarjeta { padding: 32px 20px 26px; }
+  .aruma-exito__titulo { font-size: 22px; }
+  .aruma-exito__acciones { flex-direction: column; }
+}

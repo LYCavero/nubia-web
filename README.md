@@ -18,7 +18,7 @@ una:
 Orden de arranque (nada funciona sin la capa anterior):
 
 ```
-MySQL (aruma_db)  →  backend :5000  →  nubia-web :5001
+MySQL (aruma_db)  →  backend :5050  →  nubia-web :5001
                                     →  nubia-admin :5002
 ```
 
@@ -46,7 +46,7 @@ carrito por `fetch` sí salen del navegador del cliente hacia el backend.
 
 1. MySQL con el esquema `aruma_db` (lo levanta el backend).
 2. El backend (`Integrador-software-Sistema-ecommerce`) corriendo en
-   `:5000` y exponiendo `/api/v1/public/...`.
+   `:5050` y exponiendo `/api/v1/public/...`.
 3. Recién entonces esta aplicación puede arrancar en `:5001`.
 
 ## Prerrequisitos
@@ -89,7 +89,7 @@ Copy-Item .env.example .env
 flask run --port=5001
 ```
 
-Requiere el backend corriendo en `:5000` antes del paso 4; si no, cualquier
+Requiere el backend corriendo en `:5050` antes del paso 4; si no, cualquier
 llamada de `requests` desde este proceso fallará.
 
 ## Variables de entorno
@@ -99,7 +99,7 @@ Ver `.env.example`. Definidas hasta ahora:
 | Variable | Uso |
 |---|---|
 | `SECRET_KEY` | Firma las cookies de sesión de Flask |
-| `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5000/api/v1` |
+| `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5050/api/v1` |
 
 ## Convenciones
 

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ producto.nombre if producto else "Producto no encontrado" }}{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/vistas/vista_producto.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+{% if error %}
+<section class="seccion-producto">
+  <p class="mensaje-error">{{ error }}</p>
+  <a class="enlace-volver" href="{{ url_for('inicio') }}">Volver al catálogo</a>
+</section>
+{% else %}
+
+<nav class="ruta-navegacion" aria-label="Ruta de navegación">
+  <a href="{{ url_for('inicio') }}">Home</a>
+  <span class="separador">/</span>
+  <span class="ruta-actual">{{ producto.nombre }}</span>
+</nav>
+
+<div class="contenedor-producto">
+
+  <section class="galeria-producto">
+    <div class="marco-imagen"
+      style="position: relative; display: flex; justify-content: center; align-items: center;">
+      <img class="imagen-producto-raster"
+        src="{% if producto.imagen %}{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}{% else %}{{ url_for('static', filename='img/placeholder-producto.svg') }}{% endif %}"
+        alt="{{ producto.nombre }}" style="max-width: 100%; height: auto; display: block;">
+
+      <div class="insignia-viral" style="position: absolute; top: 15px; right: 15px;">
+        <span class="insignia-texto">Viral en</span>
+        <svg class="insignia-icono" viewBox="0 0 24 24" fill="white" width="20" height="20">
+          <path
+            d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64c0 3.33 2.76 5.7 5.69 5.7c3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="informacion-producto">
+
+    <p class="marca">{{ producto.marca }}</p>
+
+    <h1 class="titulo-producto">{{ producto.nombre }}</h1>
+
+    {% if producto.sku %}
+    <p class="referencia">Ref /: {{ producto.sku }}</p>
+    {% endif %}
+
+    <p class="precio">S/ {{ "%.2f"|format(producto.precio) }}</p>
+
+    {# "Comprar ahora" es visual: el carrito está fuera de alcance de este
+       trabajo (ver "Alcance autorizado" en odd/tasks/port-diseno-tienda.md). #}
+    <div class="fila-compra">
+      <div class="selector-cantidad">
+        <button type="button" class="boton-cantidad" aria-label="Disminuir cantidad">-</button>
+        <span class="valor-cantidad">1</span>
+        <button type="button" class="boton-cantidad" aria-label="Aumentar cantidad">+</button>
+      </div>
+      <button type="button" class="boton-comprar">Comprar ahora</button>
+    </div>
+
+    <div class="fila-stock">
+      <div class="texto-stock">
+        <svg class="icono-caja" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="1.8">
+          <path d="M21 8l-9-5-9 5 9 5 9-5z" />
+          <path d="M3 8v8l9 5 9-5V8" />
+          <path d="M12 13v8" />
+        </svg>
+        <span>Consulta disponibilidad de stock en nuestras tiendas físicas</span>
+      </div>
+      <a href="#" class="enlace-consultar">Consultar Stock</a>
+    </div>
+
+    <div class="franja-cuotas">
+      <span>Hasta 6 cuotas sin intereses <sup>*</sup> Aplican TyC</span>
+      <div class="logos-bancos">
+        <span class="logo-banco">&gt;BCP&gt;</span>
+        <span class="logo-banco">Diners Club</span>
+        <span class="logo-banco">BBVA</span>
+        <span class="logo-banco">Interbank</span>
+      </div>
+    </div>
+
+    <div class="tarjetas-beneficios">
+      <div class="tarjeta-beneficio">
+        <svg class="icono-beneficio" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+          stroke-width="1.6">
+          <path d="M4 8l8-5 8 5v11a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1V8z" />
+        </svg>
+        <div>
+          <p class="titulo-beneficio">Retiro en tienda</p>
+          <p class="descripcion-beneficio">Compra online y retira en tienda ¡Gratis!</p>
+        </div>
+      </div>
+      <div class="tarjeta-beneficio">
+        <svg class="icono-beneficio" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+          stroke-width="1.6">
+          <path d="M3 7h11v9H3z" />
+          <path d="M14 10h4l3 3v3h-7z" />
+          <circle cx="7" cy="18" r="1.6" />
+          <circle cx="17.5" cy="18" r="1.6" />
+        </svg>
+        <div>
+          <p class="titulo-beneficio">Delivery 24 hrs</p>
+          <p class="descripcion-beneficio">¡Gratis! Para compras mayores a S/99</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion-descripcion">
+      <button class="encabezado-descripcion" aria-expanded="true" type="button">
+        <span>Descripción</span>
+        <svg class="icono-flecha" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <path d="M6 15l6-6 6 6" />
+        </svg>
+      </button>
+      <p class="texto-descripcion">{{ producto.descripcion }}</p>
+    </div>
+
+  </section>
+
+</div>
+{% endif %}
+
+{% endblock %}
