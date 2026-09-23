@@ -30,17 +30,19 @@ de Flask (5000) en cada frontend con `flask run --port=...`.
 Decidido en `../CLAUDE.md` raíz de Nubia (2026-09-16). Este frontend
 **no** habla con la API solo desde el navegador: el propio proceso Flask de
 `nubia-web` llama a `/api/v1/public/...` con la librería `requests` y pasa
-los datos al contexto de la plantilla Jinja para renderizar home, catálogo,
-categorías y detalle de producto. Eso permite que el contenido sea
-indexable por buscadores y genere previsualizaciones correctas al
-compartir un producto.
+los datos al contexto de la plantilla Jinja. Eso permite que el contenido
+sea indexable por buscadores y genere previsualizaciones correctas al
+compartir un producto. Hoy esto cubre el home y el detalle de producto (ver
+"Estado actual" abajo); catálogo por categorías queda para cuando el
+backend exponga ese endpoint.
 
-El navegador solo usa `fetch` para interacciones que no deben recargar la
-página: agregar al carrito, cambiar cantidades, carrito lateral.
+El patrón reserva el `fetch` del navegador para interacciones que no deben
+recargar la página (agregar al carrito, cambiar cantidades, carrito
+lateral), pero esas llamadas no existen todavía: el carrito está fuera de
+alcance por ahora (ver "Estado actual").
 
-Consecuencia: las llamadas a la API server-to-server (home, catálogo,
-detalle) no cruzan el navegador y no requieren CORS. Las llamadas de
-carrito por `fetch` sí salen del navegador del cliente hacia el backend.
+Consecuencia: las llamadas a la API server-to-server (home, detalle) no
+cruzan el navegador y no requieren CORS.
 
 ## Qué depende de qué para arrancar
 
@@ -58,27 +60,41 @@ carrito por `fetch` sí salen del navegador del cliente hacia el backend.
 
 ## Estado actual
 
-No existe todavía ninguna aplicación Flask en este repositorio. Lo único
-que hay es:
+Ya existe una aplicación Flask funcional (`app.py`, `api.py`), con dos
+páginas:
 
-- `legacy/`: copia fiel de las plantillas HTML/CSS/JS de la tienda,
-  tomadas del backend. Ver `legacy/README.md` para el mapa completo.
-- `.gitignore` (Python/Flask).
+| Página | Ruta | Qué hace |
+|---|---|---|
+| Home | `/` | Lista el catálogo, con datos traídos server-side de `GET /api/v1/public/productos` |
+| Detalle de producto | `/producto/<id_producto>` | Ficha de un producto, con datos de `GET /api/v1/public/productos/<id_producto>` |
 
-No hay `app/`, `run.py`, `requirements.txt` ni `config.py`. Nada de lo que
-sigue en "Puesta en marcha" se puede ejecutar hoy.
+`api.py` centraliza las llamadas a la API (`requests`, con manejo de
+errores de conexión y de respuesta) para que las vistas de `app.py` nunca
+llamen a `requests` directamente. El diseño de ambas pantallas viene de
+las vistas originales de Abel: `templates/` y `static/` son un port de
+`legacy/` (ver `legacy/README.md`) a este stack, con la fuente de datos
+cambiada de una consulta directa a la base de datos por una llamada a la
+API pública.
 
-## Puesta en marcha (cuando exista la aplicación)
+El botón "Agregar al carrito" está **deshabilitado a propósito**: el
+carrito queda fuera del alcance de este frontend por ahora (no hay rutas
+ni estado de servidor para sostenerlo), así que el botón se conserva por
+diseño pero solo muestra un aviso ("El carrito estará disponible
+próximamente") en vez de simular una acción que no existe. Ver
+`static/js/slider-productos.js`.
 
-Los comandos siguientes describen el procedimiento previsto una vez que se
-escriba la aplicación Flask sobre `legacy/`. Hoy no son ejecutables.
+## Puesta en marcha
+
+Guía paso a paso completa (MySQL, backend, los tres `.env`) en
+`../docs/Guia de instalacion - Nubia.md`. Resumen para quien ya tiene el
+backend corriendo:
 
 ```powershell
 # 1. Crear y activar el entorno virtual
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 2. Instalar dependencias (requirements.txt todavía no existe)
+# 2. Instalar dependencias
 pip install -r requirements.txt
 
 # 3. Configurar variables de entorno
@@ -90,7 +106,8 @@ flask run --port=5001
 ```
 
 Requiere el backend corriendo en `:5050` antes del paso 4; si no, cualquier
-llamada de `requests` desde este proceso fallará.
+llamada de `requests` desde este proceso fallará y la página se sirve con
+un mensaje de error en vez del catálogo.
 
 ## Variables de entorno
 
