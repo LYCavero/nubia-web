@@ -339,17 +339,38 @@ body {
   .tarjeta {
     flex: 0 0 calc((100% - 22px) / 2);
   }
+
   .slider-titulo {
     font-size: 22px;
   }
 }
 
-@media (max-width: 460px) {
-  .tarjeta {
-    flex: 0 0 calc(100% - 30px);
+/* Pantallas chicas: Tarjeta gruesa/grande que ocupa casi todo el ancho y se desliza de 1 en 1 */
+@media (max-width: 480px) {
+  .slider-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+
+  .slider-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider-pista {
+    gap: 12px;
+    padding: 4px 0 10px;
+  }
+
+  .tarjeta {
+    /* Ocupa el 85% de la pantalla para que se vea grande, gruesa y se note la siguiente */
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  /* Ocultamos las flechas laterales en celulares para priorizar el gesto táctil limpio */
   .slider-flecha {
-    width: 34px;
-    height: 34px;
+    display: none;
   }
 }

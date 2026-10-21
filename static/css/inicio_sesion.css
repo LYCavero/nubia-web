@@ -1,4 +1,3 @@
-
 :root {
   --magenta-vibrante: #E4007C;
   --magenta-intenso: #FF2D95;
@@ -19,17 +18,18 @@
 }
 
 .icono-flor-marca {
-    width: 120px;
-    height: auto; 
+  width: 120px;
+  height: auto;
 }
 
 .marca-visual img {
 
- width: 120px; 
-    height: auto; 
+  width: 120px;
+  height: auto;
 }
+
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Sora', sans-serif;
   color: var(--texto-oscuro);
   background: var(--crema);
   min-height: 100vh;
@@ -198,8 +198,15 @@ body {
 }
 
 @keyframes flotar {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .pie-visual {
@@ -487,9 +494,17 @@ body {
   border-color: var(--magenta-vibrante);
 }
 
-.boton-facebook { color: #3B5998; }
-.boton-google { color: #E4001B; }
-.boton-instagram { color: var(--magenta-vibrante); }
+.boton-facebook {
+  color: #3B5998;
+}
+
+.boton-google {
+  color: #E4001B;
+}
+
+.boton-instagram {
+  color: var(--magenta-vibrante);
+}
 
 .boton-instagram svg {
   width: 18px;
