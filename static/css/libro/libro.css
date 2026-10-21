@@ -138,12 +138,13 @@
 .nubia-form select,
 .nubia-form textarea {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border-color);
-    border-radius: var(--radio-chico);
-    font-size: 0.95rem;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-campo);
+    font-size: 16px;
     color: var(--text-main);
-    background-color: #f8fafc;
+    background-color: var(--fondo);
     outline: none;
     transition: all 0.2s ease-in-out;
 }

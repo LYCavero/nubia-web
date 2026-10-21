@@ -318,12 +318,13 @@ body {
 
 .entrada-campo {
   width: 100%;
-  padding: 13px 16px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: var(--radio-campo);
-  border: 1.5px solid var(--borde-suave);
+  border: 1px solid var(--borde);
   background: var(--blanco);
   font-family: var(--fuente-texto);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--texto-oscuro);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -334,7 +335,7 @@ body {
 
 .entrada-campo:focus {
   outline: none;
-  border-color: var(--magenta-vibrante);
+  border-color: var(--magenta);
   box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 

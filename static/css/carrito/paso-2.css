@@ -273,10 +273,11 @@ label{
 }
 input[type="text"], input[type="email"], input[type="tel"], select{
   width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font-size: 0.94rem;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  font-size: 16px;
   color: var(--color-text);
   background: var(--color-surface);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
