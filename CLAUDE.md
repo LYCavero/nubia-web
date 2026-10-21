@@ -79,6 +79,25 @@ desarrollo. Los comandos están en el `README.md`.
 - Se verifica por comportamiento: cualquier JS que cargue una plantilla debe llamar solo a rutas
   que existen, sin errores en la consola ni archivos que respondan 404.
 
+## Antes de abrir un PR
+
+1. Corre `/nubia-doc-commit` (`.claude/commands/nubia-doc-commit.md`) sobre los commits de la
+   rama. Deja `docs/` al día y registra la rama en `docs/commits-documentados.md`. Esa
+   actualización va como último commit propio de la rama.
+2. Corre los recorridos en modo rápido y, si cambió algo visible, regenera las capturas (paso 4 del comando).
+3. Publica la rama e integra la base con un merge explícito, nunca con rebase:
+
+   ```bash
+   git push -u origin <rama>
+   git pull --no-ff origin main
+   git push
+   ```
+
+   Publicar primero deja el merge como commit propio en el PR: muestra que la rama se puso al
+   día con `main`. Si hay conflictos, se resuelven, se commitea el merge y se vuelve a publicar.
+4. Abre el PR hacia `main` con un título en Conventional Commits y la descripción en español:
+   qué cambia, cómo se probó y capturas si cambió algo visible. El merge lo decide el equipo.
+
 ## Secretos
 
 Nunca se versionan: van en `.env`, y toda variable nueva se agrega a `.env.example` sin su valor.
