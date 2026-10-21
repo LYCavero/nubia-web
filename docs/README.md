@@ -29,6 +29,7 @@ puntos y libro de reclamaciones. No tiene base de datos propia: todo lo pide a l
 |---|---|
 | [paginas.md](paginas.md) | Cada página, su ruta y los endpoints que usa |
 | [diseno.md](diseno.md) | Fuentes, colores, logo y componentes (igual para la tienda y el admin) |
+| [recorridos.md](recorridos.md) | Recorridos de cliente que se prueban con Playwright (`pruebas/`) |
 | [pendientes.md](pendientes.md) | Lo que falta implementar o corregir |
 
 Instalación y variables de entorno: [README del repositorio](../README.md). Convenciones de código:
