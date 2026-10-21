@@ -1,0 +1,91 @@
+{# Pie de página (diseño de Abel, pie_pagina/pie_pagina.html). Las clases
+   conservan el prefijo pie_fucsia_aruma de su hoja de estilos; el texto
+   visible es de Nubia. #}
+<footer class="pie_fucsia_aruma">
+  <div class="pie_fucsia_aruma__contenedor">
+
+    <div class="pie_fucsia_aruma__marca">
+      <p class="pie_fucsia_aruma__eslogan">Suelta. <em>Disfruta.</em></p>
+
+      <ul class="pie_fucsia_aruma__redes" aria-label="Redes sociales de Nubia">
+        <li>
+          <a href="#" aria-label="TikTok" class="pie_fucsia_aruma__red">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M16.6 5.82c-.9-.63-1.56-1.6-1.78-2.72-.05-.24-.08-.49-.08-.75h-3.02v14.02c0 1.4-1.14 2.54-2.54 2.54a2.54 2.54 0 0 1-2.54-2.54c0-1.4 1.14-2.54 2.54-2.54.28 0 .55.05.8.13v-3.07a5.6 5.6 0 0 0-.8-.06 5.56 5.56 0 0 0 0 11.12 5.56 5.56 0 0 0 5.56-5.56V9.4a8.5 8.5 0 0 0 4.86 1.52V7.9a5.4 5.4 0 0 1-3-2.08Z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="Instagram" class="pie_fucsia_aruma__red">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="YouTube" class="pie_fucsia_aruma__red">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M22 12s0-3.2-.42-4.74a2.78 2.78 0 0 0-1.96-1.96C18.06 5 12 5 12 5s-6.06 0-7.62.3a2.78 2.78 0 0 0-1.96 1.96C2 8.8 2 12 2 12s0 3.2.42 4.74a2.78 2.78 0 0 0 1.96 1.96C5.94 19 12 19 12 19s6.06 0 7.62-.3a2.78 2.78 0 0 0 1.96-1.96C22 15.2 22 12 22 12ZM10 15.2V8.8L15.5 12 10 15.2Z" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="Facebook" class="pie_fucsia_aruma__red">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M13.5 21v-7.6h2.55l.38-2.96h-2.93V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46C16.2 4.4 15.24 4.3 14.13 4.3c-2.31 0-3.9 1.41-3.9 4v2.14H7.66v2.96h2.57V21h3.27Z" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <nav class="pie_fucsia_aruma__columna" aria-label="Nubia">
+      <h3 class="pie_fucsia_aruma__titulo">Nubia</h3>
+      <ul>
+        <li><a href="{{ url_for('inicio') }}#beneficios">Quiénes somos</a></li>
+        <li><a href="{{ url_for('inicio') }}#categorias">Categorías</a></li>
+        <li><a href="{{ url_for('puntos') }}">Magenta Points</a></li>
+      </ul>
+    </nav>
+
+    <nav class="pie_fucsia_aruma__columna" aria-label="Servicio al cliente">
+      <h3 class="pie_fucsia_aruma__titulo">Servicio al cliente</h3>
+      <ul>
+        <li><a href="{{ url_for('mis_pedidos') }}">Mis pedidos</a></li>
+        <li><a href="{{ url_for('perfil') }}">Mi cuenta</a></li>
+        <li><a href="{{ url_for('libro_reclamaciones') }}">Libro de reclamaciones</a></li>
+      </ul>
+    </nav>
+
+    <nav class="pie_fucsia_aruma__columna" aria-label="Información legal">
+      <h3 class="pie_fucsia_aruma__titulo">Información legal</h3>
+      <ul>
+        <li><a href="{{ url_for('puntos') }}#terminos-puntos">Términos de Magenta Points</a></li>
+        <li><a href="{{ url_for('libro_reclamaciones') }}">Reclamos y quejas</a></li>
+      </ul>
+    </nav>
+
+    <div class="pie_fucsia_aruma__sellos">
+      <a href="{{ url_for('libro_reclamaciones') }}" class="pie_fucsia_aruma__libro" aria-label="Libro de reclamaciones">
+        <img class="libro_imagen" src="{{ url_for('static', filename='img/libro/libro_reclamacion.png') }}"
+          alt="Libro de reclamaciones">
+      </a>
+
+      <ul class="pie_fucsia_aruma__badges" aria-label="Medios de pago">
+        <li class="pie_fucsia_aruma__badge pie_fucsia_aruma__badge--tarjeta">VISA</li>
+        <li class="pie_fucsia_aruma__badge pie_fucsia_aruma__badge--tarjeta">Mastercard</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="pie_fucsia_aruma__copyright">
+    <p>Nubia Copyright &copy; <span id="pie_fucsia_aruma_anio">2026</span>. Todos los derechos reservados. Sitio académico de demostración.</p>
+  </div>
+</footer>

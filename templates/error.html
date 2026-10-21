@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Algo salió mal{% endblock %}
+
+{% block contenido %}
+<div class="pagina-contenido">
+  <p class="mensaje-error">{{ mensaje }}</p>
+  <div class="acciones-fila" style="justify-content:center;">
+    <a class="boton-nubia" href="{{ url_for('inicio') }}">Volver a la tienda</a>
+  </div>
+</div>
+{% endblock %}

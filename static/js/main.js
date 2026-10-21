@@ -1,68 +1,96 @@
+/* Comportamientos comunes del layout de la tienda (base.html).
+   Este archivo no hace ninguna llamada de red: el contenido llega por SSR. */
 document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================================
   // 1. MENÚ MÓVIL
   // ==========================================
-  const iconoMenuMovil = document.getElementById('iconoMenuMovil');
-  const menuPrincipal = document.getElementById('menuPrincipal');
-  
+  const iconoMenuMovil = document.getElementById("iconoMenuMovil");
+  const menuPrincipal = document.getElementById("menuPrincipal");
+
+  function alternarMenuMovil() {
+    const abierto = menuPrincipal.classList.toggle("abierto");
+    iconoMenuMovil.classList.toggle("activo", abierto);
+    iconoMenuMovil.setAttribute("aria-expanded", abierto ? "true" : "false");
+  }
+
   if (iconoMenuMovil && menuPrincipal) {
-    iconoMenuMovil.addEventListener('click', () => {
-      iconoMenuMovil.classList.toggle('activo');
-      menuPrincipal.classList.toggle('abierto');
+    iconoMenuMovil.addEventListener("click", alternarMenuMovil);
+    iconoMenuMovil.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        alternarMenuMovil();
+      }
     });
-    
-    menuPrincipal.querySelectorAll('a').forEach(enlace => {
-      enlace.addEventListener('click', () => {
-        iconoMenuMovil.classList.remove('activo');
-        menuPrincipal.classList.remove('abierto');
+    menuPrincipal.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        iconoMenuMovil.classList.remove("activo");
+        menuPrincipal.classList.remove("abierto");
       });
     });
   }
 
   // ==========================================
-  // 2. REVELAR AL HACER SCROLL
+  // 2. MENÚ DESPLEGABLE DE LA CUENTA
   // ==========================================
-  const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach(entrada => {
-      if (entrada.isIntersecting) entrada.target.classList.add('visible');
+  const botonMenuUsuario = document.getElementById("botonMenuUsuario");
+  const menuDesplegable = document.getElementById("menuDesplegable");
+  if (botonMenuUsuario && menuDesplegable) {
+    botonMenuUsuario.addEventListener("click", (e) => {
+      e.preventDefault();
+      const abrir = menuDesplegable.hidden;
+      menuDesplegable.hidden = !abrir;
+      botonMenuUsuario.setAttribute("aria-expanded", abrir ? "true" : "false");
     });
-  }, {
-    threshold: .15
-  });
-  
-  document.querySelectorAll('.revelar').forEach(el => observador.observe(el));
-
-  // ==========================================
-  // 3. BOTÓN VOLVER ARRIBA
-  // ==========================================
-  const botonArriba = document.getElementById('botonArriba');
-  if (botonArriba) {
-    window.addEventListener('scroll', () => {
-      botonArriba.classList.toggle('visible', window.scrollY > 600);
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".usuario-dropdown-container")) {
+        menuDesplegable.hidden = true;
+        botonMenuUsuario.setAttribute("aria-expanded", "false");
+      }
     });
-    botonArriba.addEventListener('click', () => window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    }));
   }
 
   // ==========================================
-  // 4. CARRUSEL AUTOMÁTICO
+  // 3. REVELAR AL HACER SCROLL
   // ==========================================
-  const carrusel = document.querySelector('.carrusel-tarjetas');
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) entrada.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".revelar").forEach((el) => observador.observe(el));
+  } else {
+    document.querySelectorAll(".revelar").forEach((el) => el.classList.add("visible"));
+  }
+
+  // ==========================================
+  // 4. BOTÓN VOLVER ARRIBA
+  // ==========================================
+  const botonArriba = document.getElementById("botonArriba");
+  if (botonArriba) {
+    window.addEventListener("scroll", () => {
+      botonArriba.classList.toggle("visible", window.scrollY > 600);
+    });
+    botonArriba.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+
+  // ==========================================
+  // 5. CARRUSEL AUTOMÁTICO "DESCUBRE LO ÚLTIMO EN BEAUTY"
+  // ==========================================
+  const carrusel = document.querySelector(".carrusel-tarjetas");
   if (carrusel) {
     setInterval(() => {
-      if (carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth) {
-        carrusel.scrollTo({ left: 0, behavior: 'smooth' });
+      if (carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth - 2) {
+        carrusel.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        carrusel.scrollBy({ left: 250, behavior: 'smooth' });
+        carrusel.scrollBy({ left: 250, behavior: "smooth" });
       }
     }, 3000);
   }
 
   // ==========================================
-  // 5. SLIDER DE PRODUCTOS DINÁMICOS
+  // 6. SLIDER "LOS MÁS VIRALES"
   // ==========================================
   const pistaSlider = document.getElementById("pistaSlider");
   const mensajeCargando = document.getElementById("mensajeCargando");
@@ -70,10 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnSiguiente = document.getElementById("btnSiguiente");
   const plantillaTarjeta = document.getElementById("plantillaTarjeta");
 
+  if (!pistaSlider || !plantillaTarjeta) return;
+
   let productos = [];
   let indiceActual = 0;
   let tarjetasVisibles = 3;
-  const tarjetasAvance = 3;
 
   function calcularTarjetasVisibles() {
     const ancho = window.innerWidth;
@@ -83,141 +112,70 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function formatearPrecio(valor) {
-    return "S/ " + Number(valor).toFixed(2);
+    return "S/ " + Number(valor || 0).toFixed(2);
   }
 
   function crearTarjeta(producto) {
     const nodo = plantillaTarjeta.content.cloneNode(true);
     const tarjeta = nodo.querySelector(".tarjeta-producto");
 
+    // La URL de la imagen ya viene resuelta por el servidor (imagen_url o
+    // placeholder); si aun así falla la carga, se cae al placeholder.
     const imagen = tarjeta.querySelector("[data-img]");
-    imagen.src = producto.imagen
-      ? `/static/img/productos/${producto.imagen}`
-      : "/static/img/placeholder-producto.svg";
-    imagen.alt = producto.nombre;
+    const placeholder = imagen.getAttribute("src");
+    imagen.addEventListener("error", () => { imagen.src = placeholder; }, { once: true });
+    if (producto.imagen) imagen.src = producto.imagen;
+    imagen.alt = producto.nombre || "";
 
-    tarjeta.querySelector("[data-marca]").textContent = producto.marca;
-    tarjeta.querySelector("[data-nombre]").textContent = producto.nombre;
+    tarjeta.querySelector("[data-enlace]").href = producto.url;
+    tarjeta.querySelector("[data-marca]").textContent = producto.marca || "";
+    tarjeta.querySelector("[data-nombre]").textContent = producto.nombre || "";
     tarjeta.querySelector("[data-precio-actual]").textContent = formatearPrecio(producto.precio);
+    tarjeta.querySelector("[data-agregar-carrito]").dataset.agregarCarrito = producto.id;
 
-    // `precio_anterior` y `descuento` no existen en el contrato de la API
-    // (ver odd/tasks/port-diseno-tienda.md): quedan vacíos a propósito.
-    const elPrecioAnterior = tarjeta.querySelector("[data-precio-anterior]");
-    elPrecioAnterior.textContent = producto.precio_anterior ? formatearPrecio(producto.precio_anterior) : "";
-
-    const elDescuento = tarjeta.querySelector("[data-descuento]");
-    elDescuento.textContent = producto.descuento ? producto.descuento : "";
-
-    // `es_viral` tampoco existe en el contrato: el badge queda siempre oculto.
-    const badgeViral = tarjeta.querySelector("[data-badge-viral]");
-    if (!producto.es_viral && badgeViral) {
-      badgeViral.classList.add("oculto");
-    }
-
-    // Botón Favorito
-    const botonFavorito = tarjeta.querySelector(".boton-favorito");
-    if (botonFavorito) {
-      botonFavorito.addEventListener("click", (e) => {
-        e.stopPropagation();
-        botonFavorito.classList.toggle("activo");
-      });
-    }
-
-    // Botón Agregar al Carrito: es solo visual. El carrito está fuera de
-    // alcance de este frontend (ver "Alcance autorizado" en
-    // odd/tasks/port-diseno-tienda.md); solo evita que el clic dispare la
-    // redirección de la tarjeta hacia el detalle del producto.
-    const botonAgregar = tarjeta.querySelector(".btn-agregar-carrito");
-    if (botonAgregar) {
-      botonAgregar.addEventListener("click", (e) => {
-        e.stopPropagation();
-      });
-    }
-
-    // Redirección al hacer clic en toda la tarjeta
-    tarjeta.addEventListener("click", () => {
-      window.location.href = `/producto/${producto.id}`;
+    // Clic en la tarjeta (fuera del botón) lleva al detalle del producto.
+    tarjeta.addEventListener("click", (e) => {
+      if (e.target.closest("[data-agregar-carrito]")) return;
+      window.location.href = producto.url;
     });
-
     return tarjeta;
   }
 
-  function renderizarProductos() {
-    if (!pistaSlider) return;
-    pistaSlider.innerHTML = "";
-    productos.forEach((producto) => {
-      const tarjeta = crearTarjeta(producto);
-      pistaSlider.appendChild(tarjeta);
-    });
-  }
-
   function actualizarPosicionSlider() {
-    if (!pistaSlider) return;
     const tarjeta = pistaSlider.querySelector(".tarjeta-producto");
     if (!tarjeta) return;
-
     const anchoTarjeta = tarjeta.getBoundingClientRect().width;
-    const estiloGap = parseFloat(getComputedStyle(pistaSlider).gap) || 0;
-    const desplazamiento = indiceActual * (anchoTarjeta + estiloGap);
-
-    pistaSlider.style.transform = `translateX(-${desplazamiento}px)`;
-    actualizarEstadoBotones();
-  }
-
-  function actualizarEstadoBotones() {
+    const gap = parseFloat(getComputedStyle(pistaSlider).gap) || 0;
+    pistaSlider.style.transform = `translateX(-${indiceActual * (anchoTarjeta + gap)}px)`;
     if (btnAnterior) btnAnterior.disabled = indiceActual <= 0;
     if (btnSiguiente) btnSiguiente.disabled = indiceActual + tarjetasVisibles >= productos.length;
   }
 
-  function irSiguiente() {
+  function mover(paso) {
     const indiceMaximo = Math.max(productos.length - tarjetasVisibles, 0);
-    indiceActual = Math.min(indiceActual + tarjetasAvance, indiceMaximo);
+    indiceActual = Math.min(Math.max(indiceActual + paso, 0), indiceMaximo);
     actualizarPosicionSlider();
   }
 
-  function irAnterior() {
-    indiceActual = Math.max(indiceActual - tarjetasAvance, 0);
-    actualizarPosicionSlider();
-  }
-
-  function manejarResize() {
+  try {
+    // Patrón C (SSR): los productos llegan en el bloque JSON `datos-productos`.
+    const bloqueDatos = document.getElementById("datos-productos");
+    productos = JSON.parse(bloqueDatos ? bloqueDatos.textContent : "[]").slice(0, 6);
+    if (mensajeCargando) {
+      if (productos.length) mensajeCargando.remove();
+      else mensajeCargando.textContent = "Pronto tendremos productos virales para ti.";
+    }
+    productos.forEach((p) => pistaSlider.appendChild(crearTarjeta(p)));
     tarjetasVisibles = calcularTarjetasVisibles();
-    const indiceMaximo = Math.max(productos.length - tarjetasVisibles, 0);
-    if (indiceActual > indiceMaximo) {
-      indiceActual = indiceMaximo;
-    }
     actualizarPosicionSlider();
+  } catch (error) {
+    if (mensajeCargando) mensajeCargando.textContent = "Ocurrió un error al cargar los productos.";
   }
 
-  function cargarProductos() {
-    if (!pistaSlider) return;
-    try {
-      // Patrón C (SSR): los productos ya llegaron renderizados por el
-      // servidor en templates/inicio.html (bloque JSON `datos-productos`).
-      // Antes esta función pedía /api/productos por fetch, una ruta que no
-      // existe en este frontend (ver odd/tasks/port-diseno-tienda.md,
-      // deuda abierta punto 5).
-      const bloqueDatos = document.getElementById("datos-productos");
-      if (!bloqueDatos) {
-        throw new Error("No se encontró el bloque de datos de productos");
-      }
-      const datos = JSON.parse(bloqueDatos.textContent);
-
-      productos = datos.slice(0, 4);
-
-      if (mensajeCargando) mensajeCargando.remove();
-      tarjetasVisibles = calcularTarjetasVisibles();
-      renderizarProductos();
-      actualizarPosicionSlider();
-    } catch (error) {
-      if (mensajeCargando) mensajeCargando.textContent = "Ocurrió un error al cargar los productos.";
-      console.error(error);
-    }
-  }
-
-  if (btnSiguiente) btnSiguiente.addEventListener("click", irSiguiente);
-  if (btnAnterior) btnAnterior.addEventListener("click", irAnterior);
-  window.addEventListener("resize", manejarResize);
-
-  cargarProductos();
+  if (btnSiguiente) btnSiguiente.addEventListener("click", () => mover(tarjetasVisibles));
+  if (btnAnterior) btnAnterior.addEventListener("click", () => mover(-tarjetasVisibles));
+  window.addEventListener("resize", () => {
+    tarjetasVisibles = calcularTarjetasVisibles();
+    mover(0);
+  });
 });

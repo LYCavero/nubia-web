@@ -1,0 +1,69 @@
+{# Carrusel principal del home (diseño de Abel, sliders/slider_principal.html).
+   Avanza solo y también con flechas, puntos, teclado y deslizamiento
+   (static/js/slideres/slider-principal.js). Cada slide lleva a una
+   categoría (HU17). Los banners son estáticos: no hay endpoint de banners. #}
+{% set slides = [
+  {
+    "etiqueta": "NUEVA COLECCIÓN",
+    "titulo": "Cuida tu piel<br>todos los días",
+    "texto": "Descubre productos seleccionados para una piel más sana, suave e hidratada.",
+    "boton": "Descubrir más",
+    "imagenes": [("naranja", "img/imagenes_inicio/gloss.png"), ("celeste", "img/imagenes_inicio/imagen-slide1.png"), ("rosa", "img/imagenes_inicio/210126-1200.png")],
+  },
+  {
+    "etiqueta": "BELLEZA NUBIA",
+    "titulo": "Una rutina<br>hecha para ti",
+    "texto": "Encuentra tus favoritos y crea una rutina de belleza pensada para cada momento.",
+    "boton": "Ver productos",
+    "imagenes": [("morado", "img/productos/maybelline-cloudtopia.png"), ("celeste", "img/productos/cetaphil-oil.png"), ("amarillo", "img/productos/nivea-labial.png")],
+  },
+  {
+    "etiqueta": "ESPECIAL NUBIA",
+    "titulo": "Tu belleza,<br>tu momento",
+    "texto": "Explora nuestra selección de productos y encuentra aquello que te hace sentir bien.",
+    "boton": "Comprar ahora",
+    "imagenes": [("rosaFuerte", "img/productos/petrizzio-palette.png"), ("celeste", "img/productos/redken-spray.png"), ("naranja", "img/productos/sheglam-primer.png")],
+  },
+] %}
+<section class="nubiaHeroSlider" id="nubiaHeroSlider" aria-label="Novedades de Nubia">
+
+  <div class="nubiaHeroTrack">
+    {% for slide in slides %}
+    {% set destino = categorias[loop.index0 % (categorias|length)] if categorias else none %}
+    <article class="nubiaHeroSlide{% if loop.first %} nubiaHeroSlide--activo{% endif %}">
+      <div class="nubiaHeroContenido">
+        <div class="nubiaHeroTexto">
+          <span class="nubiaHeroEtiqueta">{{ slide.etiqueta }}</span>
+          <h1>{{ slide.titulo|safe }}</h1>
+          <p>{{ slide.texto }}</p>
+          <a href="{{ destino.url if destino else url_for('inicio') ~ '#categorias' }}" class="nubiaHeroBoton">
+            {{ slide.boton }}{% if destino %}: {{ destino.nombre }}{% endif %}
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="nubiaHeroVisual">
+          {% for color, imagen in slide.imagenes %}
+          <div class="nubiaHeroCirculo nubiaHeroCirculo--{{ color }}">
+            <img class="imagenes_slider" src="{{ url_for('static', filename=imagen) }}" alt="Producto de belleza">
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <button type="button" class="nubiaHeroFlecha nubiaHeroFlecha--anterior" id="nubiaHeroAnterior"
+    aria-label="Slide anterior">‹</button>
+  <button type="button" class="nubiaHeroFlecha nubiaHeroFlecha--siguiente" id="nubiaHeroSiguiente"
+    aria-label="Slide siguiente">›</button>
+
+  <div class="nubiaHeroIndicadores" id="nubiaHeroIndicadores">
+    {% for slide in slides %}
+    <button type="button" class="nubiaHeroPunto{% if loop.first %} nubiaHeroPunto--activo{% endif %}"
+      data-nubia-slide="{{ loop.index0 }}" aria-label="Ir al slide {{ loop.index }}"></button>
+    {% endfor %}
+  </div>
+
+</section>
