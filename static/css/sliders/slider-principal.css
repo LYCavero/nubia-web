@@ -6,6 +6,9 @@
     position: relative;
     width: 100%;
     min-height: 540px;
+    /* Sin relleno: inicio.css da padding a todo <section> en pantallas chicas,
+       y ese margen dejaba ver el borde del slide vecino. */
+    padding: 0;
     overflow: hidden;
     background: #fff;
 
