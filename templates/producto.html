@@ -27,7 +27,8 @@
     <div class="marco-imagen"
       style="position: relative; display: flex; justify-content: center; align-items: center;">
       <img class="imagen-producto-raster"
-        src="{% if producto.imagen %}{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}{% else %}{{ url_for('static', filename='img/placeholder-producto.svg') }}{% endif %}"
+        src="{{ url_imagen_producto(producto) }}"
+        onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder-producto.svg') }}';"
         alt="{{ producto.nombre }}" style="max-width: 100%; height: auto; display: block;">
 
       <div class="insignia-viral" style="position: absolute; top: 15px; right: 15px;">
@@ -50,17 +51,24 @@
     <p class="referencia">Ref /: {{ producto.sku }}</p>
     {% endif %}
 
-    <p class="precio">S/ {{ "%.2f"|format(producto.precio) }}</p>
+    <p class="precio">{{ producto.precio|soles }}</p>
 
-    {# "Comprar ahora" es visual: el carrito está fuera de alcance de este
-       trabajo (ver "Alcance autorizado" en odd/tasks/port-diseno-tienda.md). #}
+    {# "Agregar al carrito" llama a POST /carrito/items (proxy de nubia-web
+       hacia POST /api/v1/cliente/carrito) desde static/js/carrito.js; la
+       cantidad se toma del selector #cantidadProducto. #}
+    {% set stock = producto.stock if producto.stock is not none else 99 %}
     <div class="fila-compra">
-      <div class="selector-cantidad">
-        <button type="button" class="boton-cantidad" aria-label="Disminuir cantidad">-</button>
-        <span class="valor-cantidad">1</span>
-        <button type="button" class="boton-cantidad" aria-label="Aumentar cantidad">+</button>
+      <div class="selector-cantidad" data-maximo="{{ [stock, 99]|min }}">
+        <button type="button" class="boton-cantidad" data-paso="-1" aria-label="Disminuir cantidad">-</button>
+        <span class="valor-cantidad" id="cantidadProducto">1</span>
+        <button type="button" class="boton-cantidad" data-paso="1" aria-label="Aumentar cantidad">+</button>
       </div>
-      <button type="button" class="boton-comprar">Comprar ahora</button>
+      {% if stock > 0 %}
+      <button type="button" class="boton-comprar" data-agregar-carrito="{{ producto.id }}"
+        data-cantidad-desde="#cantidadProducto">Agregar al carrito</button>
+      {% else %}
+      <button type="button" class="boton-comprar" disabled>Agotado</button>
+      {% endif %}
     </div>
 
     <div class="fila-stock">
@@ -71,9 +79,14 @@
           <path d="M3 8v8l9 5 9-5V8" />
           <path d="M12 13v8" />
         </svg>
+        {% if producto.stock is none %}
         <span>Consulta disponibilidad de stock en nuestras tiendas físicas</span>
+        {% elif producto.stock > 0 %}
+        <span>Stock disponible: {{ producto.stock }} {{ 'unidad' if producto.stock == 1 else 'unidades' }}</span>
+        {% else %}
+        <span>Producto agotado por el momento</span>
+        {% endif %}
       </div>
-      <a href="#" class="enlace-consultar">Consultar Stock</a>
     </div>
 
     <div class="franja-cuotas">
@@ -107,7 +120,7 @@
         </svg>
         <div>
           <p class="titulo-beneficio">Delivery 24 hrs</p>
-          <p class="descripcion-beneficio">¡Gratis! Para compras mayores a S/99</p>
+          <p class="descripcion-beneficio">¡Gratis! Para compras desde S/{{ "%.0f"|format(ENVIO_GRATIS_DESDE) }}</p>
         </div>
       </div>
     </div>
@@ -128,4 +141,21 @@
 </div>
 {% endif %}
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Selector de cantidad del detalle: entre 1 y el stock disponible (máx. 99).
+  document.querySelectorAll(".selector-cantidad").forEach(function (selector) {
+    var valor = selector.querySelector(".valor-cantidad");
+    var maximo = parseInt(selector.dataset.maximo, 10) || 99;
+    selector.querySelectorAll("[data-paso]").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var actual = parseInt(valor.textContent, 10) || 1;
+        var nuevo = Math.min(Math.max(actual + parseInt(boton.dataset.paso, 10), 1), Math.max(maximo, 1));
+        valor.textContent = nuevo;
+      });
+    });
+  });
+</script>
 {% endblock %}
