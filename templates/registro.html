@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{# Registro de cliente (diseño de Abel, registro/registro.html). Se envía a
+   /registro de nubia-web, que arma el cuerpo de POST /api/v1/auth/cliente/registro
+   (ver formularios.payload_registro). Al registrarse, lleva al login (OBS-04).
+   Se agregó el campo de correo: el formulario original no lo tenía y es el
+   usuario con el que se inicia sesión. #}
+
+{% block titulo %}Crea tu cuenta{% endblock %}
+
+{% block estilos_base %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/registro/registro.css') }}">
+{% endblock %}
+
+{% block encabezado %}{% endblock %}
+{% block mensajes %}{% endblock %}
+{% block pie %}{% endblock %}
+{% block extras %}{% endblock %}
+{% block scripts_base %}{% endblock %}
+
+{% macro opcion(campo, valor, etiqueta=None) -%}
+<option value="{{ valor }}" {% if valores.get(campo) == valor %}selected{% endif %}>{{ etiqueta or valor }}</option>
+{%- endmacro %}
+
+{% block principal %}
+<div class="lienzo">
+
+  <aside class="vitrina">
+    <div class="vitrina-contenido">
+      <p class="vitrina-marca">Nubia</p>
+      <h1 class="vitrina-titulo">Tu belleza,<br>tu ritual.</h1>
+      <p class="vitrina-texto">Crea tu cuenta y descubre una selección propia de maquillaje, skincare y
+        fragancias pensada para ti.</p>
+      <ul class="vitrina-lista">
+        <li>Envíos a todo el Perú</li>
+        <li>Acumula Magenta Points con cada compra</li>
+        <li>Asesoría de belleza personalizada</li>
+      </ul>
+    </div>
+    <div class="vitrina-decoracion" aria-hidden="true">
+      <span class="mancha m1"></span>
+      <span class="mancha m2"></span>
+      <span class="mancha m3"></span>
+    </div>
+  </aside>
+
+  <main class="panel-formulario">
+    <form class="formulario" method="post" action="{{ url_for('registro') }}">
+
+      <div class="formulario-cabecera">
+        <a class="volver" href="{{ url_for('inicio') }}">← Volver a la tienda</a>
+        <h2>¿Aún no tienes cuenta?</h2>
+        <p class="subtitulo">Regístrate en un par de minutos.</p>
+      </div>
+
+      {% include "partials/_mensajes.html" %}
+
+      <section class="bloque">
+        <h3 class="bloque-titulo">Datos personales</h3>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Valentina" required maxlength="60"
+              value="{{ valores.get('nombre', '') }}" autocomplete="given-name">
+          </div>
+          <div class="campo">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Ejemplo: Ramos" required maxlength="60"
+              value="{{ valores.get('apellido', '') }}" autocomplete="family-name">
+          </div>
+          <div class="campo campo-ancho">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required maxlength="120"
+              value="{{ valores.get('email', '') }}" autocomplete="email">
+          </div>
+          <div class="campo">
+            <label for="tipo_documento">Tipo de documento *</label>
+            <select id="tipo_documento" name="tipo_documento" required>
+              <option value="" {% if not valores.get('tipo_documento') %}selected{% endif %} disabled>Selecciona una opción</option>
+              {{ opcion('tipo_documento', 'DNI') }}
+              {{ opcion('tipo_documento', 'CE', 'Carné de extranjería') }}
+              {{ opcion('tipo_documento', 'PASAPORTE', 'Pasaporte') }}
+            </select>
+          </div>
+          <div class="campo">
+            <label for="numero_documento">N.º de documento *</label>
+            <input type="text" id="numero_documento" name="numero_documento" placeholder="Ejemplo: 76543210" required
+              maxlength="20" value="{{ valores.get('numero_documento', '') }}">
+          </div>
+          <div class="campo campo-ancho">
+            <label for="telefono">Celular *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ejemplo: 987 654 321" required maxlength="20"
+              value="{{ valores.get('telefono', '') }}" autocomplete="tel">
+          </div>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3 class="bloque-titulo">Datos de envío</h3>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="departamento">Departamento *</label>
+            <select id="departamento" name="departamento" required>
+              <option value="" {% if not valores.get('departamento') %}selected{% endif %} disabled>Selecciona una opción</option>
+              {% for d in ['Lima', 'Arequipa', 'La Libertad', 'Piura', 'Cusco'] %}{{ opcion('departamento', d) }}{% endfor %}
+            </select>
+          </div>
+          <div class="campo">
+            <label for="provincia">Provincia *</label>
+            <input type="text" id="provincia" name="provincia" placeholder="Ejemplo: Lima" required maxlength="60"
+              value="{{ valores.get('provincia', '') }}">
+          </div>
+          <div class="campo">
+            <label for="distrito">Distrito *</label>
+            <input type="text" id="distrito" name="distrito" placeholder="Ejemplo: Los Olivos" required maxlength="60"
+              value="{{ valores.get('distrito', '') }}">
+          </div>
+          <div class="campo campo-ancho">
+            <label for="direccion">Dirección *</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Avenida, calle, jirón" required
+              maxlength="150" value="{{ valores.get('direccion', '') }}" autocomplete="street-address">
+          </div>
+          <div class="campo campo-ancho">
+            <label for="referencia">Referencia de dirección</label>
+            <input type="text" id="referencia" name="referencia" placeholder="Ejemplo: frente al parque"
+              maxlength="100" value="{{ valores.get('referencia', '') }}">
+          </div>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h3 class="bloque-titulo">Accede con una contraseña</h3>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="password">Contraseña *</label>
+            <div class="campo-clave">
+              <input type="password" id="password" name="password" placeholder="Crea una contraseña" required
+                minlength="8" autocomplete="new-password">
+              <button type="button" class="alternar-clave" data-objetivo="password"
+                aria-label="Mostrar contraseña">👁</button>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="password_confirmar">Confirmar contraseña *</label>
+            <div class="campo-clave">
+              <input type="password" id="password_confirmar" name="password_confirmar"
+                placeholder="Repite la contraseña" required minlength="8" autocomplete="new-password">
+              <button type="button" class="alternar-clave" data-objetivo="password_confirmar"
+                aria-label="Mostrar contraseña">👁</button>
+            </div>
+          </div>
+        </div>
+        <p class="nota-clave">Debe incluir una mayúscula, un número y al menos 8 caracteres.</p>
+      </section>
+
+      <section class="bloque bloque-opciones">
+        <label class="opcion">
+          <input type="checkbox" name="terminos" value="si" required {% if valores.get('terminos') %}checked{% endif %}>
+          <span>Acepto los términos y condiciones y el tratamiento de mis datos personales *</span>
+        </label>
+      </section>
+
+      <button type="submit" class="boton-crear">Crear mi cuenta</button>
+
+      <p class="pie-formulario">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+
+    </form>
+  </main>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Mostrar / ocultar contraseña
+  document.querySelectorAll(".alternar-clave").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      var campo = document.getElementById(boton.dataset.objetivo);
+      var visible = campo.type === "text";
+      campo.type = visible ? "password" : "text";
+      boton.classList.toggle("activo", !visible);
+    });
+  });
+  // Aviso inmediato si las contraseñas no coinciden (el servidor vuelve a validarlo).
+  var confirmar = document.getElementById("password_confirmar");
+  confirmar.addEventListener("input", function () {
+    var clave = document.getElementById("password").value;
+    confirmar.setCustomValidity(confirmar.value && confirmar.value !== clave ? "Las contraseñas no coinciden." : "");
+  });
+</script>
+{% endblock %}

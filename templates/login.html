@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{# Inicio de sesión del cliente (diseño de Abel, inicio_sesion.html). El
+   formulario se envía a /login de nubia-web, que llama a
+   POST /api/v1/auth/cliente/login y guarda el JWT en la sesión de Flask. #}
+
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block estilos_base %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inicio_sesion.css') }}">
+{% endblock %}
+
+{% block encabezado %}{% endblock %}
+{% block mensajes %}{% endblock %}
+{% block pie %}{% endblock %}
+{% block extras %}{% endblock %}
+{% block scripts_base %}{% endblock %}
+
+{% block principal %}
+<main class="contenedor-login">
+
+  <section class="panel-visual">
+    <div class="fondo-degradado"></div>
+    <div class="forma-decorativa forma-uno"></div>
+    <div class="forma-decorativa forma-dos"></div>
+
+    <svg class="liston-decorativo" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true">
+      <path d="M -20 120 C 120 60, 180 220, 320 190 S 480 340, 380 430 S 200 560, 300 660"
+        stroke="url(#gradienteListon)" stroke-width="2.5" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="gradienteListon" x1="0" y1="0" x2="500" y2="700" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F6C9A0" />
+          <stop offset="55%" stop-color="#FF4FA0" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.6" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="marca-visual">
+      <a href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia"
+          class="icono-flor-marca"></a>
+    </header>
+
+    <div class="tarjetas-flotantes">
+      <article class="tarjeta-flotante tarjeta-citas">
+        <p class="etiqueta-tarjeta">Magenta Points</p>
+        <div class="fila-valor-tarjeta">
+          <span class="valor-tarjeta">1 pt</span>
+          <span class="variacion-tarjeta">por cada S/ 3</span>
+        </div>
+        <svg class="mini-grafico" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,28 15,22 30,26 45,14 60,18 75,6 100,2" fill="none" stroke="#FF2D95" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </article>
+
+      <article class="tarjeta-flotante tarjeta-clientas">
+        <p class="etiqueta-tarjeta">Clientas felices</p>
+        <div class="fila-valor-tarjeta">
+          <span class="valor-tarjeta">+2M</span>
+          <span class="variacion-tarjeta">4.9★</span>
+        </div>
+        <div class="mini-barras">
+          <span style="height: 40%;"></span>
+          <span style="height: 65%;"></span>
+          <span style="height: 50%;"></span>
+          <span style="height: 85%;"></span>
+          <span style="height: 70%;"></span>
+          <span style="height: 100%;"></span>
+        </div>
+      </article>
+    </div>
+
+    <footer class="pie-visual">
+      <p class="eslogan">Belleza que se nota,<br>cuidado que se siente.</p>
+    </footer>
+  </section>
+
+  <section class="panel-formulario">
+    <div class="contenido-formulario">
+
+      <div class="marca-formulario marca-visual">
+        <a href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia"
+            class="icono-flor-marca"></a>
+      </div>
+      <p class="subtitulo">Ingresa con tu correo y tu contraseña</p>
+
+      <form class="formulario" method="post" action="{{ url_for('login') }}">
+        {% include "partials/_mensajes.html" %}
+
+        <input type="hidden" name="siguiente" value="{{ siguiente }}">
+
+        <div class="grupo-campo">
+          <label class="etiqueta-campo" for="usuario">Correo electrónico</label>
+          <input class="entrada-campo" type="email" id="usuario" name="usuario" placeholder="tucorreo@ejemplo.com"
+            autocomplete="username" value="{{ correo }}" required>
+        </div>
+
+        <div class="grupo-campo">
+          <div class="fila-etiqueta-enlace">
+            <label class="etiqueta-campo" for="contrasena">Contraseña</label>
+          </div>
+          <div class="envoltorio-contrasena">
+            <input class="entrada-campo" type="password" id="contrasena" name="contrasena" placeholder="••••••••••••"
+              autocomplete="current-password" required>
+            <button class="boton-ver-contrasena" type="button" aria-label="Mostrar contraseña" id="botonVerContrasena">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="boton-ingresar" type="submit">
+          <span>Iniciar sesión</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="texto-nueva-cuenta">¿Aún no tienes cuenta? <a class="enlace-solicitar"
+          href="{{ url_for('registro') }}">Regístrate gratis</a></p>
+      <p class="texto-nueva-cuenta"><a class="enlace-solicitar" href="{{ url_for('inicio') }}">← Volver a la tienda</a></p>
+
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById("botonVerContrasena").addEventListener("click", function () {
+    var campo = document.getElementById("contrasena");
+    campo.type = campo.type === "password" ? "text" : "password";
+  });
+</script>
+{% endblock %}
