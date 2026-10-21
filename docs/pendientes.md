@@ -1,15 +1,13 @@
 # Pendientes de la tienda
 
-Revisado el 21/10/2026.
-
 ## Funciones
 
-- **Fase 2**: chat con IA y probador virtual, que Abel armó en la rama `abel-nuevo` del backend.
+- Chat con IA y probador virtual, que Abel armó en la rama `abel-nuevo` del backend.
   Sus puntos de entrada están ocultos en `base.html` e `inicio.html` con un comentario. Necesitan
   endpoints nuevos en la API y claves propias (la clave de Gemini de esa rama está expuesta y no se
   reutiliza).
-- Citas con especialistas (Sprint 4).
-- Sucursales (HU18): falta el endpoint en la API y la página.
+- Citas con especialistas.
+- Sucursales: falta el endpoint en la API y la página.
 - Carrusel administrable: hoy las imágenes del carrusel son fijas.
 - Pago con pasarela real y envío sumado al total.
 
