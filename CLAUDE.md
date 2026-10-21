@@ -64,10 +64,20 @@ modifica ni se ejecuta.
 
 ## Verificación
 
-No hay runner de tests en este repo. Antes de un commit se revisan las rutas tocadas con
-`app.test_client()` (código de estado, sin errores en la plantilla) y la pantalla con Playwright,
-en escritorio y en celular, sin errores en la consola ni archivos que respondan 404. Se verifica
-por comportamiento: cualquier JS que cargue una plantilla debe llamar solo a rutas que existen.
+Los **recorridos de cliente** (`pruebas/`, descritos en `docs/recorridos.md`) prueban la tienda
+como la usaría una persona: escribir en el buscador, presionar botones, usar el carrito, comprar,
+en escritorio y en celular. Corren contra la base de prueba (`aruma_db_test`), nunca contra la de
+desarrollo. Los comandos están en el `README.md`.
+
+- Antes de un commit que toque páginas, plantillas, CSS o JS, corre los recorridos en modo rápido.
+  Si cambias cómo se comporta una pantalla, **primero** actualiza su caso de uso en
+  `docs/recorridos.md` y después el código del recorrido.
+- Los recorridos buscan los elementos por su texto o su función (`pruebas/paginas/`), no por
+  clases CSS: si cambias el nombre visible de un botón o campo, corrígelo en ese archivo.
+- Para **ver** cómo se comporta una pantalla (animaciones, sugerencias, carrito), usa el modo
+  demostración, que va más lento, con la ventana visible y graba video.
+- Se verifica por comportamiento: cualquier JS que cargue una plantilla debe llamar solo a rutas
+  que existen, sin errores en la consola ni archivos que respondan 404.
 
 ## Secretos
 
