@@ -22,14 +22,13 @@
   /* Tipografía */
 
   /* Forma */
-  --radio-sm: 8px;
-  --radio-md: 14px;
-  --radio-lg: 22px;
-  --radio-pastilla: 999px;
+  --radio-sm: var(--radio-chico);
+  --radio-md: var(--radio-tarjeta);
+  --radio-lg: var(--radio-tarjeta);
+  --radio-pastilla: var(--radio-boton);
 
   /* Sombra */
-  --sombra-tarjeta: 0 2px 4px rgba(23, 22, 26, 0.04), 0 12px 28px -12px rgba(23, 22, 26, 0.10);
-  --sombra-flotante: 0 18px 40px -14px rgba(236, 12, 124, 0.35);
+  --sombra-flotante: var(--sombra-magenta);
 
   /* Movimiento */
   --curva-suave: cubic-bezier(.22, 1, .36, 1);
@@ -102,5 +101,5 @@ a:focus-visible,
 input:focus-visible {
   outline: 2.5px solid var(--aruma-rosa);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--radio-chico);
 }

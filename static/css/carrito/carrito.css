@@ -45,7 +45,7 @@
   background: var(--aruma-rosa);
   border-color: var(--aruma-rosa);
   color: var(--aruma-blanco);
-  box-shadow: 0 0 0 6px var(--aruma-rosa-claro);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
   animation: aruma-pulso-paso 2.2s ease-in-out infinite;
 }
 
@@ -75,8 +75,8 @@
 }
 
 @keyframes aruma-pulso-paso {
-  0%, 100% { box-shadow: 0 0 0 6px var(--aruma-rosa-claro); }
-  50% { box-shadow: 0 0 0 9px var(--aruma-rosa-claro); }
+  0%, 100% { box-shadow: 0 0 0 3px var(--magenta-suave); }
+  50% { box-shadow: 0 0 0 3px var(--magenta-suave); }
 }
 
 /* --- Layout principal ------------------------------------------------ */

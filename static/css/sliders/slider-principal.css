@@ -158,7 +158,7 @@
 
     border: 1px solid var(--magenta);
 
-    border-radius: 30px;
+    border-radius: var(--radio-boton);
 
     color: var(--magenta);
 
@@ -576,7 +576,7 @@
 .nubiaHeroPunto--activo {
     width: 25px;
 
-    border-radius: 10px;
+    border-radius: var(--radio-campo);
 
     background: var(--magenta);
 }

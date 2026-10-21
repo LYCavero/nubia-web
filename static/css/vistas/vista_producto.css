@@ -150,7 +150,7 @@ a {
    display: flex;
    align-items: center;
    background: #f2f2f2;
-   border-radius: 24px;
+   border-radius: var(--radio-tarjeta);
    padding: 8px 18px;
    gap: 12px;
  }
@@ -383,7 +383,7 @@ a {
      padding: 5rem 2rem 2rem;
      transform: translateX(100%);
      transition: transform .45s cubic-bezier(.65, 0, .35, 1);
-     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+     box-shadow: var(--sombra-elevada);
      z-index: 600;
    }
 
@@ -489,7 +489,7 @@ section {
     font-size: 11px;
     font-weight: bold;
     padding: 3px 8px;
-    border-radius: 20px;
+    border-radius: var(--radio-tarjeta);
     display: inline-block;
     margin-bottom: 5px;
 }
@@ -535,7 +535,7 @@ section {
   .encabezado {
     width: 100%;
     background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--sombra-tarjeta);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -570,7 +570,7 @@ section {
     display: flex;
     align-items: center;
     background: #f4f4f5;
-    border-radius: 50px;
+    border-radius: var(--radio-boton);
     padding: 8px 16px;
     border: 1px solid transparent;
     transition: all 0.3s ease;
@@ -578,7 +578,7 @@ section {
   .buscador:focus-within {
     background: #fff;
     border-color: var(--magenta);
-    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+    box-shadow: 0 0 0 3px var(--magenta-suave);
   }
   .buscador input {
     width: 100%;
@@ -740,7 +740,7 @@ section {
       left: 0;
       width: 100%;
       background: #ffffff;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      box-shadow: var(--sombra-tarjeta);
       padding: 15px;
       gap: 15px;
     }
@@ -748,13 +748,13 @@ section {
  .boton-entrar-al-sistema {
    position: relative;
    padding: .65rem 1.6rem;
-   border-radius: 50px;
+   border-radius: var(--radio-boton);
    background: linear-gradient(135deg, var(--magenta), var(--magenta-oscuro));
    color: #fff;
    font-weight: 600;
    font-size: .85rem;
    overflow: hidden;
-   box-shadow: 0 6px 18px var(--sombra-magenta);
+   box-shadow: var(--sombra-magenta);
    transition: transform .3s, box-shadow .3s;
  }
 
@@ -774,7 +774,7 @@ section {
 
  .boton-entrar-al-sistema:hover {
    transform: translateY(-3px);
-   box-shadow: 0 10px 26px var(--sombra-magenta);
+   box-shadow: var(--sombra-magenta);
  }
 
  .boton-entrar-al-sistema:hover::before {
@@ -994,7 +994,7 @@ section {
   display: flex;
   align-items: center;
   border: 1.5px solid var(--rosa-principal);
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   overflow: hidden;
   height: 48px;
 }
@@ -1021,7 +1021,7 @@ section {
   min-width: 200px;
   height: 48px;
   border: none;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   background: var(--rosa-principal);
   color: var(--blanco);
   font-size: 15px;
@@ -1068,7 +1068,7 @@ section {
 /* Franja de cuotas */
 .franja-cuotas {
   background: var(--rosa-claro);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -1105,7 +1105,7 @@ section {
 
 .tarjeta-beneficio {
   background: var(--gris-fondo-tarjeta);
-  border-radius: 12px;
+  border-radius: var(--radio-campo);
   padding: 18px;
   display: flex;
   align-items: flex-start;

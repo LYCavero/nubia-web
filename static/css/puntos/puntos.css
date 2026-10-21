@@ -97,7 +97,7 @@
     display: flex;
     align-items: center;
     background: #f4f4f4;
-    border-radius: 30px;
+    border-radius: var(--radio-boton);
     padding: 8px 20px;
     width: 400px;
     border: 1px solid transparent;
@@ -142,7 +142,7 @@
     font-size: 13px;
     border: 1px solid var(--color-magenta);
     padding: 5px 12px;
-    border-radius: 15px;
+    border-radius: var(--radio-tarjeta);
     transition: all 0.3s ease;
 }
 
@@ -235,9 +235,9 @@
     align-items: center;
     justify-content: space-between;
     background: linear-gradient(135deg, #fff0f5 0%, var(--magenta-suave) 100%);
-    border-radius: 30px;
+    border-radius: var(--radio-tarjeta);
     padding: 40px 60px;
-    box-shadow: 0 15px 35px rgba(230, 0, 126, 0.08);
+    box-shadow: var(--sombra-magenta);
     animation: zoomInHero 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -269,7 +269,7 @@
     text-align: center;
     font-weight: 700;
     font-size: 20px;
-    box-shadow: 0 10px 25px rgba(230, 0, 126, 0.4);
+    box-shadow: var(--sombra-magenta);
     animation: floatCircle 4s ease-in-out infinite, pulseGlow 2s infinite;
     margin-bottom: 20px;
 }
@@ -288,15 +288,15 @@
 
 @keyframes pulseGlow {
     0% {
-        box-shadow: 0 0 0 0 rgba(230, 0, 126, 0.5);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 
     70% {
-        box-shadow: 0 0 0 20px rgba(230, 0, 126, 0);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 
     100% {
-        box-shadow: 0 0 0 0 rgba(230, 0, 126, 0);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 }
 
@@ -317,7 +317,7 @@
 .btn-principal,
 .btn-secundario {
     padding: 12px 25px;
-    border-radius: 30px;
+    border-radius: var(--radio-boton);
     font-weight: 600;
     cursor: pointer;
     font-size: 14px;
@@ -328,13 +328,13 @@
     background-color: var(--color-magenta);
     color: white;
     border: none;
-    box-shadow: 0 5px 15px rgba(230, 0, 126, 0.3);
+    box-shadow: var(--sombra-magenta);
 }
 
 .btn-principal:hover {
     background-color: var(--color-magenta-oscuro);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(230, 0, 126, 0.4);
+    box-shadow: var(--sombra-magenta);
 }
 
 .btn-secundario {
@@ -411,9 +411,9 @@
 .paso-card {
     background: #fff;
     padding: 25px;
-    border-radius: 20px;
+    border-radius: var(--radio-tarjeta);
     width: 220px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--sombra-elevada);
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     animation: popIn 0.8s ease both;
 }
@@ -452,7 +452,7 @@
 
 .paso-card:hover {
     transform: translateY(-10px) scale(1.03);
-    box-shadow: 0 15px 35px rgba(230, 0, 126, 0.15);
+    box-shadow: var(--sombra-magenta);
     border: 1px solid rgba(230, 0, 126, 0.2);
 }
 
@@ -511,8 +511,8 @@
 .tabla-contenedor {
     overflow-x: auto;
     background: white;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-elevada);
     border: 1px solid #f0f0f0;
 }
 
@@ -586,16 +586,16 @@
 @keyframes pulsePoint {
     0% {
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 rgba(230, 0, 126, 0.4);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 
     70% {
         transform: scale(1.1);
-        box-shadow: 0 0 0 6px rgba(230, 0, 126, 0);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 
     100% {
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 rgba(230, 0, 126, 0);
+        box-shadow: 0 0 0 3px var(--magenta-suave);
     }
 }

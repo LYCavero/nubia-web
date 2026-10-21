@@ -7,9 +7,8 @@
   --color-fondo: #ffffff;
   --color-descuento-bg: var(--magenta-suave);
   --color-descuento-texto: var(--magenta);
-  --sombra-tarjeta: 0 2px 10px rgba(0, 0, 0, 0.06);
-  --sombra-tarjeta-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
-  --radio: 14px;
+  --sombra-tarjeta-hover: var(--sombra-elevada);
+  --radio: var(--radio-tarjeta);
   --transicion-carrusel: 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -106,7 +105,7 @@ body {
   background: var(--color-magenta);
   border-color: var(--color-magenta);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(230, 0, 126, 0.35);
+  box-shadow: var(--sombra-magenta);
 }
 
 .slider-flecha:active {
@@ -171,7 +170,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: var(--radio-tarjeta);
   z-index: 1;
 }
 
@@ -246,7 +245,7 @@ body {
   color: var(--color-descuento-texto);
   background: var(--color-descuento-bg);
   padding: 2px 8px;
-  border-radius: 20px;
+  border-radius: var(--radio-tarjeta);
 }
 
 /* ---------- Botón agregar al carrito ---------- */
@@ -255,7 +254,7 @@ body {
   margin-top: auto;
   width: 100%;
   padding: 11px 12px;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   border: 1.5px solid var(--color-magenta);
   background: #fff;
   color: var(--color-magenta);
@@ -268,7 +267,7 @@ body {
 .btn-agregar:hover {
   background: var(--color-magenta);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(230, 0, 126, 0.3);
+  box-shadow: var(--sombra-magenta);
 }
 
 .btn-agregar:active {
@@ -314,7 +313,7 @@ body {
   background: var(--color-texto);
   color: #fff;
   padding: 12px 22px;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   font-size: 14px;
   opacity: 0;
   pointer-events: none;

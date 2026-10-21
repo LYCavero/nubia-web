@@ -174,7 +174,7 @@ body {
   background-color: var(--magenta);
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radio-chico);
   font-size: 14px;
   cursor: pointer;
   font-family: var(--fuente-texto);

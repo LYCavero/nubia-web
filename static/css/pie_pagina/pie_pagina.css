@@ -120,7 +120,7 @@
     gap: 10px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 8px;
+    border-radius: var(--radio-chico);
     padding: 10px 12px;
     color: var(--pfa-texto);
     text-decoration: none;
@@ -157,7 +157,7 @@
     line-height: 1.2;
     text-align: center;
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: var(--radio-chico);
     white-space: nowrap;
 }
 

@@ -54,9 +54,9 @@
     background-color: #ffffff;
     padding: 8px 22px 8px 8px;
     /* Más espacio interno */
-    border-radius: 60px;
+    border-radius: var(--radio-boton);
     text-decoration: none;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--sombra-tarjeta);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
 }
@@ -64,7 +64,7 @@
 /* Animación al pasar el mouse */
 .tarjeta-categoria:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.15);
+    box-shadow: var(--sombra-magenta);
     background-color: #fff0f3;
 }
 

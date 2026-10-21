@@ -8,7 +8,7 @@
     --text-muted: var(--texto-suave);
     --border-color: #cbd5e1;
     --card-bg: #ffffff;
-    --radius: 16px;
+    --radius: var(--radio-tarjeta);
 }
 
 /* Selectores acotados a la página: en nubia-web el libro vive dentro del
@@ -34,7 +34,7 @@
     max-width: 900px;
     background: var(--card-bg);
     border-radius: var(--radius);
-    box-shadow: 0 10px 25px -5px rgba(230, 0, 126, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--sombra-magenta);
     overflow: hidden;
     border: 1px solid rgba(230, 0, 126, 0.1);
 }
@@ -77,14 +77,14 @@
     margin-bottom: 2.5rem;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: var(--radio-campo);
     padding: 1.5rem;
     transition: all 0.3s ease;
 }
 
 .form-section:hover {
     border-color: rgba(230, 0, 126, 0.3);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--sombra-tarjeta);
 }
 
 .section-title {
@@ -140,7 +140,7 @@
     width: 100%;
     padding: 0.75rem 1rem;
     border: 1.5px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: var(--radio-chico);
     font-size: 0.95rem;
     color: var(--text-main);
     background-color: #f8fafc;
@@ -153,7 +153,7 @@
 .nubia-form textarea:focus {
     border-color: var(--primary-magenta);
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(230, 0, 126, 0.1);
+    box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 .nubia-form textarea {
@@ -170,7 +170,7 @@
 /* Upload Box */
 .upload-box {
     border: 2px dashed var(--border-color);
-    border-radius: 8px;
+    border-radius: var(--radio-chico);
     padding: 2rem;
     text-align: center;
     background: #f8fafc;
@@ -192,7 +192,7 @@
 /* Important Notice Box */
 .notice-box {
     background: #f1f5f9;
-    border-radius: 8px;
+    border-radius: var(--radio-chico);
     padding: 1.25rem;
     font-size: 0.85rem;
     color: var(--text-muted);
@@ -220,7 +220,7 @@
     padding: 0.85rem 2.5rem;
     font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: var(--radio-chico);
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
 }

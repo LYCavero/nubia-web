@@ -7,8 +7,8 @@
     --crema: #FFF6FA;
     --tinta: var(--texto);
     --oro: #C9A227;
-    --sombra: 0 20px 40px -20px rgba(122, 14, 82, .35);
-    --radio: 14px;
+    --sombra: var(--sombra-elevada);
+    --radio: var(--radio-tarjeta);
 }
 
 * {
@@ -363,7 +363,7 @@ input[type="password"],
 select {
     border: 1.5px solid var(--borde);
     background: #fff;
-    border-radius: 10px;
+    border-radius: var(--radio-campo);
     padding: 12px 14px;
     font-family: var(--fuente-texto);
     font-size: .92rem;
@@ -380,7 +380,7 @@ input::placeholder {
 input:focus,
 select:focus {
     border-color: var(--magenta);
-    box-shadow: 0 0 0 4px rgba(214, 18, 125, .12);
+    box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 select {
@@ -452,7 +452,7 @@ select {
     width: 100%;
     padding: 15px;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radio-campo);
     background: linear-gradient(120deg, var(--magenta), var(--magenta-oscuro));
     color: #fff;
     font-family: var(--fuente-texto);
@@ -466,7 +466,7 @@ select {
 
 .boton-crear:hover {
     transform: translateY(-1px);
-    box-shadow: 0 24px 40px -18px rgba(122, 14, 82, .45);
+    box-shadow: var(--sombra-elevada);
 }
 
 .boton-crear:active {

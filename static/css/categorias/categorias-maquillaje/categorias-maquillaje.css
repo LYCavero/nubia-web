@@ -11,11 +11,11 @@
   --oro: #c9a24b;
   --verde-ok: #1c7c54;
 
-  --radio-s: 10px;
-  --radio-m: 16px;
-  --radio-l: 26px;
-  --sombra: 0 10px 30px -14px rgba(43, 33, 24, 0.25);
-  --sombra-suave: 0 2px 10px rgba(43, 33, 24, 0.06);
+  --radio-s: var(--radio-campo);
+  --radio-m: var(--radio-tarjeta);
+  --radio-l: var(--radio-tarjeta);
+  --sombra: var(--sombra-elevada);
+  --sombra-suave: var(--sombra-tarjeta);
 
 }
 
@@ -100,7 +100,7 @@ svg {
   align-items: center;
   background: #fff;
   border: 1px solid var(--gris-borde);
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   padding: 6px 6px 6px 18px;
   max-width: 520px;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -108,7 +108,7 @@ svg {
 
 .topbar__buscador:focus-within {
   border-color: var(--fresa-luz);
-  box-shadow: 0 0 0 4px rgba(224, 23, 108, 0.1);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 .topbar__buscador input {
@@ -182,7 +182,7 @@ svg {
   font-style: italic;
   font-family: var(--fuente-texto);
   padding: 4px 16px;
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   margin-bottom: 18px;
 }
 
@@ -281,7 +281,7 @@ svg {
 
 .orden select {
   border: 1px solid var(--gris-borde);
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   padding: 8px 14px;
   font-size: 0.88rem;
   color: var(--carbon);
@@ -401,7 +401,7 @@ svg {
   justify-content: space-between;
   gap: 6px;
   padding: 5px 2px;
-  border-radius: 8px;
+  border-radius: var(--radio-chico);
 }
 
 .lista-opciones li:hover {
@@ -423,7 +423,7 @@ svg {
   width: 17px;
   height: 17px;
   border: 1.6px solid #d9c9ce;
-  border-radius: 5px;
+  border-radius: var(--radio-chico);
   display: grid;
   place-content: center;
   flex-shrink: 0;
@@ -483,7 +483,7 @@ svg {
 .input-nueva-opcion {
   flex: 1;
   border: 1px dashed var(--gris-borde);
-  border-radius: 8px;
+  border-radius: var(--radio-chico);
   padding: 7px 10px;
   font-size: 0.8rem;
   background: var(--crema);
@@ -500,7 +500,7 @@ svg {
   background: var(--fondo-rosa);
   color: var(--fresa);
   width: 30px;
-  border-radius: 8px;
+  border-radius: var(--radio-chico);
   font-size: 1rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -519,7 +519,7 @@ svg {
 #input-nueva-categoria {
   width: 100%;
   border: 1.5px dashed var(--fresa-luz);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   padding: 10px 12px;
   font-size: 0.85rem;
   color: var(--fresa-oscura);
@@ -534,7 +534,7 @@ svg {
 
 #input-nueva-categoria:focus {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(224, 23, 108, 0.1);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 /* botón flotante para abrir filtros en móvil */
@@ -545,7 +545,7 @@ svg {
   background: var(--fresa);
   color: #fff;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   padding: 12px 20px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -607,7 +607,7 @@ svg {
   letter-spacing: 0.3px;
   text-transform: uppercase;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   z-index: 2;
 }
 
@@ -657,7 +657,7 @@ svg {
 
 .icono-labial {
   clip-path: polygon(50% 0%, 70% 15%, 70% 55%, 60% 100%, 40% 100%, 30% 55%, 30% 15%);
-  border-radius: 8px 8px 4px 4px;
+  border-radius: var(--radio-chico) var(--radio-chico) var(--radio-chico) var(--radio-chico);
 }
 
 .icono-mascara {
@@ -678,7 +678,7 @@ svg {
 }
 
 .icono-base {
-  border-radius: 14px 14px 30% 30%;
+  border-radius: var(--radio-tarjeta) var(--radio-tarjeta) 30% 30%;
 }
 
 .icono-delineador {
@@ -690,11 +690,11 @@ svg {
 }
 
 .icono-aerosol {
-  border-radius: 30% 30% 10px 10px;
+  border-radius: 30% 30% var(--radio-campo) var(--radio-campo);
 }
 
 .icono-bolso {
-  border-radius: 10px 10px 28px 28px;
+  border-radius: var(--radio-campo) var(--radio-campo) var(--radio-tarjeta) var(--radio-tarjeta);
 }
 
 .tarjeta__info {
@@ -751,7 +751,7 @@ svg {
   color: var(--fresa);
   background: var(--fondo-rosa);
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: var(--radio-chico);
 }
 
 .btn-anadir {
@@ -764,7 +764,7 @@ svg {
   background: #fff;
   color: var(--carbon);
   padding: 10px 12px;
-  border-radius: 999px;
+  border-radius: var(--radio-boton);
   font-size: 0.86rem;
   font-weight: 600;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -971,7 +971,7 @@ svg {
   display: flex;
   align-items: center;
   background: #f2f2f2;
-  border-radius: 24px;
+  border-radius: var(--radio-tarjeta);
   padding: 8px 18px;
   gap: 12px;
 }
@@ -1205,7 +1205,7 @@ svg {
     padding: 5rem 2rem 2rem;
     transform: translateX(100%);
     transition: transform .45s cubic-bezier(.65, 0, .35, 1);
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--sombra-elevada);
     z-index: 600;
   }
 
@@ -1311,7 +1311,7 @@ svg {
   font-size: 11px;
   font-weight: bold;
   padding: 3px 8px;
-  border-radius: 20px;
+  border-radius: var(--radio-tarjeta);
   display: inline-block;
   margin-bottom: 5px;
 }
@@ -1358,7 +1358,7 @@ svg {
 .encabezado {
   width: 100%;
   background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--sombra-tarjeta);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -1399,7 +1399,7 @@ svg {
   display: flex;
   align-items: center;
   background: #f4f4f5;
-  border-radius: 50px;
+  border-radius: var(--radio-boton);
   padding: 8px 16px;
   border: 1px solid transparent;
   transition: all 0.3s ease;
@@ -1408,7 +1408,7 @@ svg {
 .buscador:focus-within {
   background: #fff;
   border-color: var(--magenta);
-  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+  box-shadow: 0 0 0 3px var(--magenta-suave);
 }
 
 .buscador input {
@@ -1586,7 +1586,7 @@ svg {
     left: 0;
     width: 100%;
     background: #ffffff;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--sombra-tarjeta);
     padding: 15px;
     gap: 15px;
   }
@@ -1595,13 +1595,13 @@ svg {
 .boton-entrar-al-sistema {
   position: relative;
   padding: .65rem 1.6rem;
-  border-radius: 50px;
+  border-radius: var(--radio-boton);
   background: linear-gradient(135deg, var(--magenta), var(--magenta-oscuro));
   color: #fff;
   font-weight: 600;
   font-size: .85rem;
   overflow: hidden;
-  box-shadow: 0 6px 18px var(--sombra-magenta);
+  box-shadow: var(--sombra-magenta);
   transition: transform .3s, box-shadow .3s;
 }
 
@@ -1621,7 +1621,7 @@ svg {
 
 .boton-entrar-al-sistema:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 26px var(--sombra-magenta);
+  box-shadow: var(--sombra-magenta);
 }
 
 .boton-entrar-al-sistema:hover::before {
@@ -1862,7 +1862,7 @@ svg {
   display: flex;
   align-items: center;
   border: 1.5px solid var(--rosa-principal);
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   overflow: hidden;
   height: 48px;
 }
@@ -1889,7 +1889,7 @@ svg {
   min-width: 200px;
   height: 48px;
   border: none;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   background: var(--rosa-principal);
   color: var(--blanco);
   font-size: 15px;
@@ -1936,7 +1936,7 @@ svg {
 /* Franja de cuotas */
 .franja-cuotas {
   background: var(--rosa-claro);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -1973,7 +1973,7 @@ svg {
 
 .tarjeta-beneficio {
   background: var(--gris-fondo-tarjeta);
-  border-radius: 12px;
+  border-radius: var(--radio-campo);
   padding: 18px;
   display: flex;
   align-items: flex-start;
@@ -2134,7 +2134,7 @@ svg {
     border-radius: 0;
     transform: translateX(-105%);
     transition: transform 0.3s ease;
-    box-shadow: 20px 0 40px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--sombra-elevada);
   }
 
   .sidebar.visible {
