@@ -1,8 +1,8 @@
 :root {
-    --color-magenta: #e6007e;
-    --color-magenta-oscuro: #b80064;
+    --color-magenta: var(--magenta);
+    --color-magenta-oscuro: var(--magenta-oscuro);
     --color-fondo: #fff5f8;
-    --color-texto: #333333;
+    --color-texto: var(--texto);
     --color-gris-claro: #fcfcfc;
 }
 
@@ -234,7 +234,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(135deg, #fff0f5 0%, #ffe6f0 100%);
+    background: linear-gradient(135deg, #fff0f5 0%, var(--magenta-suave) 100%);
     border-radius: 30px;
     padding: 40px 60px;
     box-shadow: 0 15px 35px rgba(230, 0, 126, 0.08);

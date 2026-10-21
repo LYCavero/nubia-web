@@ -1,6 +1,6 @@
 .pie_fucsia_aruma {
-    --pfa-fucsia: #E6007A;
-    --pfa-fucsia-oscuro: #B8005F;
+    --pfa-fucsia: var(--magenta);
+    --pfa-fucsia-oscuro: var(--magenta-oscuro);
     --pfa-texto: #FFFFFF;
     --pfa-texto-suave: rgba(255, 255, 255, 0.82);
     --pfa-gris-copyright: #E9E7E7;

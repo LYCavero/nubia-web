@@ -1,13 +1,11 @@
  /* ============ VARIABLES DE MARCA ============ */
  :root {
-   --magenta: #e6007e;
-   --magenta-oscuro: #9c0057;
-   --magenta-brillante: #ff2f9e;
-   --rosa-suave: #ffe3f0;
-   --rosa-piel: #ffd0e6;
+   --magenta-brillante: var(--magenta);
+   --rosa-suave: var(--magenta-suave);
+   --rosa-piel: var(--magenta-suave);
    --crema: #fff8fb;
-   --negro: #1c1420;
-   --gris-texto: #6b5c66;
+   --negro: var(--texto);
+   --gris-texto: var(--texto-suave);
    --dorado: #e3b97e;
    --sombra-magenta: rgba(230, 0, 126, .25);
  }
@@ -872,7 +870,7 @@
 
  /* ============ PIE DE PÁGINA ============ */
  .pie-pagina {
-   background: #fa0082;
+   background: var(--magenta);
    color: #fff;
    padding: 4.5rem 1.5rem 1.6rem;
  }
@@ -1386,7 +1384,7 @@
  }
 
  .enlace-ver-todo:hover {
-   color: #ff2a85;
+   color: var(--magenta);
  }
 
 
@@ -1433,7 +1431,7 @@
 
  .boton-rosa {
    display: inline-block;
-   background-color: #ff1472;
+   background-color: var(--magenta);
    color: #ffffff;
    padding: 10px 24px;
    border-radius: 30px;
@@ -1445,7 +1443,7 @@
  }
 
  .boton-rosa:hover {
-   background-color: #e00b60;
+   background-color: var(--magenta);
  }
 
 
@@ -1467,7 +1465,7 @@
  .cabecera-seccion h2 span {
    font-style: italic;
    font-weight: 700;
-   color: #111111;
+   color: var(--texto);
  }
 
  .carrusel-tarjetas {
@@ -1482,10 +1480,10 @@
    Variables y estilos base
 =========================== */
  :root {
-   --color-rosa-fondo: #ffe3ea;
-   --color-rosa-fuerte: #ff2d78;
-   --color-texto-oscuro: #1a1a1a;
-   --color-texto-gris: #6b6b6b;
+   --color-rosa-fondo: var(--magenta-suave);
+   --color-rosa-fuerte: var(--magenta);
+   --color-texto-oscuro: var(--texto);
+   --color-texto-gris: var(--texto-suave);
    --color-blanco: #ffffff;
    --color-etiqueta-descuento: #fdf1d6;
    --color-etiqueta-descuento-texto: #8a6d1e;
@@ -1888,7 +1886,7 @@
    text-align: center;
    padding: 9px 10px;
    font-size: 14px;
-   color: #1a1a1a;
+   color: var(--texto);
  }
 
  .barra-promo strong {
@@ -1904,7 +1902,7 @@
  /* ===== Encabezado ===== */
  .encabezado {
    background: #ffffff;
-   border-bottom: 1px solid #ececec;
+   border-bottom: 1px solid var(--borde);
  }
 
  .fila-principal {
@@ -1920,7 +1918,7 @@
  .logo-aruma {
    font-size: 34px;
    font-weight: 800;
-   color: #e6007e;
+   color: var(--magenta);
    text-decoration: none;
    letter-spacing: -1px;
    flex-shrink: 0;
@@ -1964,7 +1962,7 @@
  }
 
  .buscador .icono-lupa {
-   background: #1a1a1a;
+   background: var(--texto);
    color: #fff;
    border-radius: 50%;
    width: 30px;
@@ -1988,19 +1986,19 @@
    align-items: center;
    gap: 8px;
    text-decoration: none;
-   color: #1a1a1a;
+   color: var(--texto);
    white-space: nowrap;
  }
 
  .accion-item svg {
    flex-shrink: 0;
-   color: #1a1a1a;
+   color: var(--texto);
  }
 
  .accion-item .texto {
    font-size: 13px;
    line-height: 1.25;
-   color: #1a1a1a;
+   color: var(--texto);
  }
 
  .accion-item .texto span {
@@ -2018,12 +2016,12 @@
  }
 
  .magenta-points .magenta {
-   color: #e6007e;
+   color: var(--magenta);
    display: block;
  }
 
  .magenta-points .points {
-   color: #1a1a1a;
+   color: var(--texto);
    display: block;
  }
 
@@ -2053,7 +2051,7 @@
    position: absolute;
    top: -4px;
    right: -4px;
-   background: #fa0082;
+   background: var(--magenta);
    color: #fff;
    font-size: 10px;
    font-weight: 700;
@@ -2073,19 +2071,19 @@
    padding: 14px 32px;
    max-width: 1400px;
    margin: 0 auto;
-   border-top: 1px solid #ececec;
+   border-top: 1px solid var(--borde);
  }
 
  .menu-principal a {
    text-decoration: none;
-   color: #1a1a1a;
+   color: var(--texto);
    font-size: 14.5px;
    font-weight: 500;
    white-space: nowrap;
  }
 
  .menu-principal a:hover {
-   color: #e6007e;
+   color: var(--magenta);
  }
 
  @media (max-width: 900px) {
@@ -2331,7 +2329,7 @@
  }
 
  .ver-todos:hover {
-   color: #e91e63;
+   color: var(--magenta);
  }
 
  /* Contenedor principal con efecto deslizante (Scroll Horizontal) */
@@ -2342,7 +2340,7 @@
    scroll-snap-type: x mandatory;
    padding-bottom: 15px;
    scrollbar-width: thin;
-   scrollbar-color: #d81b60 #f1f1f1;
+   scrollbar-color: var(--magenta) #f1f1f1;
  }
 
  /* Estilo de la barra de desplazamiento para navegadores Webkit (Chrome, Safari, Edge) */
@@ -2356,7 +2354,7 @@
  }
 
  .carrusel-deslizante::-webkit-scrollbar-thumb {
-   background: #d81b60;
+   background: var(--magenta);
    border-radius: 10px;
  }
 
@@ -2495,11 +2493,11 @@
  }
 
  .logo-aruma span:nth-child(odd) {
-   color: #e91e63;
+   color: var(--magenta);
  }
 
  .logo-aruma span:nth-child(even) {
-   color: #e91e63;
+   color: var(--magenta);
  }
 
  /* Buscador */
@@ -2518,7 +2516,7 @@
 
  .buscador:focus-within {
    background: #fff;
-   border-color: #e91e63;
+   border-color: var(--magenta);
    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
  }
 
@@ -2584,7 +2582,7 @@
  }
 
  .magenta-points .magenta {
-   color: #e91e63;
+   color: var(--magenta);
  }
 
  .magenta-points .points {
@@ -2598,7 +2596,7 @@
    align-items: center;
    justify-content: center;
 
-   color: #e91e63;
+   color: var(--magenta);
    width: 38px;
    height: 38px;
    border-radius: 50%;
@@ -2609,7 +2607,7 @@
    position: absolute;
    top: -4px;
    right: -4px;
-   background: #fa0082;
+   background: var(--magenta);
    color: #fff;
    font-size: 10px;
    width: 22px;
@@ -2656,7 +2654,7 @@
  }
 
  .menu-principal li a:hover {
-   color: #e91e63;
+   color: var(--magenta);
  }
 
  /* --- RESPONSIVE DESIGN (MÓVILES) --- */
@@ -2737,7 +2735,7 @@
    }
 
    .menu-principal.abierto li a:hover {
-     color: #e91e63;
+     color: var(--magenta);
      background: rgba(233, 30, 99, 0.04);
    }
 
@@ -2766,7 +2764,7 @@
    .enlace-movil-cuenta .icono-circulo {
      width: 34px;
      height: 34px;
-     background: #e91e63;
+     background: var(--magenta);
      color: #fff;
      border-radius: 50%;
      display: flex;
@@ -2816,7 +2814,7 @@
 
    .usuario-movil-textos .saludo {
      font-size: 11px;
-     color: #64748b;
+     color: var(--texto-suave);
      display: block;
    }
 
@@ -2848,7 +2846,7 @@
      align-items: center;
      gap: 12px;
      padding: 9px 12px !important;
-     color: #1e293b !important;
+     color: var(--texto) !important;
      font-size: 14px;
      font-weight: 600;
      text-decoration: none;
@@ -2857,7 +2855,7 @@
 
    .enlace-movil-item:hover {
      background: rgba(233, 30, 99, 0.05) !important;
-     color: #e91e63 !important;
+     color: var(--magenta) !important;
    }
  }
 
@@ -2870,8 +2868,8 @@
    width: 100%;
    margin-top: 12px;
    background-color: #fff;
-   color: #db1375;
-   border: 1px solid #db1375;
+   color: var(--magenta);
+   border: 1px solid var(--magenta);
    padding: 8px 16px;
    border-radius: 20px;
    font-weight: 600;
@@ -2881,7 +2879,7 @@
  }
 
  .btn-agregar-carrito:hover {
-   background-color: #db1375;
+   background-color: var(--magenta);
    color: #fff;
  }
 
@@ -3074,7 +3072,7 @@
  .titulo-herramientas {
    font-size: 26px;
    font-weight: 700;
-   color: #1e293b;
+   color: var(--texto);
    margin-bottom: 40px;
    letter-spacing: 0.5px;
  }
@@ -3103,7 +3101,7 @@
  .tarjeta-virtual:hover {
    transform: translateY(-5px);
    box-shadow: 0 10px 25px rgba(233, 30, 99, 0.15);
-   border-color: #e91e63;
+   border-color: var(--magenta);
  }
 
  .caja-imagen-virtual {
@@ -3168,7 +3166,7 @@
  }
 
  .puntos-badge {
-   color: #e6007e;
+   color: var(--magenta);
    /* Magenta vibrante de Aruma */
    font-size: 1rem;
    /* Más grande que el texto común */

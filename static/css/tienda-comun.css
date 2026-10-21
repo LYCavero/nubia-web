@@ -598,7 +598,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background: linear-gradient(135deg, #e6007e, #ff5fa8);
+  background: linear-gradient(135deg, var(--magenta), var(--magenta));
   color: #fff;
 }
 
@@ -754,8 +754,8 @@ img {
 
 .btn-imprimir--secundario {
   background: #fff !important;
-  color: #e6007e !important;
-  border: 1.5px solid #e6007e !important;
+  color: var(--magenta) !important;
+  border: 1.5px solid var(--magenta) !important;
 }
 
 .checkout .mensaje-error,

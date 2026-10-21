@@ -79,7 +79,7 @@
     margin-right: 14px;
     /* Separación con el texto */
     flex-shrink: 0;
-    border: 2px solid #fce4ec;
+    border: 2px solid var(--magenta-suave);
 }
 
 .circulo-imagen img {
@@ -99,5 +99,5 @@
     font-size: 16px;
     /* Letra más grande */
     font-weight: 600;
-    color: #333333;
+    color: var(--texto);
 }

@@ -1,8 +1,8 @@
 /* Estilos mínimos de la tienda pública (home y detalle de producto). */
 
 :root {
-  --color-magenta: #c2185b;
-  --color-texto: #2b2b2b;
+  --color-magenta: var(--magenta);
+  --color-texto: var(--texto);
   --color-fondo: #faf7f8;
   --color-borde: #e8dfe2;
 }

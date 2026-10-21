@@ -4,11 +4,11 @@
 :root{
   --color-bg:        #F7F3F5;
   --color-surface:   #FFFFFF;
-  --color-primary:   #EC1278;
-  --color-primary-dark: #B80F5F;
-  --color-primary-light:#FDE6F0;
-  --color-text:      #221D26;
-  --color-text-muted:#8B8390;
+  --color-primary:   var(--magenta);
+  --color-primary-dark: var(--magenta-oscuro);
+  --color-primary-light:var(--magenta-suave);
+  --color-text:      var(--texto);
+  --color-text-muted:var(--texto-suave);
   --color-border:    #ECE6EA;
   --color-success:   #17A366;
   --color-success-light:#E4F7EC;

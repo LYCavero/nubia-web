@@ -1,11 +1,11 @@
 /* Libro de reclamaciones (estilos del diseño de Abel, antes en línea en libro/libro.html). */
 :root {
-    --primary-magenta: #e6007e;
-    --magenta-hover: #c7006d;
+    --primary-magenta: var(--magenta);
+    --magenta-hover: var(--magenta-oscuro);
     --magenta-light: #fff0f7;
     --bg-main: #f8fafc;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
+    --text-main: var(--texto);
+    --text-muted: var(--texto-suave);
     --border-color: #cbd5e1;
     --card-bg: #ffffff;
     --radius: 16px;

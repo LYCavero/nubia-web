@@ -80,7 +80,7 @@
 
 .btn-cerrar:hover {
   background: #e5e7eb;
-  color: #db1375;
+  color: var(--magenta);
   transform: scale(1.08);
 }
 
@@ -97,13 +97,13 @@
   text-align: center; 
   margin: auto;
 }
-.icono-bolsa { font-size: 48px; margin-bottom: 15px; color: #db1375; }
-.txt-mi-carrito { font-weight: 700; font-size: 16px; color: #db1375; margin-bottom: 8px; }
+.icono-bolsa { font-size: 48px; margin-bottom: 15px; color: var(--magenta); }
+.txt-mi-carrito { font-weight: 700; font-size: 16px; color: var(--magenta); margin-bottom: 8px; }
 .txt-aviso { font-size: 14px; color: #333; margin-bottom: 6px; }
 .carrito-vacio small { font-size: 12px; color: #777; display: block; margin-bottom: 20px; }
 
 .btn-ir-compras {
-  background-color: #db1375; color: white; border: none;
+  background-color: var(--magenta); color: white; border: none;
   padding: 10px 28px; border-radius: 25px; font-weight: 600; cursor: pointer; font-size: 14px;
 }
 
@@ -115,7 +115,7 @@
 }
 .envio-gratis-barra { font-size: 12px; color: #333; margin-bottom: 15px; text-align: center; }
 .barra-progreso { width: 100%; height: 4px; background: #eee; border-radius: 2px; margin-top: 6px; overflow: hidden; }
-.progreso-activo { height: 100%; background: #db1375; }
+.progreso-activo { height: 100%; background: var(--magenta); }
 
 .carrito-resumen { margin-bottom: 15px; font-size: 14px; }
 .fila-resumen { display: flex; justify-content: space-between; margin-bottom: 6px; color: #555; }
@@ -124,7 +124,7 @@
 .btn-checkout {
   width: 100%;
   padding: 14px;
-  background-color: #db1375;
+  background-color: var(--magenta);
   color: white;
   border: none;
   border-radius: 30px;
@@ -134,7 +134,7 @@
   text-align: center;
   transition: background 0.2s;
 }
-.btn-checkout:hover { background-color: #b50e5e; }
+.btn-checkout:hover { background-color: var(--magenta-oscuro); }
 
 /* --- RESPONSIVE PARA MÓVILES --- */
 @media (max-width: 480px) {

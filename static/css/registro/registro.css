@@ -1,16 +1,12 @@
 /* ============ Nubia · Registro ============
-   Paleta: crema #FFF6FA · magenta #D6127D · magenta oscuro #7A0E52
-   magenta suave #FBD9EC · tinta #2B1420 · oro #C9A227
+   Paleta: crema #FFF6FA · magenta var(--magenta) · magenta oscuro var(--magenta-oscuro)
+   magenta suave var(--magenta-suave) · tinta var(--texto) · oro #C9A227
 ============================================= */
 
 :root {
     --crema: #FFF6FA;
-    --magenta: #D6127D;
-    --magenta-oscuro: #7A0E52;
-    --magenta-suave: #FBD9EC;
-    --tinta: #2B1420;
+    --tinta: var(--texto);
     --oro: #C9A227;
-    --borde: #F1D3E4;
     --sombra: 0 20px 40px -20px rgba(122, 14, 82, .35);
     --radio: 14px;
 }
@@ -220,7 +216,7 @@ h2 {
 .vitrina-texto {
     font-size: .98rem;
     line-height: 1.6;
-    color: #FBE3F1;
+    color: var(--magenta-suave);
     margin-bottom: 28px;
 }
 

@@ -1,14 +1,12 @@
 :root {
-  --fresa: #e0176c;
-  --fresa-oscura: #a4104f;
-  --magenta: #e6007e;
-  --magenta-oscuro: #9c0057;
-  --magenta-brillante: #ff2f9e;
+  --fresa: var(--magenta);
+  --fresa-oscura: var(--magenta-oscuro);
+  --magenta-brillante: var(--magenta);
   --fresa-luz: #ff8fb3;
-  --fondo-rosa: #fdedf2;
+  --fondo-rosa: var(--magenta-suave);
   --crema: #fffbf9;
-  --carbon: #2b2118;
-  --gris-texto: #6f6259;
+  --carbon: var(--texto);
+  --gris-texto: var(--texto-suave);
   --gris-borde: #ece2df;
   --oro: #c9a24b;
   --verde-ok: #1c7c54;
@@ -472,7 +470,7 @@ svg {
 }
 
 .btn-quitar-opcion:hover {
-  background: #ffe1ea;
+  background: var(--magenta-suave);
   color: var(--fresa-oscura);
 }
 
@@ -807,19 +805,19 @@ svg {
   padding: 14px 32px;
   max-width: 1400px;
   margin: 0 auto;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--borde);
 }
 
 .menu-principal a {
   text-decoration: none;
-  color: #1a1a1a;
+  color: var(--texto);
   font-size: 14.5px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .menu-principal a:hover {
-  color: #e6007e;
+  color: var(--magenta);
 }
 
 /* Submenú principal horizontal */
@@ -914,13 +912,13 @@ svg {
 /* ===== Encabezado ===== */
 .encabezado {
   background: #ffffff;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid var(--borde);
 }
 
 .logo-aruma {
   font-size: 34px;
   font-weight: 800;
-  color: #e6007e;
+  color: var(--magenta);
   text-decoration: none;
   letter-spacing: -1px;
   flex-shrink: 0;
@@ -1015,7 +1013,7 @@ svg {
 }
 
 .buscador .icono-lupa {
-  background: #1a1a1a;
+  background: var(--texto);
   color: #fff;
   border-radius: 50%;
   width: 30px;
@@ -1039,19 +1037,19 @@ svg {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: #1a1a1a;
+  color: var(--texto);
   white-space: nowrap;
 }
 
 .accion-item svg {
   flex-shrink: 0;
-  color: #1a1a1a;
+  color: var(--texto);
 }
 
 .accion-item .texto {
   font-size: 13px;
   line-height: 1.25;
-  color: #1a1a1a;
+  color: var(--texto);
 }
 
 .accion-item .texto span {
@@ -1069,12 +1067,12 @@ svg {
 }
 
 .magenta-points .magenta {
-  color: #e6007e;
+  color: var(--magenta);
   display: block;
 }
 
 .magenta-points .points {
-  color: #1a1a1a;
+  color: var(--texto);
   display: block;
 }
 
@@ -1082,7 +1080,7 @@ svg {
   position: relative;
   width: 38px;
   height: 38px;
-  background: #e6007e;
+  background: var(--magenta);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1094,7 +1092,7 @@ svg {
   position: absolute;
   top: -4px;
   right: -4px;
-  background: #1a1a1a;
+  background: var(--texto);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -1114,19 +1112,19 @@ svg {
   padding: 14px 32px;
   max-width: 1400px;
   margin: 0 auto;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--borde);
 }
 
 .menu-principal a {
   text-decoration: none;
-  color: #1a1a1a;
+  color: var(--texto);
   font-size: 14.5px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .menu-principal a:hover {
-  color: #e6007e;
+  color: var(--magenta);
 }
 
 @media (max-width: 900px) {
@@ -1386,11 +1384,11 @@ svg {
 }
 
 .logo-aruma span:nth-child(odd) {
-  color: #e91e63;
+  color: var(--magenta);
 }
 
 .logo-aruma span:nth-child(even) {
-  color: #e91e63;
+  color: var(--magenta);
 }
 
 /* Buscador */
@@ -1409,7 +1407,7 @@ svg {
 
 .buscador:focus-within {
   background: #fff;
-  border-color: #e91e63;
+  border-color: var(--magenta);
   box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
 }
 
@@ -1475,7 +1473,7 @@ svg {
 }
 
 .magenta-points .magenta {
-  color: #e91e63;
+  color: var(--magenta);
 }
 
 .magenta-points .points {
@@ -1488,7 +1486,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e91e63;
+  background: var(--magenta);
   color: #fff;
   width: 38px;
   height: 38px;
@@ -1547,7 +1545,7 @@ svg {
 }
 
 .menu-principal li a:hover {
-  color: #e91e63;
+  color: var(--magenta);
 }
 
 /* --- RESPONSIVE DESIGN (MÓVILES) --- */
@@ -1902,7 +1900,7 @@ svg {
 }
 
 .boton-comprar:hover {
-  background: #d21680;
+  background: var(--magenta);
 }
 
 /* Fila de stock */

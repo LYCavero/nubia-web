@@ -1,14 +1,13 @@
 :root {
-  --magenta-vibrante: #E4007C;
-  --magenta-intenso: #FF2D95;
+  --magenta-vibrante: var(--magenta);
+  --magenta-intenso: var(--magenta);
   --ciruela-oscuro: #3A0E2B;
   --ciruela-profundo: #1F0819;
   --dorado-suave: #F0C68C;
   --crema: #FDF6F3;
   --blanco: #FFFFFF;
-  --texto-oscuro: #2B1420;
-  --texto-suave: #8A7580;
-  --borde-suave: #F0DEE6;
+  --texto-oscuro: var(--texto);
+  --borde-suave: var(--magenta-suave);
 }
 
 * {
@@ -273,9 +272,9 @@ body {
 }
 
 .mensaje-error {
-  background: #FFE7F1;
+  background: var(--magenta-suave);
   color: var(--magenta-vibrante);
-  border: 1px solid #FBC6DF;
+  border: 1px solid var(--magenta-suave);
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 13px;

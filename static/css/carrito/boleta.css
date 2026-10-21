@@ -31,7 +31,7 @@ body {
   font-size: 26px;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #d6006e;
+  color: var(--magenta);
   margin-bottom: 10px;
   font-family: var(--fuente-texto);
 }
@@ -171,7 +171,7 @@ body {
 .btn-imprimir {
   margin-top: 18px;
   padding: 10px 22px;
-  background-color: #d6006e;
+  background-color: var(--magenta);
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -181,7 +181,7 @@ body {
 }
 
 .btn-imprimir:hover {
-  background-color: #b3005b;
+  background-color: var(--magenta-oscuro);
 }
 
 /* ===== Estilos de impresión ===== */

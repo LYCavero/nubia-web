@@ -5,13 +5,13 @@
 
 :root {
   /* Color */
-  --aruma-rosa: #EC0C7C;
-  --aruma-rosa-oscuro: #C10A66;
-  --aruma-rosa-claro: #FDE7F3;
+  --aruma-rosa: var(--magenta);
+  --aruma-rosa-oscuro: var(--magenta-oscuro);
+  --aruma-rosa-claro: var(--magenta-suave);
   --aruma-rosa-humo: #FFF3F9;
-  --aruma-negro: #17161A;
-  --aruma-gris-900: #2B2A31;
-  --aruma-gris-600: #6E6C78;
+  --aruma-negro: var(--texto);
+  --aruma-gris-900: var(--texto);
+  --aruma-gris-600: var(--texto-suave);
   --aruma-gris-400: #A7A5B0;
   --aruma-gris-200: #E7E5EC;
   --aruma-gris-100: #F4F3F7;

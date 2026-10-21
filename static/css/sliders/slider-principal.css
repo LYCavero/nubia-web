@@ -96,7 +96,7 @@
 
     margin-bottom: 18px;
 
-    color: #e6007e;
+    color: var(--magenta);
 
     font-size: 13px;
     font-weight: 700;
@@ -114,7 +114,7 @@
 
     font-family: var(--fuente-titulo);
 
-    color: #e6007e;
+    color: var(--magenta);
 
     font-size: clamp(38px, 4vw, 62px);
 
@@ -156,11 +156,11 @@
 
     padding: 12px 22px;
 
-    border: 1px solid #e6007e;
+    border: 1px solid var(--magenta);
 
     border-radius: 30px;
 
-    color: #e6007e;
+    color: var(--magenta);
 
     background: transparent;
 
@@ -177,7 +177,7 @@
 }
 
 .nubiaHeroBoton:hover {
-    background: #e6007e;
+    background: var(--magenta);
 
     color: white;
 
@@ -312,7 +312,7 @@
     top: 40px;
     right: 5px;
 
-    background: #f8d7df;
+    background: var(--magenta-suave);
 
     z-index: 2;
 
@@ -445,7 +445,7 @@
 
     background: rgba(255, 255, 255, 0.95);
 
-    color: #e6007e;
+    color: var(--magenta);
 
     font-size: 30px;
 
@@ -522,7 +522,7 @@
    ========================================================= */
 
 .nubiaHeroFlecha:hover {
-    background: #e6007e;
+    background: var(--magenta);
 
     color: white;
 
@@ -578,7 +578,7 @@
 
     border-radius: 10px;
 
-    background: #e6007e;
+    background: var(--magenta);
 }
 
 
