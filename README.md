@@ -27,22 +27,24 @@ de Flask (5000) en cada frontend con `flask run --port=...`.
 
 ## Patrón de renderizado: C (híbrido, con SSR para el contenido)
 
-Decidido en `../CLAUDE.md` raíz de Nubia (2026-09-16). Este frontend
-**no** habla con la API solo desde el navegador: el propio proceso Flask de
-`nubia-web` llama a `/api/v1/public/...` con la librería `requests` y pasa
-los datos al contexto de la plantilla Jinja. Eso permite que el contenido
-sea indexable por buscadores y genere previsualizaciones correctas al
-compartir un producto. Hoy esto cubre el home y el detalle de producto (ver
-"Estado actual" abajo); catálogo por categorías queda para cuando el
-backend exponga ese endpoint.
+Decidido en `../CLAUDE.md` raíz de Nubia (2026-09-16). El propio proceso
+Flask de `nubia-web` llama a la API con la librería `requests` (todo pasa
+por `api.py`, con tiempo de espera) y entrega las páginas ya renderizadas:
+home, búsqueda, categorías, detalle, checkout, boleta, perfil y pedidos.
 
-El patrón reserva el `fetch` del navegador para interacciones que no deben
-recargar la página (agregar al carrito, cambiar cantidades, carrito
-lateral), pero esas llamadas no existen todavía: el carrito está fuera de
-alcance por ahora (ver "Estado actual").
+El navegador usa `fetch` solo contra rutas de este mismo servidor, que
+actúan como proxy y agregan el JWT del cliente guardado en la sesión de
+Flask (cookie firmada, `HttpOnly`, `SameSite=Lax`). El token nunca llega al
+JavaScript y no hace falta CORS.
 
-Consecuencia: las llamadas a la API server-to-server (home, detalle) no
-cruzan el navegador y no requieren CORS.
+| `fetch` del navegador | Ruta de nubia-web | Endpoint de la API |
+|---|---|---|
+| Autocompletado del buscador | `GET /buscar/sugerencias?q=` | `GET /public/productos?q=` |
+| Carrito lateral | `GET /carrito/datos` | `GET /cliente/carrito` (+ `GET /public/productos` para las imágenes) |
+| Agregar al carrito | `POST /carrito/items` | `POST /cliente/carrito` |
+| Cambiar cantidad | `PUT /carrito/items/<id>` | `PUT /cliente/carrito/items/<id>` |
+| Quitar del carrito | `DELETE /carrito/items/<id>` | `DELETE /cliente/carrito/items/<id>` |
+| Confirmar pedido | `POST /checkout/confirmar` | `POST /cliente/ordenes` |
 
 ## Qué depende de qué para arrancar
 
@@ -60,28 +62,32 @@ cruzan el navegador y no requieren CORS.
 
 ## Estado actual
 
-Ya existe una aplicación Flask funcional (`app.py`, `api.py`), con dos
-páginas:
+Tienda con el diseño de Abel (rama `abel-nuevo` del backend) portado a este
+stack. Todas las páginas extienden `templates/base.html`.
 
-| Página | Ruta | Qué hace |
+| Página | Ruta | Datos de la API |
 |---|---|---|
-| Home | `/` | Lista el catálogo, con datos traídos server-side de `GET /api/v1/public/productos` |
-| Detalle de producto | `/producto/<id_producto>` | Ficha de un producto, con datos de `GET /api/v1/public/productos/<id_producto>` |
+| Home (carrusel, virales, más vendidos, categorías, puntos) | `/` | `GET /public/productos`, `GET /public/categorias` |
+| Búsqueda | `/buscar?q=&marca=` | `GET /public/productos?q=&marca=`, categorías y marcas |
+| Catálogo por categoría | `/categoria/<id>?marca=` | `GET /public/productos?categoria=&marca=` |
+| Detalle de producto | `/producto/<id>` | `GET /public/productos/<id>` |
+| Login / registro / logout | `/login`, `/registro`, `/logout` | `POST /auth/cliente/login`, `POST /auth/cliente/registro` |
+| Perfil (datos, direcciones, puntos) | `/perfil` | `GET /cliente/perfil` |
+| Mis pedidos | `/mis-pedidos` | `GET /cliente/ordenes` |
+| Checkout paso 1 (carrito) y paso 2 (datos, entrega, pago simulado) | `/checkout`, `/checkout/pago` | `GET /cliente/carrito`, `GET /cliente/perfil` |
+| Boleta | `/checkout/boleta/<id>` | `GET /cliente/ordenes/<id>` |
+| Magenta Points | `/puntos` | `GET /cliente/perfil` (si hay sesión) |
+| Libro de reclamaciones | `/libro-reclamaciones` | `POST /public/reclamaciones`; PDF por `/libro-reclamaciones/<codigo>/pdf` → `GET /public/reclamaciones/<codigo>/pdf` |
 
-`api.py` centraliza las llamadas a la API (`requests`, con manejo de
-errores de conexión y de respuesta) para que las vistas de `app.py` nunca
-llamen a `requests` directamente. El diseño de ambas pantallas viene de
-las vistas originales de Abel: `templates/` y `static/` son un port de
-`legacy/` (ver `legacy/README.md`) a este stack, con la fuente de datos
-cambiada de una consulta directa a la base de datos por una llamada a la
-API pública.
+Notas:
 
-El botón "Agregar al carrito" está **deshabilitado a propósito**: el
-carrito queda fuera del alcance de este frontend por ahora (no hay rutas
-ni estado de servidor para sostenerlo), así que el botón se conserva por
-diseño pero solo muestra un aviso ("El carrito estará disponible
-próximamente") en vez de simular una acción que no existe. Ver
-`static/js/slider-productos.js`.
+- El pago es simulado: no hay pasarela y los datos de tarjeta no salen del
+  navegador. El total lo calcula la API (subtotal + 18 % de IGV); el envío
+  (gratis desde S/ 150, si no S/ 10) solo se informa.
+- Si la API no responde, cada página muestra un mensaje legible con estado
+  503; si la sesión vence (401), se cierra y se pide iniciar sesión.
+- Fase 2 pendiente: chat con IA y probador virtual. Sus puntos de entrada
+  están ocultos (comentarios en `base.html` e `inicio.html`).
 
 ## Puesta en marcha
 
@@ -115,7 +121,7 @@ Ver `.env.example`. Definidas hasta ahora:
 
 | Variable | Uso |
 |---|---|
-| `SECRET_KEY` | Firma las cookies de sesión de Flask |
+| `SECRET_KEY` | Firma la cookie de sesión de Flask, donde se guarda el JWT del cliente. Obligatoria fuera de desarrollo |
 | `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5050/api/v1` |
 
 ## Convenciones
@@ -123,4 +129,5 @@ Ver `.env.example`. Definidas hasta ahora:
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example`.
 - Herencia de plantillas Jinja obligatoria (`{% extends %}` / `{% block %}`)
-  con un único `base.html` cuando se reconstruyan las pantallas.
+  con un único `base.html`.
+- `nubia-web` nunca accede a MySQL: todo dato pasa por la API.

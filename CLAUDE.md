@@ -27,8 +27,9 @@ contenido en el servidor:
   requieren CORS; las llamadas de carrito por `fetch` sí salen del
   navegador del cliente.
 
-Todavía no hay `app/`, `run.py`, `requirements.txt` ni `config.py`: la
-decisión de stack está tomada, pero la implementación no arrancó.
+La aplicación ya existe: `app.py` (rutas), `api.py` (único cliente HTTP de la
+API), `formularios.py` (formulario → cuerpo JSON de la API) y `templates/`
+con un único `base.html`. Ver la tabla de páginas en `README.md`.
 
 ### Herencia de plantillas Jinja (obligatoria)
 
@@ -86,9 +87,10 @@ proceso Flask de `nubia-web`. Es un port, no un simple move de archivos.
 
 ## Convenciones
 
-- No hay build tooling instalado todavía. El stack ya está decidido (Flask
-  + Jinja2, patrón C); lo pendiente es empezar a escribir la aplicación
-  sobre esa decisión, no elegir stack.
+- No hay build tooling ni runner de tests: la verificación es funcional
+  (`app.test_client()`) y visual (Playwright).
+- El `fetch` del navegador solo va a rutas proxy de este servidor; el JWT del
+  cliente vive en la sesión de Flask y nunca llega al JavaScript.
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example` (ver `README.md` de este repo).
 
