@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{# Programa de lealtad "Magenta Points" (diseño de Abel, puntos/puntos.html).
+   Si el cliente inició sesión, muestra su saldo (puntos_fidelidad de
+   GET /api/v1/cliente/perfil, guardado en la sesión). #}
+
+{% block titulo %}Magenta Points{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/puntos/puntos.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<section class="hero-magenta">
+  <div class="hero-contenido">
+    <div class="hero-texto">
+      <div class="circulo-magico">magenta points</div>
+      <h2>Nuestro programa de lealtad donde el disfrute se premia</h2>
+      <div class="botones-hero">
+        {% if usuario %}
+        <p class="saldo-puntos-hero">
+          {% if usuario.puntos is not none %}Hola, {{ usuario.nombre }}: tienes <strong>{{ usuario.puntos }} Magenta Points</strong>.
+          {% else %}Hola, {{ usuario.nombre }}: tu saldo de puntos aparecerá aquí después de tu primera compra.{% endif %}
+        </p>
+        <a class="btn-principal" href="{{ url_for('perfil') }}">Ver mi cuenta</a>
+        <a class="btn-secundario" href="{{ url_for('inicio') }}#categorias">Seguir comprando</a>
+        {% else %}
+        <a class="btn-principal" href="{{ url_for('login', siguiente=url_for('puntos')) }}">Inicia sesión</a>
+        <a class="btn-secundario" href="{{ url_for('registro') }}">Crea tu cuenta</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-imagen">
+      <div class="avatar-flotante"></div>
+    </div>
+  </div>
+</section>
+
+<section class="como-funciona">
+  <h2>¿Cómo funciona? <i>Súper fácil</i></h2>
+  <div class="pasos-grid">
+    <div class="paso-card">
+      <span class="numero-paso">1</span>
+      <h3>Regístrate</h3>
+      <p>Crea una cuenta gratis*</p>
+    </div>
+    <div class="paso-card">
+      <span class="numero-paso">2</span>
+      <h3>Acumula</h3>
+      <p>1 punto por cada S/ 3 de compra**</p>
+    </div>
+    <div class="paso-card">
+      <span class="numero-paso">3</span>
+      <h3>Canjea</h3>
+      <p>Puntos por premios</p>
+    </div>
+    <div class="paso-card">
+      <span class="numero-paso">4</span>
+      <h3>Disfruta</h3>
+      <p>De beneficios especiales</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-tabla">
+  <div class="encabezado-tabla">
+    <h2>A más compras, <i>más beneficios</i></h2>
+    <p class="sub-beneficios">Beneficios</p>
+  </div>
+
+  <div class="tabla-contenedor">
+    <table class="tabla-niveles">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="col-fan"><span class="nombre-nivel">magenta</span><span class="tipo-nivel">Fan</span></th>
+          <th class="col-lover"><span class="nombre-nivel">magenta</span><span class="tipo-nivel">Lover</span></th>
+          <th class="col-top"><span class="nombre-nivel">magenta</span><span class="tipo-nivel">Top</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Consumo semestral*</td>
+          <td>Hasta S/ 349.99</td>
+          <td>S/ 350 - S/ 999.99</td>
+          <td>S/ 1000 a más</td>
+        </tr>
+        <tr>
+          <td>Descuentos Magenta</td>
+          <td><b>10%</b></td>
+          <td><b>15%</b></td>
+          <td><b>20%</b></td>
+        </tr>
+        <tr>
+          <td>Cumpleaños: duplica puntos y descuentos</td>
+          <td><b>20%</b></td>
+          <td><b>20%</b></td>
+          <td><b>20%</b></td>
+        </tr>
+        <tr>
+          <td>Delivery gratis**</td>
+          <td>Con compras desde S/ {{ "%.0f"|format(ENVIO_GRATIS_DESDE) }}</td>
+          <td>Con compras desde S/ {{ "%.0f"|format(ENVIO_GRATIS_DESDE) }}</td>
+          <td>Sin mínimo de compra</td>
+        </tr>
+        <tr>
+          <td>Early Access</td>
+          <td>-</td>
+          <td><span class="punto-magenta"></span></td>
+          <td><span class="punto-magenta"></span><br><small>Primero en acceder</small></td>
+        </tr>
+        <tr>
+          <td>Invitación a eventos especiales</td>
+          <td>-</td>
+          <td><span class="punto-magenta"></span></td>
+          <td><span class="punto-magenta"></span></td>
+        </tr>
+        <tr>
+          <td>Regalo de cumpleaños</td>
+          <td>-</td>
+          <td>-</td>
+          <td><span class="punto-magenta"></span></td>
+        </tr>
+        <tr>
+          <td>Regalo de upgrade de nivel</td>
+          <td>-</td>
+          <td>-</td>
+          <td><span class="punto-magenta"></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="pagina-contenido" id="terminos-puntos">
+  <p class="catalogo-contador">* Programa sujeto a registro como cliente de Nubia. ** Los puntos se suman
+    automáticamente al confirmar cada pedido: 1 punto por cada S/ 3 del total pagado.</p>
+</section>
+{% endblock %}

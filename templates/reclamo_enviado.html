@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{# Confirmación del libro de reclamaciones: código del reclamo y descarga del
+   PDF por la ruta proxy /libro-reclamaciones/<codigo>/pdf. #}
+
+{% block titulo %}Reclamo registrado{% endblock %}
+
+{% block estilos %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/libro/libro.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="pagina-libro">
+  <div class="nubia-container">
+    <header class="nubia-header">
+      <div class="nubia-logo">NUBIA</div>
+      <h1>Tu reclamo fue registrado</h1>
+      <div class="nubia-company-info">
+        Guardamos tu solicitud en nuestro libro de reclamaciones. Responderemos en un plazo no mayor a quince (15)
+        días hábiles.
+      </div>
+    </header>
+
+    <div class="nubia-form">
+      <div class="form-section">
+        <div class="section-title">Código de reclamo</div>
+        {% if codigo %}
+        <p style="font-size:1.6rem;font-weight:700;letter-spacing:.04em;">{{ codigo }}</p>
+        <p class="helper-text" style="margin-top:.5rem;">Guarda este código para hacer seguimiento a tu reclamo.</p>
+        {% else %}
+        <p>El reclamo se registró, pero el servidor no devolvió un código. Si necesitas una constancia, vuelve a
+          intentarlo más tarde.</p>
+        {% endif %}
+      </div>
+
+      {% if codigo and codigo_valido %}
+      <div class="notice-box">
+        <p>Puedes descargar la constancia en PDF. Si el servidor tiene configurado el correo, también se envió una
+          copia{% if correo %} a <strong>{{ correo }}</strong>{% endif %}.</p>
+      </div>
+      {% endif %}
+
+      <div class="form-actions">
+        <a class="btn-clear" href="{{ url_for('inicio') }}">Volver a la tienda</a>
+        {% if codigo and codigo_valido %}
+        <a class="btn-submit" style="text-decoration:none;" href="{{ url_for('reclamo_pdf', codigo=codigo) }}">Descargar PDF</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

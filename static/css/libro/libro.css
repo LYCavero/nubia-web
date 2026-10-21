@@ -1,0 +1,260 @@
+/* Libro de reclamaciones (estilos del diseño de Abel, antes en línea en libro/libro.html). */
+:root {
+    --primary-magenta: #e6007e;
+    --magenta-hover: #c7006d;
+    --magenta-light: #fff0f7;
+    --bg-main: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --card-bg: #ffffff;
+    --radius: 16px;
+}
+
+/* Selectores acotados a la página: en nubia-web el libro vive dentro del
+   layout de la tienda, así que no puede tocar el body ni el encabezado. */
+.nubia-container,
+.nubia-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.pagina-libro {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.nubia-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px -5px rgba(230, 0, 126, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid rgba(230, 0, 126, 0.1);
+}
+
+/* Header Estilo Nubia */
+.nubia-header {
+    background: linear-gradient(135deg, #ffffff 0%, var(--magenta-light) 100%);
+    padding: 2.5rem;
+    border-bottom: 2px solid rgba(230, 0, 126, 0.1);
+}
+
+.nubia-logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-magenta);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.nubia-header h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.nubia-company-info {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Form Sections */
+.nubia-form {
+    padding: 2.5rem;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.form-section:hover {
+    border-color: rgba(230, 0, 126, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-magenta);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background-color: var(--primary-magenta);
+    border-radius: 2px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.grid-1 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nubia-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.nubia-form input,
+.nubia-form select,
+.nubia-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: #f8fafc;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.nubia-form input:focus,
+.nubia-form select:focus,
+.nubia-form textarea:focus {
+    border-color: var(--primary-magenta);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(230, 0, 126, 0.1);
+}
+
+.nubia-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.helper-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    border-color: var(--primary-magenta);
+    background: var(--magenta-light);
+}
+
+.upload-box p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Important Notice Box */
+.notice-box {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+}
+
+.notice-box p+p {
+    margin-top: 0.75rem;
+}
+
+/* Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.btn-submit {
+    background-color: var(--primary-magenta);
+    color: white;
+    border: none;
+    padding: 0.85rem 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-submit:hover {
+    background-color: var(--magenta-hover);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+.btn-clear {
+    background: transparent;
+    color: var(--primary-magenta);
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+}
+
+.btn-clear:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .nubia-form,
+    .nubia-header {
+        padding: 1.5rem;
+    }
+}
