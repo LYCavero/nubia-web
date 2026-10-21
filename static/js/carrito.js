@@ -128,6 +128,7 @@
     menos.dataset.accionCarrito = "restar";
     const valor = document.createElement("span");
     valor.textContent = item.cantidad;
+    valor.dataset.prueba = "cantidad-carrito";
     const mas = document.createElement("button");
     mas.type = "button";
     mas.textContent = "+";

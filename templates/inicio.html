@@ -176,8 +176,8 @@
 </div>
 
 <!-- ============ CATEGORÍAS (OBS-06: clicables) ============ -->
-<section class="seccion-categorias" id="categorias">
-  <h2 class="titulo-categorias-inicio">Compra por categoría</h2>
+<section class="seccion-categorias" id="categorias" aria-labelledby="tituloCategorias">
+  <h2 class="titulo-categorias-inicio" id="tituloCategorias">Compra por categoría</h2>
   <div class="contenedor-categorias">
     {% for cat in categorias %}
     <a href="{{ cat.url }}" class="tarjeta-categoria">

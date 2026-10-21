@@ -85,7 +85,8 @@
         <span class="contador" id="cart-count">0</span>
       </a>
 
-      <div class="icono-menu-movil" id="iconoMenuMovil" role="button" tabindex="0" aria-label="Abrir menú">
+      <div class="icono-menu-movil" id="iconoMenuMovil" role="button" tabindex="0" aria-label="Abrir menú"
+        aria-controls="menuPrincipal" aria-expanded="false">
         <div></div>
         <div></div>
         <div></div>
@@ -93,7 +94,7 @@
     </div>
   </nav>
 
-  <ul class="menu-principal" id="menuPrincipal">
+  <ul class="menu-principal" id="menuPrincipal" aria-label="Menú principal">
     {# Opciones de cuenta exclusivas para móvil #}
     {% if usuario %}
     <li class="item-solo-movil">

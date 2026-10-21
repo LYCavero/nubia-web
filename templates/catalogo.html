@@ -27,7 +27,7 @@
         <ul>
           {% for cat in categorias %}
           <li><a href="{{ url_for('categoria', id_categoria=cat.id) }}"
-              class="{{ 'activo' if categoria_activa is not none and cat.id|string == categoria_activa|string }}">{{ cat.nombre }}</a></li>
+              class="{{ 'activo' if categoria_activa is not none and cat.id|string == categoria_activa|string }}"{% if categoria_activa is not none and cat.id|string == categoria_activa|string %} aria-current="page"{% endif %}>{{ cat.nombre }}</a></li>
           {% endfor %}
         </ul>
       </div>
@@ -39,10 +39,10 @@
         <ul>
           {% set base_args = {'id_categoria': categoria_activa} if modo == 'categoria' else {'q': texto} %}
           {% set destino = 'categoria' if modo == 'categoria' else 'buscar' %}
-          <li><a href="{{ url_for(destino, **base_args) }}" class="{{ 'activo' if not marca_activa }}">Todas</a></li>
+          <li><a href="{{ url_for(destino, **base_args) }}" class="{{ 'activo' if not marca_activa }}"{% if not marca_activa %} aria-current="page"{% endif %}>Todas</a></li>
           {% for marca in marcas %}
           <li><a href="{{ url_for(destino, marca=marca.id, **base_args) }}"
-              class="{{ 'activo' if marca_activa is not none and marca.id|string == marca_activa|string }}">{{ marca.nombre }}</a></li>
+              class="{{ 'activo' if marca_activa is not none and marca.id|string == marca_activa|string }}"{% if marca_activa is not none and marca.id|string == marca_activa|string %} aria-current="page"{% endif %}>{{ marca.nombre }}</a></li>
           {% endfor %}
         </ul>
       </div>
