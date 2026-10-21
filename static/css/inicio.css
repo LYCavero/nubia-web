@@ -378,7 +378,7 @@
 
  .pista-cinta span {
    font-family: var(--fuente-texto);
-   font-style: italic;
+   font-style: normal;
    font-size: 1.15rem;
    color: var(--rosa-piel);
    padding: 0 2rem;
@@ -1415,7 +1415,7 @@
  }
 
  .cabecera-seccion h2 span {
-   font-style: italic;
+   font-style: normal;
    font-weight: 700;
    color: var(--texto);
  }
@@ -1841,7 +1841,7 @@
  }
 
  .barra-promo strong {
-   font-style: italic;
+   font-style: normal;
  }
 
  .barra-promo .terminos {
@@ -2257,7 +2257,7 @@
 
  .seccion-descuentos .encabezado-seccion h2 {
    font-size: 24px;
-   font-style: italic;
+   font-style: normal;
    color: #333;
    font-weight: 500;
  }
@@ -2325,7 +2325,7 @@
  .texto-pequeno {
    font-size: 13px;
    color: #555;
-   font-style: italic;
+   font-style: normal;
  }
 
  .tarjeta-banner h3 {

@@ -40,7 +40,7 @@ body {
 
 .slider-titulo {
   font-size: 28px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   margin: 0;
   color: var(--color-texto);

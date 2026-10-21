@@ -36,11 +36,12 @@
     font-weight: 600;
     margin: 0;
     letter-spacing: 0.2px;
+    font-family: var(--fuente-titulo);
 }
 
 .pie_fucsia_aruma__eslogan em {
     font-style: italic;
-    font-weight: 400;
+    font-weight: 600;
 }
 
 .pie_fucsia_aruma__redes {

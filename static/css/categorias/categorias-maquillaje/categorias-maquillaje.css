@@ -86,7 +86,7 @@ svg {
 
 .topbar__logo {
   font-family: var(--fuente-texto);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   font-size: 1.6rem;
   color: var(--fresa);
@@ -179,7 +179,7 @@ svg {
   border: 1px solid var(--fresa);
   color: var(--fresa);
   font-size: 0.78rem;
-  font-style: italic;
+  font-style: normal;
   font-family: var(--fuente-texto);
   padding: 4px 16px;
   border-radius: var(--radio-boton);
@@ -197,12 +197,12 @@ svg {
 
 .hero__titulo em {
   color: var(--carbon);
-  font-style: italic;
+  font-style: normal;
 }
 
 .hero__subtitulo {
   font-family: var(--fuente-texto);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(1.1rem, 2.4vw, 1.5rem);
   color: var(--carbon);
   margin: 0;
@@ -210,7 +210,7 @@ svg {
 
 .hero__subtitulo em {
   color: var(--fresa);
-  font-style: italic;
+  font-style: normal;
   text-decoration: underline;
   text-decoration-color: var(--fresa-luz);
 }
@@ -265,7 +265,7 @@ svg {
 
 .titulo-pagina {
   font-family: var(--fuente-texto);
-  font-style: italic;
+  font-style: normal;
   font-size: 2.1rem;
   margin: 0;
   letter-spacing: 0.5px;
@@ -922,7 +922,7 @@ svg {
   text-decoration: none;
   letter-spacing: -1px;
   flex-shrink: 0;
-  font-style: italic;
+  font-style: normal;
 }
 
 .menu-principal {

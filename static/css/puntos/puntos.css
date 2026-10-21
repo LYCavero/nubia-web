@@ -387,8 +387,9 @@
 }
 
 .como-funciona h2 i {
-    font-style: italic;
+    font-style: normal;
     font-weight: 300;
+    color: var(--magenta);
 }
 
 .pasos-grid {
@@ -488,13 +489,14 @@
 }
 
 .encabezado-tabla h2 i {
-    font-style: italic;
+    font-style: normal;
     font-weight: 600;
+    color: var(--magenta);
 }
 
 .sub-beneficios {
     font-size: 24px;
-    font-style: italic;
+    font-style: normal;
     color: var(--color-magenta);
     margin-top: 10px;
     font-weight: 600;
@@ -544,7 +546,7 @@
     display: block;
     font-size: 20px;
     font-weight: 700;
-    font-style: italic;
+    font-style: normal;
     color: var(--color-magenta);
 }
 
