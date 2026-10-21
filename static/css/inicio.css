@@ -2747,6 +2747,7 @@
 
    .usuario-movil-acciones {
      display: flex;
+     flex-wrap: wrap; /* "Cerrar sesión" no debe quedar cortado en el menú de 300 px */
      gap: 8px;
      padding: 6px 12px;
      font-size: 12px;
