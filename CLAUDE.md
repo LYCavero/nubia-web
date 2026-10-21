@@ -30,6 +30,23 @@ Antes de crear, cambiar o revisar una pantalla, lee [`docs/diseno.md`](docs/dise
 componentes. Ningún CSS declara un nombre de fuente ni un color de marca directamente: siempre
 `var(--...)`. La guía es la misma que la de `nubia-admin`.
 
+### Componentes nuevos
+
+Antes de crear un componente (un tipo de botón, tarjeta, barra, aviso, panel, etc.):
+
+1. **Busca si ya existe** en `docs/diseno.md` (sección 6) o en `templates/partials/`. Si existe,
+   úsalo; no hagas una variante parecida.
+2. **Si no existe, defínelo primero en la guía**: agrega su descripción a la sección 6 de
+   `docs/diseno.md` (tamaños, colores, bordes y estados usando las variables) y copia el mismo
+   cambio a `nubia-admin/docs/diseno.md`, para que las dos webs lo compartan.
+3. **Después impleméntalo** solo con las variables de `static/css/tokens.css`. Si se repite en más
+   de una página, va como partial en `templates/partials/`.
+4. Si necesitas un valor que no está en las variables (un color, un radio, una sombra), agrégalo
+   primero a `tokens.css` y a la sección 1 de la guía; no lo escribas suelto en el CSS.
+
+Lo mismo vale al integrar pantallas hechas fuera de este repositorio: pasan por la revisión de la
+sección 9 de la guía antes de entrar.
+
 ## Plantillas
 
 - Herencia obligatoria: todas las páginas hacen `{% extends "base.html" %}`. No se duplica el
