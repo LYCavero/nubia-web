@@ -233,6 +233,15 @@
   min-height: 52px;
 }
 
+/* Acción final del panel del carrito: ocupa todo el ancho. */
+.btn-checkout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+}
+
 .btn-checkout:disabled,
 .btn-continuar:disabled,
 .btn-agregar:disabled,
