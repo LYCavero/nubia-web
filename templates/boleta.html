@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{# Boleta del pedido (diseño de Abel, carrito/chekout/boleta.html) con los
+   datos de GET /api/v1/cliente/ordenes/<id>: número, productos, subtotal,
+   IGV, total, estado y puntos ganados (HU11). Comprobante de demostración:
+   no es una boleta electrónica emitida ante SUNAT. #}
+
+{% block titulo %}Boleta de tu pedido{% endblock %}
+
+{% block estilos_base %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/boleta.css') }}">
+{% endblock %}
+
+{% block encabezado %}{% endblock %}
+{% block pie %}{% endblock %}
+{% block extras %}{% endblock %}
+{% block scripts_base %}{% endblock %}
+
+{% block principal %}
+{% if error %}
+<div class="boleta">
+  <p class="mensaje-error">{{ error }}</p>
+</div>
+<div class="acciones-boleta no-print">
+  <a class="btn-imprimir" href="{{ url_for('mis_pedidos') }}">Ver mis pedidos</a>
+  <a class="btn-imprimir btn-imprimir--secundario" href="{{ url_for('inicio') }}">Volver a la tienda</a>
+</div>
+{% else %}
+{% set numero = orden.id_orden or orden.id or id_orden %}
+{% set fecha = (orden.fecha_orden or orden.fecha or "")|string %}
+{% set detalles = orden.detalles or orden["items"] or [] %}
+{% set cliente = orden.cliente or {} %}
+<div class="boleta">
+
+  <img style="width: 160px; height: auto; display:block; margin: 0 auto 6px;"
+    src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia">
+
+  <div class="empresa">
+    <p>TIENDAS NUBIA S.A.C.</p>
+    <p>R.U.C. 20600000001</p>
+    <p>AV. COMERCIAL PRINCIPAL NRO. 123 - LIMA - PERÚ</p>
+  </div>
+
+  <div class="titulo">
+    <p><strong>BOLETA DE VENTA</strong></p>
+    <p><strong>B001 - {{ "%08d"|format(numero|int) }}</strong></p>
+  </div>
+
+  <div class="datos">
+    <div class="fila"><span>N.º de pedido</span><span>: {{ orden.numero or ("%06d"|format(numero|int)) }}</span></div>
+    <div class="fila"><span>Fecha</span><span>: {{ fecha[:10] if fecha else "—" }}</span></div>
+    {% if fecha|length > 11 %}<div class="fila"><span>Hora</span><span>: {{ fecha[11:19] }}</span></div>{% endif %}
+    <div class="fila"><span>Estado</span><span>: {{ orden.estado_envio or orden.estado or "Procesando" }}</span></div>
+    <div class="fila"><span>Cliente</span><span>: {{ cliente.nombre or (usuario.nombre if usuario else "CLIENTE") }} {{ cliente.apellido or "" }}</span></div>
+    {% if cliente.numero_documento %}<div class="fila"><span>N.º doc.</span><span>: {{ cliente.numero_documento }}</span></div>{% endif %}
+  </div>
+
+  <div class="linea"></div>
+
+  <table class="productos">
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>CANT.</th>
+        <th>P. UNIT.</th>
+        <th>TOTAL</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in detalles %}
+      {% set cantidad = item.cantidad or 0 %}
+      {% set unitario = item.precio_unitario or 0 %}
+      <tr>
+        <td>{{ item.sku or item.id_producto or "-" }}</td>
+        <td>{{ cantidad }}</td>
+        <td>{{ "%.2f"|format(unitario|float) }}</td>
+        <td>{{ "%.2f"|format((item.subtotal or (cantidad * unitario|float))|float) }}</td>
+      </tr>
+      <tr class="descripcion">
+        <td colspan="4">{{ item.nombre_producto or item.nombre or "Producto" }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Sin detalle de productos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="linea"></div>
+
+  <div class="totales">
+    <div class="fila"><span>SUBTOTAL</span><span>{{ orden.subtotal|soles }}</span></div>
+    <div class="fila"><span>I.G.V. 18.00%</span><span>{{ (orden.impuesto if orden.impuesto is not none else orden.igv)|soles }}</span></div>
+    <div class="fila total-final"><span>IMPORTE TOTAL</span><span>{{ orden.total|soles }}</span></div>
+  </div>
+
+  <div class="linea"></div>
+
+  {% if orden.puntos_ganados is not none %}
+  <p class="literal">✨ Ganaste {{ orden.puntos_ganados }} Magenta Points con esta compra.</p>
+  {% endif %}
+  {% if usuario and usuario.puntos is not none %}
+  <p class="literal">Saldo actual: {{ usuario.puntos }} Magenta Points.</p>
+  {% endif %}
+
+  <div class="linea doble"></div>
+
+  <p class="nota">
+    Para cambios y devoluciones presenta este comprobante. El producto debe estar en buen estado, con empaque y
+    sellos o etiquetas originales. Tienes 7 días desde la fecha de compra para solicitar el cambio.
+  </p>
+
+  <p class="nota pie">
+    Representación impresa de demostración del pedido. Proyecto académico: no constituye un comprobante
+    electrónico emitido ante SUNAT.
+  </p>
+
+</div>
+
+<div class="acciones-boleta no-print">
+  <button class="btn-imprimir" type="button" onclick="window.print()">Imprimir boleta</button>
+  <a class="btn-imprimir btn-imprimir--secundario" href="{{ url_for('mis_pedidos') }}">Mis pedidos</a>
+  <a class="btn-imprimir btn-imprimir--secundario" href="{{ url_for('inicio') }}">Seguir comprando</a>
+</div>
+{% endif %}
+{% endblock %}

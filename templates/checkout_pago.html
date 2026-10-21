@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{# Checkout, paso 2 (diseño de Abel, carrito/chekout/paso-2.html): datos,
+   entrega y método de pago en un acordeón de 3 pasos. El pago es simulado:
+   no hay pasarela y los datos de tarjeta nunca salen del navegador. Al
+   finalizar, static/js/checkout-pago.js llama a /checkout/confirmar
+   (proxy de POST /api/v1/cliente/ordenes) y lleva a la boleta (HU11). #}
+
+{% block titulo %}Finalizar compra{% endblock %}
+
+{% block estilos_base %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/paso-2.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito-chekout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito.css') }}">
+{% endblock %}
+
+{% block encabezado %}
+{% set paso_activo = 2 %}
+{% include "partials/_encabezado_checkout.html" %}
+{% endblock %}
+
+{% block pie %}{% endblock %}
+{% block extras %}{% endblock %}
+{% block scripts_base %}{% endblock %}
+
+{% block principal %}
+{% set p = perfil or {} %}
+{% set direccion = (p.direcciones or [{}])[0] if p.direcciones else {} %}
+<main class="checkout">
+  <div class="progress-mobile" aria-hidden="true">
+    <div class="progress-mobile__fill" id="progressFill"></div>
+  </div>
+
+  {% if error %}
+  <p class="mensaje-error">{{ error }}</p>
+  {% elif not carrito["items"] %}
+  <p class="mensaje-vacio">Tu carrito está vacío. <a href="{{ url_for('inicio') }}#categorias">Explora el catálogo</a>.</p>
+  {% else %}
+  <div class="checkout__grid">
+
+    <section class="steps" id="steps">
+      <div class="steps__rail" aria-hidden="true">
+        <div class="steps__rail-fill" id="railFill"></div>
+      </div>
+
+      <!-- ---------- PASO 1: datos ---------- -->
+      <article class="step is-active" data-step="1" id="step-1">
+        <button type="button" class="step__header" data-toggle="1">
+          <span class="step__badge"><span class="step__num">1</span><svg class="step__check" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="step__title-wrap">
+            <span class="step__title">Datos personales y de facturación</span>
+            <span class="step__summary" id="summary-1"></span>
+          </span>
+          <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+
+        <div class="step__panel" id="panel-1">
+          <div class="step__panel-inner">
+            <p class="step__hint">Solicitamos únicamente la información esencial para finalizar la compra.</p>
+
+            <form id="form-1" novalidate>
+              <div class="field">
+                <label for="correo">Correo</label>
+                <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required
+                  value="{{ p.email or email }}">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="nombre">Nombre</label>
+                  <input type="text" id="nombre" name="nombre" placeholder="Nombre" required value="{{ p.nombre or '' }}">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="apellidos">Apellidos</label>
+                  <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos" required value="{{ p.apellido or '' }}">
+                  <span class="field__error"></span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="tipo_doc">Tipo de documento</label>
+                  <select id="tipo_doc" name="tipo_doc" required>
+                    <option value="" disabled {% if not p.tipo_documento %}selected{% endif %}>Seleccionar</option>
+                    {% for valor, texto in [("DNI", "DNI"), ("CE", "Carné de extranjería"), ("PASAPORTE", "Pasaporte")] %}
+                    <option value="{{ valor }}" {% if (p.tipo_documento or '')|upper == valor %}selected{% endif %}>{{ texto }}</option>
+                    {% endfor %}
+                  </select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="num_doc">Documento de identidad</label>
+                  <input type="text" id="num_doc" name="num_doc" placeholder="N.° de documento" required value="{{ p.numero_documento or '' }}">
+                  <span class="field__error"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono / WhatsApp</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+51 936 597 426" required value="{{ p.telefono or '' }}">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="field">
+                <label>Comprobante de pago</label>
+                <div class="pill-toggle" id="comprobante">
+                  <label class="pill-option is-selected">
+                    <input type="radio" name="comprobante" value="boleta" checked>
+                    <span class="pill-option__radio"></span>
+                    Boleta
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="comprobante" value="factura">
+                    <span class="pill-option__radio"></span>
+                    Factura
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-row field-row--factura" id="camposFactura" hidden>
+                <div class="field">
+                  <label for="ruc">RUC</label>
+                  <input type="text" id="ruc" name="ruc" placeholder="20123456789">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="razon_social">Razón social</label>
+                  <input type="text" id="razon_social" name="razon_social" placeholder="Nombre de la empresa">
+                  <span class="field__error"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-continuar">Continuar</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- PASO 2: entrega ---------- -->
+      <article class="step" data-step="2" id="step-2">
+        <button type="button" class="step__header" data-toggle="2" disabled>
+          <span class="step__badge"><span class="step__num">2</span><svg class="step__check" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="step__title-wrap">
+            <span class="step__title">Domicilio y entrega</span>
+            <span class="step__summary" id="summary-2"></span>
+          </span>
+          <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+
+        <div class="step__panel" id="panel-2">
+          <div class="step__panel-inner">
+            <div class="field">
+              <label>Tipo de entrega</label>
+              <div class="pill-toggle" id="entrega">
+                <label class="pill-option is-selected">
+                  <input type="radio" name="tipo_entrega" value="delivery" checked>
+                  <span class="pill-option__radio"></span>
+                  Delivery
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="tipo_entrega" value="recojo">
+                  <span class="pill-option__radio"></span>
+                  Recojo en tienda
+                </label>
+              </div>
+            </div>
+
+            <form id="form-2" novalidate>
+              <div class="field" id="campoDireccion">
+                <label for="direccion">Dirección</label>
+                <input type="text" id="direccion" name="direccion" placeholder="Av. Ejemplo 123, Dpto. 4B" required
+                  value="{{ direccion.calle or '' }}">
+                <span class="field__error"></span>
+              </div>
+
+              <div class="field-row" id="campoUbicacion">
+                <div class="field">
+                  <label for="distrito">Distrito / ciudad</label>
+                  <input type="text" id="distrito" name="distrito" placeholder="Ejemplo: Los Olivos, Lima" required
+                    value="{{ direccion.ciudad or '' }}">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="referencia">Referencia</label>
+                  <input type="text" id="referencia" name="referencia" placeholder="Cerca a / entre calles">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-continuar">Continuar</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- PASO 3: pago (simulado) ---------- -->
+      <article class="step" data-step="3" id="step-3">
+        <button type="button" class="step__header" data-toggle="3" disabled>
+          <span class="step__badge"><span class="step__num">3</span><svg class="step__check" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="step__title-wrap">
+            <span class="step__title">Pago</span>
+            <span class="step__summary" id="summary-3"></span>
+          </span>
+          <svg class="step__chevron" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+
+        <div class="step__panel" id="panel-3">
+          <div class="step__panel-inner">
+            <p class="step__hint">Pago de demostración: no se realiza ningún cobro real y los datos de tarjeta no se envían a ningún servidor.</p>
+
+            <div class="field">
+              <label>Método de pago</label>
+              <div class="pill-toggle pill-toggle--3" id="metodoPago">
+                <label class="pill-option is-selected">
+                  <input type="radio" name="metodo_pago" value="tarjeta" checked>
+                  <span class="pill-option__radio"></span>
+                  Tarjeta
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="metodo_pago" value="yape_plin">
+                  <span class="pill-option__radio"></span>
+                  Yape / Plin
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="metodo_pago" value="contraentrega">
+                  <span class="pill-option__radio"></span>
+                  Contraentrega
+                </label>
+              </div>
+            </div>
+
+            <form id="form-3" novalidate>
+              <div id="pagoTarjeta">
+                <div class="field">
+                  <label for="num_tarjeta">Número de tarjeta</label>
+                  <input type="text" id="num_tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required
+                    autocomplete="off" inputmode="numeric">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="nombre_tarjeta">Nombre en la tarjeta</label>
+                  <input type="text" id="nombre_tarjeta" placeholder="Como figura en la tarjeta" required autocomplete="off">
+                  <span class="field__error"></span>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="vencimiento">Vencimiento</label>
+                    <input type="text" id="vencimiento" placeholder="MM/AA" maxlength="5" required autocomplete="off" inputmode="numeric">
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" placeholder="123" maxlength="4" required autocomplete="off" inputmode="numeric">
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="pagoAlterno" class="pago-alterno" hidden>
+                <p></p>
+              </div>
+
+              <button type="submit" class="btn-continuar btn-finalizar">Confirmar pedido</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="cart" id="cart">
+      <h2 class="cart__title">Resumen de la compra</h2>
+
+      <div class="cart__items">
+        {% for item in carrito["items"] %}
+        <div class="cart__item">
+          <img src="{{ item.imagen }}" alt="{{ item.nombre }}"
+            onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder-producto.svg') }}';">
+          <div class="cart__item-info">
+            <p class="cart__item-name">{{ item.nombre }}</p>
+            <p class="cart__item-price">{{ item.precio|soles }} (Cant: {{ item.cantidad }})</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart__totals">
+        <div class="cart__row"><span>Subtotal</span><span>{{ resumen.subtotal|soles }}</span></div>
+        <div class="cart__row"><span>IGV (18 %)</span><span>{{ resumen.igv|soles }}</span></div>
+        <div class="cart__row"><span>Envío</span><span>{% if resumen.envio == 0 %}Gratis{% else %}{{ resumen.envio|soles }} contra entrega{% endif %}</span></div>
+        <div class="cart__row cart__row--total"><span>Total</span><span>{{ resumen.total|soles }}</span></div>
+      </div>
+      <p class="step__hint" style="margin-top:12px;">Con esta compra ganas aprox. {{ (resumen.total / 3)|int }} Magenta Points.</p>
+      <a href="{{ url_for('checkout') }}" class="aruma-enlace-tienda">← Volver al carrito</a>
+    </aside>
+
+  </div>
+  {% endif %}
+</main>
+
+<div class="toast" id="toast"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/checkout-pago.js') }}"></script>
+{% endblock %}
