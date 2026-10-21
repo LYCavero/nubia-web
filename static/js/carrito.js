@@ -41,7 +41,7 @@
     aviso.textContent = mensaje;
     aviso.className = `aviso-flotante visible aviso-flotante--${tipo}`;
     clearTimeout(temporizadorAviso);
-    temporizadorAviso = setTimeout(() => { aviso.className = "aviso-flotante"; }, 2800);
+    temporizadorAviso = setTimeout(() => { aviso.className = "aviso-flotante"; }, 3000);
   }
 
   function pedirLogin(mensaje) {

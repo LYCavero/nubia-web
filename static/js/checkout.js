@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!aviso) return;
     aviso.textContent = mensaje;
     aviso.className = "aviso-flotante visible aviso-flotante--error";
-    setTimeout(() => { aviso.className = "aviso-flotante"; }, 3200);
+    setTimeout(() => { aviso.className = "aviso-flotante"; }, 3000);
   }
 
   async function enviar(metodo, idProducto, cuerpo) {

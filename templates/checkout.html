@@ -82,7 +82,7 @@
   <aside class="aruma-barra-lateral" aria-label="Resumen de compra">
     <p class="aruma-beneficios-texto">
       ¡Acumula <a href="{{ url_for('puntos') }}" class="aruma-beneficios-texto__enlace">Magenta Points</a> con esta compra:
-      1 punto por cada S/ 3!
+      1 punto por cada&nbsp;S/&nbsp;3!
     </p>
     <div class="aruma-barra-rosa" aria-hidden="true"></div>
 
@@ -111,11 +111,11 @@
       {% include "partials/_resumen_montos.html" %}
 
       {% if carrito["items"] %}
-      <a href="{{ url_for('checkout_pago') }}" class="aruma-boton-finalizar" id="boton-finalizar" style="text-decoration:none;">
+      <a href="{{ url_for('checkout_pago') }}" class="aruma-boton-finalizar" id="boton-finalizar">
         <span class="aruma-boton-finalizar__texto">Continuar con la compra</span>
       </a>
       {% endif %}
-      <a href="{{ url_for('inicio') }}" class="aruma-enlace-tienda" style="display:block;text-align:center;margin-top:12px;">Seguir comprando</a>
+      <a href="{{ url_for('inicio') }}" class="aruma-enlace-tienda aruma-enlace-tienda--resumen">Seguir comprando</a>
     </div>
   </aside>
   {% endif %}

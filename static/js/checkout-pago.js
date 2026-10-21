@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toastEl.textContent = msg;
     toastEl.classList.toggle('is-error', isError);
     toastEl.classList.add('is-visible');
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3000);
   }
 
   /* ---------------------------------------------------------------------

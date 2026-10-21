@@ -65,14 +65,6 @@
     margin: 0 auto;
 }
 
-.logo-aruma {
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--color-magenta);
-    letter-spacing: -1px;
-    animation: bounceIn 1.2s ease;
-}
-
 @keyframes bounceIn {
     0% {
         transform: scale(0.3);

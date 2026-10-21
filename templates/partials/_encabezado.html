@@ -4,7 +4,7 @@
 
 <header class="encabezado">
   <nav class="contenedor-nav">
-    <a href="{{ url_for('inicio') }}" class="logo-aruma" aria-label="Nubia, inicio"><span>n</span><span>u</span><span>b</span><span>i</span><span>a</span></a>
+    <a href="{{ url_for('inicio') }}" class="logo-nubia"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia"></a>
 
     <form class="buscador" action="{{ url_for('buscar') }}" method="get" role="search" autocomplete="off">
       <label for="inputBuscadorGlobal" class="solo-lectores">Buscar producto</label>
@@ -43,13 +43,11 @@
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
           </svg>
-          <span class="texto">
-            <span>Hola,</span>
-            <span class="destacado">
-              {% if usuario %}{{ usuario.nombre }}
-              {% if usuario.puntos is not none %}<span class="puntos-badge">({{ usuario.puntos }} pts)</span>{% endif %}
-              {% else %}inicia sesión{% endif %}
-            </span>
+          {# Dos líneas como máximo: "Hola," con los puntos como etiqueta y el nombre abajo. #}
+          <span class="texto texto-cuenta">
+            <span class="saludo-cuenta">Hola,{% if usuario and usuario.puntos is not none %}
+              <span class="puntos-badge">{{ usuario.puntos }}&nbsp;pts</span>{% endif %}</span>
+            <span class="destacado">{% if usuario %}{{ usuario.nombre }}{% else %}inicia sesión{% endif %}</span>
           </span>
         </a>
 

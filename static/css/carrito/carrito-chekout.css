@@ -72,15 +72,6 @@ body.aruma-cuerpo {
   justify-content: space-between;
 }
 
-.aruma-logotipo {
-  font-family: var(--fuente-texto);
-  font-weight: 800;
-  font-size: 30px;
-  letter-spacing: -0.03em;
-  color: var(--aruma-rosa);
-  text-decoration: none;
-}
-
 .aruma-sitio-seguro {
   display: flex;
   align-items: center;

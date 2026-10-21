@@ -21,6 +21,8 @@
   {% endblock %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tienda-comun.css') }}">
   {% block estilos %}{% endblock %}
+  {# Componentes comunes de docs/diseno.md: al final para mandar sobre las hojas heredadas. #}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/componentes.css') }}">
 </head>
 
 <body class="{% block clase_body %}{% endblock %}">

@@ -117,53 +117,6 @@
    gap: 1.5rem;
  }
 
- .logo-aruma {
-   font-family: var(--fuente-texto);
-   font-weight: 700;
-   font-size: 1.9rem;
-   color: var(--magenta);
-   letter-spacing: .01em;
-   position: relative;
- }
-
- .logo-aruma span {
-   display: inline-block;
-   animation: rebotarLetra 3.5s ease-in-out infinite;
- }
-
- .logo-aruma span:nth-child(1) {
-   animation-delay: 0s;
- }
-
- .logo-aruma span:nth-child(2) {
-   animation-delay: .1s;
- }
-
- .logo-aruma span:nth-child(3) {
-   animation-delay: .2s;
- }
-
- .logo-aruma span:nth-child(4) {
-   animation-delay: .3s;
- }
-
- .logo-aruma span:nth-child(5) {
-   animation-delay: .4s;
- }
-
- @keyframes rebotarLetra {
-
-   0%,
-   80%,
-   100% {
-     transform: translateY(0);
-   }
-
-   40% {
-     transform: translateY(-6px);
-   }
- }
-
  .menu-principal {
    display: flex;
    gap: 2.1rem;
@@ -1912,17 +1865,6 @@
    margin: 0 auto;
  }
 
- /* Logo */
- .logo-aruma {
-   font-size: 34px;
-   font-weight: 800;
-   color: var(--magenta);
-   text-decoration: none;
-   letter-spacing: -1px;
-   flex-shrink: 0;
-   font-style: italic;
- }
-
  /* Buscador */
  .buscador {
    flex: 1;
@@ -2305,14 +2247,15 @@
    font-family: var(--fuente-texto);
  }
 
- .encabezado-seccion {
+ /* Solo la cabecera de "Descuentos para ti": las demás secciones usan la de arriba. */
+ .seccion-descuentos .encabezado-seccion {
    display: flex;
    justify-content: space-between;
    align-items: center;
    margin-bottom: 20px;
  }
 
- .encabezado-seccion h2 {
+ .seccion-descuentos .encabezado-seccion h2 {
    font-size: 24px;
    font-style: italic;
    color: #333;
@@ -2480,22 +2423,6 @@
    max-width: 1400px;
    margin: 0 auto;
    gap: 20px;
- }
-
- /* Logo */
- .logo-aruma {
-   font-size: 52px;
-   font-weight: 700;
-   text-decoration: none;
-   letter-spacing: -1px;
- }
-
- .logo-aruma span:nth-child(odd) {
-   color: var(--magenta);
- }
-
- .logo-aruma span:nth-child(even) {
-   color: var(--magenta);
  }
 
  /* Buscador */
@@ -2684,10 +2611,6 @@
    }
 
    /* Ajustes para elementos visibles en móvil */
-   .logo-aruma {
-     font-size: 22px;
-   }
-
    .acciones-nav {
      gap: 12px;
    }
