@@ -41,3 +41,65 @@ Reenvían a la API agregando el token de la sesión.
 - El envío (gratis desde S/ 150; si no, S/ 10) se muestra como información, pero no se suma al
   total.
 - Cada compra da 1 punto por cada S/ 3 del total, y la boleta muestra los puntos ganados.
+
+## Cómo se ve
+
+Capturas a 1440 px con los datos de la base de prueba. Se regeneran con el paso 4 de
+`/nubia-doc-commit` (ver "Capturas" en [README.md](README.md)).
+
+### Inicio (página completa)
+
+![Inicio (página completa)](assets/paginas/01-inicio.png)
+
+### Búsqueda
+
+![Búsqueda](assets/paginas/02-busqueda.png)
+
+### Catálogo por categoría
+
+![Catálogo por categoría](assets/paginas/03-catalogo-categoria.png)
+
+### Detalle de producto
+
+![Detalle de producto](assets/paginas/04-detalle-producto.png)
+
+### Carrito lateral
+
+![Carrito lateral](assets/paginas/05-carrito-lateral.png)
+
+### Compra, paso 1: carrito
+
+![Compra, paso 1: carrito](assets/paginas/06-compra-paso-1-carrito.png)
+
+### Compra, paso 2: datos, entrega y pago
+
+![Compra, paso 2: datos, entrega y pago](assets/paginas/07-compra-paso-2-datos.png)
+
+### Boleta
+
+![Boleta](assets/paginas/08-boleta.png)
+
+### Perfil
+
+![Perfil](assets/paginas/09-perfil.png)
+
+### Mis pedidos
+
+![Mis pedidos](assets/paginas/10-mis-pedidos.png)
+
+### Magenta Points
+
+![Magenta Points](assets/paginas/11-magenta-points.png)
+
+### Libro de reclamaciones
+
+![Libro de reclamaciones](assets/paginas/12-libro-reclamaciones.png)
+
+### Iniciar sesión
+
+![Iniciar sesión](assets/paginas/13-login.png)
+
+### Crear cuenta
+
+![Crear cuenta](assets/paginas/14-registro.png)
+

@@ -23,6 +23,19 @@ puntos y libro de reclamaciones. No tiene base de datos propia: todo lo pide a l
 4. Cada llamada a la API espera como máximo 5 segundos. Si la API no responde, la página muestra
    un mensaje legible con estado 503.
 
+## Capturas
+
+Cada página tiene su captura en `docs/assets/paginas/NN-descripcion.png`, numerada en el orden
+en que la recorre un usuario y referenciada desde [paginas.md](paginas.md) ("Cómo se ve"). Sirven para saber
+cómo se ve hoy sin levantar los servidores y como referencia de diseño junto a [diseno.md](diseno.md).
+
+- Las genera `pruebas/recorridos/test_capturas_docs.py` con los mismos servidores y datos de los
+  recorridos: `$env:NUBIA_CAPTURAS="1"` y `pytest pruebas -k capturas` (comando completo en el
+  paso 4 de `.claude/commands/nubia-doc-commit.md`).
+- Toda captura nueva se referencia desde un documento en el mismo commit; una imagen sin
+  referencia no se sube.
+- Si un cambio modifica lo que se ve, la captura se regenera en el mismo PR.
+
 ## Índice
 
 | Documento | Contenido |
@@ -31,6 +44,7 @@ puntos y libro de reclamaciones. No tiene base de datos propia: todo lo pide a l
 | [diseno.md](diseno.md) | Fuentes, colores, logo y componentes (igual para la tienda y el admin) |
 | [recorridos.md](recorridos.md) | Recorridos de cliente que se prueban con Playwright (`pruebas/`) |
 | [pendientes.md](pendientes.md) | Lo que falta implementar o corregir |
+| [commits-documentados.md](commits-documentados.md) | Ramas cuya documentación ya se revisó con `/nubia-doc-commit` |
 
 Instalación y variables de entorno: [README del repositorio](../README.md). Convenciones de código:
 [CLAUDE.md](../CLAUDE.md). Planes de trabajo: `odd/tasks/`.
