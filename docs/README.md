@@ -28,6 +28,7 @@ puntos y libro de reclamaciones. No tiene base de datos propia: todo lo pide a l
 | Documento | Contenido |
 |---|---|
 | [paginas.md](paginas.md) | Cada página, su ruta y los endpoints que usa |
+| [diseno.md](diseno.md) | Fuentes, colores, logo y componentes (igual para la tienda y el admin) |
 | [pendientes.md](pendientes.md) | Lo que falta implementar o corregir |
 
 Instalación y variables de entorno: [README del repositorio](../README.md). Convenciones de código:

@@ -23,6 +23,13 @@ Tienda en línea de Nubia en Flask + Jinja2. Cómo funciona, sus páginas y sus 
   mensaje legible, nunca un error técnico.
 - `formularios.py` convierte los formularios en el cuerpo JSON que espera la API.
 
+## Diseño (obligatorio)
+
+Antes de crear, cambiar o revisar una pantalla, lee [`docs/diseno.md`](docs/diseno.md): fuentes
+(solo Sora y Fraunces), colores (un solo magenta), variables de `static/css/tokens.css`, logo y
+componentes. Ningún CSS declara un nombre de fuente ni un color de marca directamente: siempre
+`var(--...)`. La guía es la misma que la de `nubia-admin`.
+
 ## Plantillas
 
 - Herencia obligatoria: todas las páginas hacen `{% extends "base.html" %}`. No se duplica el
