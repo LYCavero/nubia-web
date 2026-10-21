@@ -65,4 +65,4 @@ Todo lo que se escribe para el proyecto va en **español neutro**, tuteando ("t�
 - Títulos y descripciones de pull requests, README, documentación, tareas, comentarios del código
   y textos de la interfaz: en español.
 - Los identificadores siguen la convención del repo: nombres en español como `cargarProductos`.
-- Los commits anteriores al 24/09/2026 están en inglés y no se reescriben.
+- Los commits antiguos que están en inglés no se reescriben.
