@@ -62,32 +62,9 @@ JavaScript y no hace falta CORS.
 
 ## Estado actual
 
-Tienda con el diseño de Abel (rama `abel-nuevo` del backend) portado a este
-stack. Todas las páginas extienden `templates/base.html`.
-
-| Página | Ruta | Datos de la API |
-|---|---|---|
-| Home (carrusel, virales, más vendidos, categorías, puntos) | `/` | `GET /public/productos`, `GET /public/categorias` |
-| Búsqueda | `/buscar?q=&marca=` | `GET /public/productos?q=&marca=`, categorías y marcas |
-| Catálogo por categoría | `/categoria/<id>?marca=` | `GET /public/productos?categoria=&marca=` |
-| Detalle de producto | `/producto/<id>` | `GET /public/productos/<id>` |
-| Login / registro / logout | `/login`, `/registro`, `/logout` | `POST /auth/cliente/login`, `POST /auth/cliente/registro` |
-| Perfil (datos, direcciones, puntos) | `/perfil` | `GET /cliente/perfil` |
-| Mis pedidos | `/mis-pedidos` | `GET /cliente/ordenes` |
-| Checkout paso 1 (carrito) y paso 2 (datos, entrega, pago simulado) | `/checkout`, `/checkout/pago` | `GET /cliente/carrito`, `GET /cliente/perfil` |
-| Boleta | `/checkout/boleta/<id>` | `GET /cliente/ordenes/<id>` |
-| Magenta Points | `/puntos` | `GET /cliente/perfil` (si hay sesión) |
-| Libro de reclamaciones | `/libro-reclamaciones` | `POST /public/reclamaciones`; PDF por `/libro-reclamaciones/<codigo>/pdf` → `GET /public/reclamaciones/<codigo>/pdf` |
-
-Notas:
-
-- El pago es simulado: no hay pasarela y los datos de tarjeta no salen del
-  navegador. El total lo calcula la API (subtotal + 18 % de IGV); el envío
-  (gratis desde S/ 150, si no S/ 10) solo se informa.
-- Si la API no responde, cada página muestra un mensaje legible con estado
-  503; si la sesión vence (401), se cierra y se pide iniciar sesión.
-- Fase 2 pendiente: chat con IA y probador virtual. Sus puntos de entrada
-  están ocultos (comentarios en `base.html` e `inicio.html`).
+Tienda con el diseño de Abel portado a este stack. La lista de páginas, las rutas y los
+endpoints que usa cada una están en [`docs/paginas.md`](docs/paginas.md); lo que falta, en
+[`docs/pendientes.md`](docs/pendientes.md).
 
 ## Puesta en marcha
 
