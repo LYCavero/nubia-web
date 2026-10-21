@@ -14,8 +14,6 @@
   --color-success-light:#E4F7EC;
   --color-danger:    #E1483F;
 
-  --font-display: 'Poppins', 'Inter', sans-serif;
-  --font-body:    'Inter', sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -37,13 +35,13 @@ html,body{ margin:0; padding:0; }
 body{
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--fuente-texto);
   -webkit-font-smoothing: antialiased;
   padding-bottom: 90px; /* espacio para la barra sticky en mobile */
 }
 
 h1,h2,h3, .logo, .step__title, .cart__title{
-  font-family: var(--font-display);
+  font-family: var(--fuente-texto);
 }
 
 button{ font-family: inherit; cursor: pointer; }
@@ -186,7 +184,7 @@ input, select{ font-family: inherit; }
 .step.is-done .step__badge{ background: var(--color-success); }
 
 .step__num{
-  font-family: var(--font-display);
+  font-family: var(--fuente-texto);
   font-weight: 600;
   font-size: 0.95rem;
   color: currentColor;

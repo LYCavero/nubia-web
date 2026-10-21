@@ -5,9 +5,8 @@
     --pfa-texto-suave: rgba(255, 255, 255, 0.82);
     --pfa-gris-copyright: #E9E7E7;
     --pfa-gris-texto: #5B5B5B;
-    --pfa-fuente: 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-    font-family: var(--pfa-fuente);
+    font-family: var(--fuente-texto);
     background: linear-gradient(160deg, var(--pfa-fucsia) 0%, var(--pfa-fucsia-oscuro) 100%);
     color: var(--pfa-texto);
 }

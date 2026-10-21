@@ -4,12 +4,20 @@
    páginas desde base.html. */
 
 :root {
-  --nubia-magenta: #e6007e;
-  --nubia-magenta-oscuro: #b50e5e;
-  --nubia-texto: #1e293b;
-  --nubia-suave: #64748b;
-  --nubia-borde: #e2e8f0;
-  --nubia-fondo: #f8fafc;
+  --nubia-magenta: var(--magenta);
+  --nubia-magenta-oscuro: var(--magenta-oscuro);
+  --nubia-texto: var(--texto);
+  --nubia-suave: var(--texto-suave);
+  --nubia-borde: var(--borde);
+  --nubia-fondo: var(--fondo-suave);
+}
+
+/* Los controles de formulario no heredan la fuente por defecto. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 html,
@@ -741,7 +749,7 @@ img {
   position: static;
   display: inline-block;
   text-decoration: none;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--fuente-texto);
 }
 
 .btn-imprimir--secundario {

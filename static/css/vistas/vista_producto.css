@@ -15,7 +15,7 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--gris-texto);
   background: var(--blanco);
 }
@@ -47,7 +47,7 @@ a {
  }
 
  .logo-aruma {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-weight: 700;
    font-size: 1.9rem;
    color: var(--magenta);
@@ -541,7 +541,7 @@ section {
     position: sticky;
     top: 0;
     z-index: 1000;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fuente-texto);
   }
 
   .contenedor-nav {

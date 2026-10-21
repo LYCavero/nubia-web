@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--color-texto);
   background: var(--color-fondo);
 }

@@ -10,8 +10,6 @@
    --gris-texto: #6b5c66;
    --dorado: #e3b97e;
    --sombra-magenta: rgba(230, 0, 126, .25);
-   --fuente-display: 'Sora', sans-serif;
-   --fuente-cuerpo: 'Sora', sans-serif;
  }
 
  * {
@@ -25,12 +23,12 @@
  }
 
  body {
-   font-family: var(--fuente-cuerpo);
+   font-family: var(--fuente-texto);
    background: var(--crema);
    color: var(--negro);
    overflow-x: hidden;
 
-   font-family: 'Sora', sans-serif;
+   font-family: var(--fuente-texto);
    -webkit-font-smoothing: antialiased;
  }
 
@@ -123,7 +121,7 @@
  }
 
  .logo-aruma {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-weight: 700;
    font-size: 1.9rem;
    color: var(--magenta);
@@ -342,7 +340,7 @@
  }
 
  .titulo-hero {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-size: clamp(2.4rem, 6vw, 4.6rem);
    line-height: 1.12;
    font-weight: 600;
@@ -429,7 +427,7 @@
  }
 
  .pista-cinta span {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-style: italic;
    font-size: 1.15rem;
    color: var(--rosa-piel);
@@ -477,7 +475,7 @@
  }
 
  .titulo-seccion {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
    font-weight: 600;
    line-height: 1.2;
@@ -622,8 +620,8 @@
  }
 
  .titulo-destacado {
-   font-family: var(--fuente-display);
-   font-style: italic;
+   font-family: var(--fuente-titulo);
+   font-weight: 600;
    font-size: clamp(1.9rem, 4vw, 3rem);
    max-width: 760px;
    margin: 0 auto 1.6rem;
@@ -647,7 +645,7 @@
  }
 
  .numero-estadistica {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-size: 2.6rem;
    font-weight: 700;
    display: block;
@@ -861,7 +859,8 @@
  }
 
  .titulo-cta {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-titulo);
+   font-weight: 600;
    font-size: clamp(2rem, 4.4vw, 3.4rem);
    margin-bottom: 1.4rem;
  }
@@ -889,7 +888,7 @@
  }
 
  .logo-pie {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    color: white;
    font-size: 1.6rem;
    margin-bottom: .9rem;
@@ -1035,7 +1034,7 @@
    align-items: center;
    justify-content: center;
    color: #fff;
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-size: 1.4rem;
    animation: latir 2.4s ease-in-out infinite;
  }
@@ -1053,7 +1052,7 @@
  }
 
  .titulo-modal {
-   font-family: var(--fuente-display);
+   font-family: var(--fuente-texto);
    font-size: 1.5rem;
    font-weight: 600;
  }
@@ -1322,7 +1321,7 @@
    max-width: 1200px;
    margin: 40px auto;
    padding: 0 20px;
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-family: var(--fuente-texto);
  }
 
 
@@ -1455,7 +1454,7 @@
    max-width: 1200px;
    margin: 40px auto 60px auto;
    padding: 0 20px;
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-family: var(--fuente-texto);
  }
 
  .cabecera-seccion h2 {
@@ -1500,7 +1499,7 @@
 
  body {
    margin: 0;
-   font-family: "Segoe UI", Arial, sans-serif;
+   font-family: var(--fuente-texto);
    background-color: var(--color-blanco);
  }
 
@@ -1532,8 +1531,8 @@
  }
 
  .titulo-virales {
-   font-family: Georgia, "Times New Roman", serif;
-   font-style: italic;
+   font-family: var(--fuente-titulo);
+   font-weight: 600;
    font-size: 2.6rem;
    color: var(--color-texto-oscuro);
    margin: 0;
@@ -2307,7 +2306,7 @@
    width: 90%;
    max-width: 1200px;
    margin: 40px auto;
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-family: var(--fuente-texto);
  }
 
  .encabezado-seccion {
@@ -2474,7 +2473,7 @@
    position: sticky;
    top: 0;
    z-index: 1000;
-   font-family: 'Inter', sans-serif;
+   font-family: var(--fuente-texto);
  }
 
  .contenedor-nav {
@@ -2903,7 +2902,7 @@
    bottom: -20px;
    right: 20px;
    z-index: 9999;
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-family: var(--fuente-texto);
  }
 
  #chat-toggle-btn {
@@ -3069,7 +3068,7 @@
    padding: 60px 20px;
    background-color: #ffffff;
    text-align: center;
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-family: var(--fuente-texto);
  }
 
  .titulo-herramientas {

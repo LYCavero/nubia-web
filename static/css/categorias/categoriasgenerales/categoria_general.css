@@ -95,7 +95,7 @@
 
 /* Texto del nombre (Más grande y legible) */
 .nombre-categoria {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 16px;
     /* Letra más grande */
     font-weight: 600;

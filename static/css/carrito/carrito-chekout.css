@@ -20,8 +20,6 @@
   --aruma-fondo-pagina: #FAFAFC;
 
   /* Tipografía */
-  --fuente-display: 'Poppins', 'Segoe UI', sans-serif;
-  --fuente-texto: 'Inter', 'Segoe UI', sans-serif;
 
   /* Forma */
   --radio-sm: 8px;
@@ -76,7 +74,7 @@ body.aruma-cuerpo {
 }
 
 .aruma-logotipo {
-  font-family: var(--fuente-display);
+  font-family: var(--fuente-texto);
   font-weight: 800;
   font-size: 30px;
   letter-spacing: -0.03em;
@@ -89,7 +87,7 @@ body.aruma-cuerpo {
   align-items: center;
   gap: 8px;
   color: var(--aruma-negro);
-  font-family: var(--fuente-display);
+  font-family: var(--fuente-texto);
   font-weight: 700;
   font-size: 11px;
   line-height: 1.25;

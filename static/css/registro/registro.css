@@ -25,7 +25,7 @@ body {
     padding: 0;
     background: var(--crema);
     color: var(--tinta);
-    font-family: 'Sora', sans-serif;
+    font-family: var(--fuente-texto);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -33,8 +33,14 @@ h1,
 h2,
 h3,
 .vitrina-marca {
-    font-family: 'Fraunces', serif;
     margin: 0;
+}
+
+/* Fraunces solo en los títulos destacados de la página (docs/diseno.md). */
+h1,
+h2 {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
 }
 
 /* ---------- Pantalla de carga ---------- */
@@ -163,8 +169,7 @@ h3,
 }
 
 .cargando-texto {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
+    font-family: var(--fuente-texto);
     font-size: 1.4rem;
     letter-spacing: .08em;
     color: #fff;
@@ -197,9 +202,10 @@ h3,
 }
 
 .vitrina-marca {
-    font-style: italic;
-    font-size: 1.15rem;
-    letter-spacing: .06em;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
     opacity: .9;
     margin-bottom: 28px;
 }
@@ -363,7 +369,7 @@ select {
     background: #fff;
     border-radius: 10px;
     padding: 12px 14px;
-    font-family: 'Sora', sans-serif;
+    font-family: var(--fuente-texto);
     font-size: .92rem;
     color: var(--tinta);
     outline: none;
@@ -453,7 +459,7 @@ select {
     border-radius: 10px;
     background: linear-gradient(120deg, var(--magenta), var(--magenta-oscuro));
     color: #fff;
-    font-family: 'Sora', sans-serif;
+    font-family: var(--fuente-texto);
     font-size: .98rem;
     font-weight: 600;
     letter-spacing: .02em;

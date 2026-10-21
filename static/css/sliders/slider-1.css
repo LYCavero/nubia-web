@@ -19,7 +19,7 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--color-texto);
   background: #fafafa;
 }
