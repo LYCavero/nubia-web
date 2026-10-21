@@ -666,11 +666,20 @@ def _cantidad_valida(valor, minimo):
     return cantidad if minimo <= cantidad <= 99 else None
 
 
+def _id_valido(valor):
+    """Un id de producto es cualquier entero positivo (sin tope, a diferencia de la cantidad)."""
+    try:
+        identificador = int(valor)
+    except (TypeError, ValueError):
+        return None
+    return identificador if identificador >= 1 else None
+
+
 @app.route("/carrito/items", methods=["POST"])
 @requiere_login_json
 def carrito_agregar():
     datos = request.get_json(silent=True) or {}
-    id_producto = _cantidad_valida(datos.get("id_producto"), 1)
+    id_producto = _id_valido(datos.get("id_producto"))
     cantidad = _cantidad_valida(datos.get("cantidad", 1), 1)
     if id_producto is None or cantidad is None:
         return jsonify(ok=False, mensaje="Datos de producto no válidos."), 400
