@@ -11,6 +11,7 @@ JavaScript.
 """
 
 import os
+from datetime import date
 import re
 import secrets
 import unicodedata
@@ -535,6 +536,90 @@ def puntos():
     if _token():
         _refrescar_datos_usuario()
     return render_template("puntos.html")
+
+
+# ---------------------------------------------------------------------------
+# Citas con especialistas (RF07, UC08, HU12)
+# ---------------------------------------------------------------------------
+
+
+def _lista_api(ruta, token=None):
+    resultado = llamar_api("GET", ruta, token=token)
+    return resultado.datos if resultado.ok and isinstance(resultado.datos, list) else []
+
+
+@app.route("/citas")
+def citas():
+    """Agenda: elegir servicio, sede, fecha (y especialista opcional) y ver
+    los horarios libres. El formulario es GET para que la búsqueda quede en
+    la URL; la reserva es un POST aparte."""
+    servicios = _lista_api("/public/servicios")
+    sucursales = _lista_api("/public/sucursales")
+    especialistas = _lista_api("/public/especialistas")
+    eleccion = {
+        "servicio": request.args.get("servicio", type=int),
+        "sucursal": request.args.get("sucursal", type=int),
+        "especialista": request.args.get("especialista", type=int),
+        "fecha": request.args.get("fecha", ""),
+    }
+    horarios = None
+    if eleccion["servicio"] and eleccion["sucursal"] and eleccion["fecha"]:
+        parametros = {k: v for k, v in eleccion.items() if v}
+        resultado = llamar_api("GET", "/public/disponibilidad", params=parametros)
+        if resultado.ok:
+            horarios = (resultado.datos or {}).get("horarios", [])
+        else:
+            flash(resultado.mensaje, "danger")
+
+    mis_citas = []
+    if _token():
+        resultado = llamar_api("GET", "/cliente/citas", token=_token())
+        if resultado.no_autorizado:
+            return _cerrar_sesion_vencida()
+        mis_citas = resultado.datos if resultado.ok else []
+    return render_template(
+        "citas.html",
+        servicios=servicios,
+        sucursales=sucursales,
+        especialistas=especialistas,
+        eleccion=eleccion,
+        horarios=horarios,
+        mis_citas=mis_citas,
+        hoy=date.today().isoformat(),
+    )
+
+
+@app.route("/citas", methods=["POST"])
+@requiere_login
+def reservar_cita():
+    cuerpo = {
+        "id_servicio": _id_valido(request.form.get("servicio")),
+        "id_sucursal": _id_valido(request.form.get("sucursal")),
+        "fecha_hora": f"{request.form.get('fecha', '')}T{request.form.get('hora', '')}",
+    }
+    especialista = _id_valido(request.form.get("especialista"))
+    if especialista:
+        cuerpo["id_especialista"] = especialista
+    resultado = llamar_api("POST", "/cliente/citas", token=_token(), json=cuerpo)
+    if resultado.no_autorizado:
+        return _cerrar_sesion_vencida()
+    if resultado.ok:
+        cita = resultado.datos or {}
+        fecha_hora = str(cita.get("fecha_hora", "")).replace("T", " a las ")
+        flash(f"¡Listo! Tu cita de {cita.get('servicio', {}).get('nombre', '')} quedó reservada para el {fecha_hora}.", "success")
+    else:
+        flash(resultado.mensaje, "danger")
+    return redirect(url_for("citas") + "#mis-citas")
+
+
+@app.route("/citas/<int:id_cita>/cancelar", methods=["POST"])
+@requiere_login
+def cancelar_cita(id_cita):
+    resultado = llamar_api("PATCH", f"/cliente/citas/{id_cita}/cancelar", token=_token())
+    if resultado.no_autorizado:
+        return _cerrar_sesion_vencida()
+    flash("Cita cancelada." if resultado.ok else resultado.mensaje, "success" if resultado.ok else "danger")
+    return redirect(url_for("citas") + "#mis-citas")
 
 
 # ---------------------------------------------------------------------------

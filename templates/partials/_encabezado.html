@@ -55,6 +55,8 @@
         <div id="menuDesplegable" class="menu-desplegable" hidden>
           <a href="{{ url_for('perfil') }}">Mi perfil</a>
           <a href="{{ url_for('mis_pedidos') }}">Mis pedidos</a>
+        <a href="{{ url_for('citas') }}#mis-citas">Mis citas</a>
+          <a href="{{ url_for('citas') }}#mis-citas">Mis citas</a>
           <a href="{{ url_for('puntos') }}">Mis Magenta Points</a>
           <a href="{{ url_for('logout') }}" class="enlace-salir">Cerrar sesión</a>
         </div>
@@ -150,6 +152,7 @@
     <li><a href="{{ url_for('inicio') }}#categorias">Categorías</a></li>
     <li><a href="{{ url_for('inicio') }}#virales">Los más virales</a></li>
     <li><a href="{{ url_for('inicio') }}#beneficios">Beneficios</a></li>
+    <li><a href="{{ url_for('citas') }}">Agenda tu asesoría</a></li>
     <li><a href="{{ url_for('puntos') }}">Magenta Points</a></li>
     <li><a href="{{ url_for('libro_reclamaciones') }}">Libro de reclamaciones</a></li>
   </ul>

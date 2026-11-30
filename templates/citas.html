@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{# Agenda de asesorías (RF07, UC08, HU12). Paso 1: el formulario GET pide
+   GET /api/v1/public/disponibilidad y muestra los horarios libres. Paso 2:
+   cada horario es un POST /citas que reserva con POST /api/v1/cliente/citas.
+   "Mis citas" lista GET /api/v1/cliente/citas y permite cancelar. #}
+
+{% block titulo %}Agenda tu asesoría{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/citas/citas.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="pagina-contenido citas">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="{{ url_for('inicio') }}">Home</a><span>/</span><span>Agenda tu asesoría</span>
+  </nav>
+
+  <header class="citas-cabecera">
+    <h1>Agenda tu asesoría de skincare</h1>
+    <p>Elige el servicio, la sede y el día. Te mostramos solo los horarios libres.</p>
+  </header>
+
+  <section class="tarjeta-cuenta citas-paso">
+    <h2><span class="citas-numero">1</span> ¿Qué necesitas y cuándo?</h2>
+    <form class="citas-form" action="{{ url_for('citas') }}" method="get">
+      <label>Servicio
+        <select name="servicio" required>
+          <option value="">Elige un servicio</option>
+          {% for s in servicios %}
+          <option value="{{ s.id }}" {% if eleccion.servicio == s.id %}selected{% endif %}>
+            {{ s.nombre }} · {{ s.duracion_minutos }} min · {{ s.precio|soles }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Sede
+        <select name="sucursal" required>
+          <option value="">Elige una sede</option>
+          {% for s in sucursales %}
+          <option value="{{ s.id }}" {% if eleccion.sucursal == s.id %}selected{% endif %}>{{ s.nombre }} — {{ s.direccion }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Especialista (opcional)
+        <select name="especialista">
+          <option value="">Cualquiera disponible</option>
+          {% for e in especialistas %}
+          <option value="{{ e.id }}" {% if eleccion.especialista == e.id %}selected{% endif %}>{{ e.nombre }}{% if e.especialidad %} · {{ e.especialidad }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Día
+        <input type="date" name="fecha" min="{{ hoy }}" value="{{ eleccion.fecha }}" required>
+      </label>
+      <button type="submit" class="boton-nubia">Ver horarios</button>
+    </form>
+    <p class="citas-nota">Atendemos de lunes a sábado, de 9:00 a 19:00.</p>
+  </section>
+
+  {% if horarios is not none %}
+  <section class="tarjeta-cuenta citas-paso">
+    <h2><span class="citas-numero">2</span> Elige tu horario · {{ eleccion.fecha }}</h2>
+    {% if not horarios %}
+    <p class="mensaje-vacio">No quedan horarios libres ese día. Prueba con otra fecha o con otro especialista.</p>
+    {% else %}
+    <div class="citas-horarios">
+      {% for hora in horarios %}
+      <form action="{{ url_for('reservar_cita') }}" method="post">
+        <input type="hidden" name="servicio" value="{{ eleccion.servicio }}">
+        <input type="hidden" name="sucursal" value="{{ eleccion.sucursal }}">
+        <input type="hidden" name="especialista" value="{{ eleccion.especialista or '' }}">
+        <input type="hidden" name="fecha" value="{{ eleccion.fecha }}">
+        <button type="submit" name="hora" value="{{ hora }}" class="citas-hora">{{ hora }}</button>
+      </form>
+      {% endfor %}
+    </div>
+    {% if not usuario %}<p class="citas-nota">Para reservar te pediremos iniciar sesión.</p>{% endif %}
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if usuario %}
+  <section class="tarjeta-cuenta" id="mis-citas">
+    <h2>Mis citas</h2>
+    {% if not mis_citas %}
+    <p class="mensaje-vacio">Todavía no tienes citas.</p>
+    {% else %}
+    <table class="tabla-simple">
+      <thead><tr><th>Fecha y hora</th><th>Servicio</th><th>Sede</th><th>Especialista</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        {% for c in mis_citas %}
+        <tr>
+          <td data-etiqueta="Fecha y hora">{{ c.fecha_hora|replace("T", " · ") }}</td>
+          <td data-etiqueta="Servicio">{{ c.servicio.nombre }}</td>
+          <td data-etiqueta="Sede">{{ c.sucursal.nombre }}</td>
+          <td data-etiqueta="Especialista">{{ c.especialista.nombre if c.especialista else "Por asignar" }}</td>
+          <td data-etiqueta="Estado"><span class="estado-cita estado-{{ c.estado|lower }}">{{ c.estado }}</span></td>
+          <td data-etiqueta="">
+            {% if c.estado in ("Pendiente", "Confirmada") %}
+            <form action="{{ url_for('cancelar_cita', id_cita=c.id) }}" method="post"
+              onsubmit="return confirm('¿Cancelar esta cita?');">
+              <button type="submit" class="citas-cancelar">Cancelar</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
