@@ -37,10 +37,10 @@
     </dl>
   </section>
 
+  {% set direcciones = perfil.direcciones or [] %}
+  {% if direcciones %}
   <section class="tarjeta-cuenta">
     <h2>Mis direcciones</h2>
-    {% set direcciones = perfil.direcciones or [] %}
-    {% if direcciones %}
     <dl class="rejilla-cuenta">
       {% for d in direcciones %}
       <div class="dato-cuenta">
@@ -49,10 +49,8 @@
       </div>
       {% endfor %}
     </dl>
-    {% else %}
-    <p>Todavía no registraste direcciones.</p>
-    {% endif %}
   </section>
+  {% endif %}
   {% endif %}
 
   <div class="acciones-fila">

@@ -10,10 +10,11 @@
   background: var(--magenta); color: #fff; font-weight: 700;
 }
 
-.citas-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--espacio-4); align-items: end; }
+.citas-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--espacio-4); align-items: end; }
 .citas-form label { display: grid; gap: var(--espacio-2); font-weight: 600; font-size: .9rem; color: var(--texto); }
 .citas-form select,
 .citas-form input {
+  width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0;
   padding: .7rem .8rem; border: 1px solid var(--borde); border-radius: var(--radio-campo);
   font: inherit; background: #fff;
 }
@@ -34,3 +35,5 @@
 .estado-completada { background: var(--magenta-suave); color: var(--magenta-oscuro); }
 
 .citas-cancelar { background: none; border: 0; color: var(--error); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+.citas-form label { min-width: 0; }
