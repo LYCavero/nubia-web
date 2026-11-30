@@ -562,7 +562,9 @@ def citas():
         "especialista": request.args.get("especialista", type=int),
         "fecha": request.args.get("fecha", ""),
     }
+    hora = request.args.get("hora", "")
     horarios = None
+    confirmar = None
     if eleccion["servicio"] and eleccion["sucursal"] and eleccion["fecha"]:
         parametros = {k: v for k, v in eleccion.items() if v}
         resultado = llamar_api("GET", "/public/disponibilidad", params=parametros)
@@ -570,6 +572,18 @@ def citas():
             horarios = (resultado.datos or {}).get("horarios", [])
         else:
             flash(resultado.mensaje, "danger")
+        if hora and horarios is not None:
+            if hora in horarios:
+                # Paso 3: resumen para que el cliente revise y recién confirme.
+                por_id = lambda lista, ident: next((x for x in lista if x.get("id") == ident), None)  # noqa: E731
+                confirmar = {
+                    "hora": hora,
+                    "servicio": por_id(servicios, eleccion["servicio"]),
+                    "sucursal": por_id(sucursales, eleccion["sucursal"]),
+                    "especialista": por_id(especialistas, eleccion["especialista"]) if eleccion["especialista"] else None,
+                }
+            else:
+                flash("Ese horario ya no está disponible. Elige otro.", "danger")
 
     mis_citas = []
     if _token():
@@ -584,6 +598,7 @@ def citas():
         especialistas=especialistas,
         eleccion=eleccion,
         horarios=horarios,
+        confirmar=confirmar,
         mis_citas=mis_citas,
         hoy=date.today().isoformat(),
     )

@@ -65,18 +65,37 @@
     <p class="mensaje-vacio">No quedan horarios libres ese día. Prueba con otra fecha o con otro especialista.</p>
     {% else %}
     <div class="citas-horarios">
-      {% for hora in horarios %}
+      {% for h in horarios %}
+      <a class="citas-hora{% if confirmar and confirmar.hora == h %} citas-hora-elegida{% endif %}"
+        href="{{ url_for('citas', servicio=eleccion.servicio, sucursal=eleccion.sucursal, especialista=eleccion.especialista or '', fecha=eleccion.fecha, hora=h) }}#confirmar">{{ h }}</a>
+      {% endfor %}
+    </div>
+    <p class="citas-nota">Elige un horario para ver el resumen antes de confirmar.{% if not usuario %} Para confirmar te pediremos iniciar sesión.{% endif %}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if confirmar %}
+  <section class="tarjeta-cuenta citas-paso citas-confirmar" id="confirmar">
+    <h2><span class="citas-numero">3</span> Revisa y confirma tu cita</h2>
+    <dl class="citas-resumen">
+      <div><dt>Servicio</dt><dd>{{ confirmar.servicio.nombre if confirmar.servicio else "—" }}</dd></div>
+      <div><dt>Duración y precio</dt><dd>{% if confirmar.servicio %}{{ confirmar.servicio.duracion_minutos }} min · {{ confirmar.servicio.precio|soles }}{% endif %}</dd></div>
+      <div><dt>Sede</dt><dd>{% if confirmar.sucursal %}{{ confirmar.sucursal.nombre }} — {{ confirmar.sucursal.direccion }}{% endif %}</dd></div>
+      <div><dt>Especialista</dt><dd>{{ confirmar.especialista.nombre if confirmar.especialista else "El primero disponible" }}</dd></div>
+      <div><dt>Día y hora</dt><dd>{{ eleccion.fecha }} a las {{ confirmar.hora }}</dd></div>
+    </dl>
+    <div class="citas-acciones">
+      <a class="boton-secundario-citas" href="{{ url_for('citas', servicio=eleccion.servicio, sucursal=eleccion.sucursal, especialista=eleccion.especialista or '', fecha=eleccion.fecha) }}">Elegir otro horario</a>
       <form action="{{ url_for('reservar_cita') }}" method="post">
         <input type="hidden" name="servicio" value="{{ eleccion.servicio }}">
         <input type="hidden" name="sucursal" value="{{ eleccion.sucursal }}">
         <input type="hidden" name="especialista" value="{{ eleccion.especialista or '' }}">
         <input type="hidden" name="fecha" value="{{ eleccion.fecha }}">
-        <button type="submit" name="hora" value="{{ hora }}" class="citas-hora">{{ hora }}</button>
+        <input type="hidden" name="hora" value="{{ confirmar.hora }}">
+        <button type="submit" class="boton-nubia">{% if usuario %}Confirmar cita{% else %}Inicia sesión para confirmar{% endif %}</button>
       </form>
-      {% endfor %}
     </div>
-    {% if not usuario %}<p class="citas-nota">Para reservar te pediremos iniciar sesión.</p>{% endif %}
-    {% endif %}
   </section>
   {% endif %}
 

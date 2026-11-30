@@ -22,6 +22,7 @@
 
 .citas-horarios { display: flex; flex-wrap: wrap; gap: var(--espacio-3); }
 .citas-hora {
+  display: inline-block; text-align: center; text-decoration: none;
   min-width: 5.5rem; padding: .65rem 1rem; border: 1.5px solid var(--magenta); border-radius: var(--radio-boton);
   background: var(--magenta-suave); color: var(--magenta-oscuro); font: inherit; font-weight: 600; cursor: pointer;
   transition: var(--transicion);
@@ -37,3 +38,11 @@
 .citas-cancelar { background: none; border: 0; color: var(--error); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
 .citas-form label { min-width: 0; }
+
+.citas-hora-elegida { background: var(--magenta); color: #fff; }
+.citas-confirmar { border: 2px solid var(--magenta); }
+.citas-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--espacio-3) var(--espacio-5); margin: 0 0 var(--espacio-5); }
+.citas-resumen dt { font-size: .8rem; color: var(--texto-suave); font-weight: 600; }
+.citas-resumen dd { margin: 2px 0 0; font-weight: 600; color: var(--texto); }
+.citas-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-3); align-items: center; justify-content: flex-end; }
+.boton-secundario-citas { padding: .75rem 1.4rem; border: 1.5px solid var(--magenta); border-radius: var(--radio-boton); color: var(--magenta-oscuro); font-weight: 600; text-decoration: none; }
