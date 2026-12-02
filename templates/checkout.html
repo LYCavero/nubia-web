@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{# Checkout, paso 1 (diseño de Abel, carrito/chekout/chekout.html): revisión
+   del carrito del cliente (GET /api/v1/cliente/carrito) con cambio de
+   cantidad y eliminación (HU10), y resumen de montos. Sin cupones: el
+   backend no tiene cupones de descuento. #}
+
+{% block titulo %}Checkout{% endblock %}
+
+{% block estilos_base %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito-chekout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/carrito/carrito.css') }}">
+{% endblock %}
+
+{% block clase_body %}aruma-cuerpo{% endblock %}
+
+{% block encabezado %}
+{% set paso_activo = 1 %}
+{% include "partials/_encabezado_checkout.html" %}
+{% endblock %}
+
+{% block pie %}{% endblock %}
+{% block extras %}{% endblock %}
+{% block scripts_base %}{% endblock %}
+
+{% block principal %}
+<main class="aruma-principal">
+  {% if error %}
+  <section class="aruma-tarjeta-productos">
+    <p class="mensaje-error">{{ error }}</p>
+    <a href="{{ url_for('inicio') }}" class="aruma-enlace-tienda">Volver a la tienda</a>
+  </section>
+  {% else %}
+  <section class="aruma-tarjeta-productos" aria-label="Productos en tu carrito">
+    <div class="aruma-tarjeta-productos__cabecera">
+      <span>PRODUCTO</span>
+      <span class="aruma-tarjeta-productos__col-cantidad">CANTIDAD</span>
+      <span class="aruma-tarjeta-productos__col-precio">PRECIO</span>
+    </div>
+
+    <ul class="aruma-lista-productos" id="lista-productos">
+      {% for item in carrito["items"] %}
+      <li class="aruma-fila-producto" data-producto-id="{{ item.id_producto }}" data-cantidad="{{ item.cantidad }}">
+        <div class="aruma-fila-producto__info">
+          <div class="aruma-miniatura aruma-miniatura--frasco" style="--color-miniatura: #e8a5b8">
+            <img src="{{ item.imagen }}" alt="{{ item.nombre }}"
+              onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder-producto.svg') }}';">
+          </div>
+          <p class="aruma-fila-producto__nombre"><a href="{{ item.url }}">{{ item.nombre }}</a></p>
+        </div>
+
+        <div class="aruma-selector-cantidad">
+          <button type="button" class="aruma-selector-cantidad__boton" data-accion="restar"
+            aria-label="Quitar una unidad">−</button>
+          <span class="aruma-selector-cantidad__valor">{{ item.cantidad }}</span>
+          <button type="button" class="aruma-selector-cantidad__boton" data-accion="sumar"
+            aria-label="Agregar una unidad">+</button>
+        </div>
+
+        <div class="aruma-fila-producto__precio">
+          <span class="aruma-precio-actual">{{ item.subtotal|soles }}</span>
+          {% if item.cantidad > 1 %}<span class="aruma-precio-unitario">{{ item.precio|soles }} c/u</span>{% endif %}
+        </div>
+
+        <button type="button" class="aruma-boton-eliminar" data-accion="eliminar" aria-label="Eliminar {{ item.nombre }}">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="aruma-carrito-vacio" id="carrito-vacio" {% if carrito["items"] %}hidden{% endif %}>
+      <p>Tu carrito está vacío</p>
+      <a href="{{ url_for('inicio') }}#categorias" class="aruma-enlace-tienda">Seguir comprando</a>
+    </div>
+  </section>
+
+  <aside class="aruma-barra-lateral" aria-label="Resumen de compra">
+    <p class="aruma-beneficios-texto">
+      ¡Acumula <a href="{{ url_for('puntos') }}" class="aruma-beneficios-texto__enlace">Magenta Points</a> con esta compra:
+      1 punto por cada&nbsp;S/&nbsp;3!
+    </p>
+    <div class="aruma-barra-rosa" aria-hidden="true"></div>
+
+    <ul class="aruma-lista-ventajas">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M14 10h4l3 3v3h-7v-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <circle cx="7" cy="18" r="1.5" stroke="currentColor" stroke-width="1.4" />
+          <circle cx="17.5" cy="18" r="1.5" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+        Disponible envío a domicilio
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 10l8-6 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 10v9h14v-9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M9 19v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        Disponible retiro gratis en tienda
+      </li>
+    </ul>
+
+    <div class="aruma-resumen-compra">
+      <h2 class="aruma-resumen-compra__titulo">Resumen de compra</h2>
+      {% include "partials/_resumen_montos.html" %}
+
+      {% if carrito["items"] %}
+      <a href="{{ url_for('checkout_pago') }}" class="aruma-boton-finalizar" id="boton-finalizar">
+        <span class="aruma-boton-finalizar__texto">Continuar con la compra</span>
+      </a>
+      {% endif %}
+      <a href="{{ url_for('inicio') }}" class="aruma-enlace-tienda aruma-enlace-tienda--resumen">Seguir comprando</a>
+    </div>
+  </aside>
+  {% endif %}
+</main>
+<div class="aviso-flotante" id="avisoCheckout" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+{% endblock %}

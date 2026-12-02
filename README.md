@@ -27,22 +27,24 @@ de Flask (5000) en cada frontend con `flask run --port=...`.
 
 ## Patrón de renderizado: C (híbrido, con SSR para el contenido)
 
-Decidido en `../CLAUDE.md` raíz de Nubia (2026-09-16). Este frontend
-**no** habla con la API solo desde el navegador: el propio proceso Flask de
-`nubia-web` llama a `/api/v1/public/...` con la librería `requests` y pasa
-los datos al contexto de la plantilla Jinja. Eso permite que el contenido
-sea indexable por buscadores y genere previsualizaciones correctas al
-compartir un producto. Hoy esto cubre el home y el detalle de producto (ver
-"Estado actual" abajo); catálogo por categorías queda para cuando el
-backend exponga ese endpoint.
+Decidido en `../CLAUDE.md` raíz de Nubia (2026-09-16). El propio proceso
+Flask de `nubia-web` llama a la API con la librería `requests` (todo pasa
+por `api.py`, con tiempo de espera) y entrega las páginas ya renderizadas:
+home, búsqueda, categorías, detalle, checkout, boleta, perfil y pedidos.
 
-El patrón reserva el `fetch` del navegador para interacciones que no deben
-recargar la página (agregar al carrito, cambiar cantidades, carrito
-lateral), pero esas llamadas no existen todavía: el carrito está fuera de
-alcance por ahora (ver "Estado actual").
+El navegador usa `fetch` solo contra rutas de este mismo servidor, que
+actúan como proxy y agregan el JWT del cliente guardado en la sesión de
+Flask (cookie firmada, `HttpOnly`, `SameSite=Lax`). El token nunca llega al
+JavaScript y no hace falta CORS.
 
-Consecuencia: las llamadas a la API server-to-server (home, detalle) no
-cruzan el navegador y no requieren CORS.
+| `fetch` del navegador | Ruta de nubia-web | Endpoint de la API |
+|---|---|---|
+| Autocompletado del buscador | `GET /buscar/sugerencias?q=` | `GET /public/productos?q=` |
+| Carrito lateral | `GET /carrito/datos` | `GET /cliente/carrito` (+ `GET /public/productos` para las imágenes) |
+| Agregar al carrito | `POST /carrito/items` | `POST /cliente/carrito` |
+| Cambiar cantidad | `PUT /carrito/items/<id>` | `PUT /cliente/carrito/items/<id>` |
+| Quitar del carrito | `DELETE /carrito/items/<id>` | `DELETE /cliente/carrito/items/<id>` |
+| Confirmar pedido | `POST /checkout/confirmar` | `POST /cliente/ordenes` |
 
 ## Qué depende de qué para arrancar
 
@@ -60,28 +62,9 @@ cruzan el navegador y no requieren CORS.
 
 ## Estado actual
 
-Ya existe una aplicación Flask funcional (`app.py`, `api.py`), con dos
-páginas:
-
-| Página | Ruta | Qué hace |
-|---|---|---|
-| Home | `/` | Lista el catálogo, con datos traídos server-side de `GET /api/v1/public/productos` |
-| Detalle de producto | `/producto/<id_producto>` | Ficha de un producto, con datos de `GET /api/v1/public/productos/<id_producto>` |
-
-`api.py` centraliza las llamadas a la API (`requests`, con manejo de
-errores de conexión y de respuesta) para que las vistas de `app.py` nunca
-llamen a `requests` directamente. El diseño de ambas pantallas viene de
-las vistas originales de Abel: `templates/` y `static/` son un port de
-`legacy/` (ver `legacy/README.md`) a este stack, con la fuente de datos
-cambiada de una consulta directa a la base de datos por una llamada a la
-API pública.
-
-El botón "Agregar al carrito" está **deshabilitado a propósito**: el
-carrito queda fuera del alcance de este frontend por ahora (no hay rutas
-ni estado de servidor para sostenerlo), así que el botón se conserva por
-diseño pero solo muestra un aviso ("El carrito estará disponible
-próximamente") en vez de simular una acción que no existe. Ver
-`static/js/slider-productos.js`.
+Tienda con el diseño de Abel portado a este stack. La lista de páginas, las rutas y los
+endpoints que usa cada una están en [`docs/paginas.md`](docs/paginas.md); lo que falta, en
+[`docs/pendientes.md`](docs/pendientes.md).
 
 ## Puesta en marcha
 
@@ -109,13 +92,55 @@ Requiere el backend corriendo en `:5050` antes del paso 4; si no, cualquier
 llamada de `requests` desde este proceso fallará y la página se sirve con
 un mensaje de error en vez del catálogo.
 
+## Pruebas de recorridos
+
+Recorridos de cliente con Playwright para Python: presionan botones, escriben en el buscador,
+abren el carrito, compran, etc., y guardan una captura de cada paso. Qué hace cada recorrido, en
+lenguaje de cliente, está en [`docs/recorridos.md`](docs/recorridos.md); el código, en `pruebas/`.
+
+No usan la base de desarrollo ni el backend de `:5050`: cada corrida aplica las migraciones,
+vacía y vuelve a sembrar `aruma_db_test` (`flask seed`), y levanta su propio backend en `:5070`
+y la tienda en `:5071`. Requiere el repositorio del backend al lado de este, con su `.venv` y su
+`.env` (usuario de MySQL con permisos sobre `aruma_db_test`).
+
+Instalación, una sola vez:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+```
+
+Modo rápido (sin ventana, sin pausas; todos los recorridos en escritorio y celular):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest pruebas
+```
+
+Modo demostración (navegador visible, despacio, tecleo letra por letra y video):
+
+```powershell
+$env:NUBIA_MODO="demo"; .\.venv\Scripts\python.exe -m pytest pruebas -k "r1_ or r6_" ; Remove-Item Env:NUBIA_MODO
+```
+
+Opciones: `-k r7_` corre un solo recorrido (con el guion bajo, `r1_` no incluye a `r10`); `$env:NUBIA_PANTALLA="escritorio"` (o `"celular"`)
+limita la pantalla; `$env:NUBIA_VIDEO="1"` graba video también en modo rápido.
+
+Cada corrida deja su carpeta en `pruebas/resultados/<AAAAMMDD-HHMM>/` (ignorada por git):
+`reporte.html` con cada recorrido, sus pasos y capturas, el video y si pasó o falló; además
+`capturas/`, `videos/`, `descargas/` y los logs de los servidores en `servidores/`.
+
+Para mirar la tienda a mano con los mismos datos de prueba:
+`.\.venv\Scripts\python.exe pruebas\preparar_entorno.py` deja el backend y la tienda corriendo
+hasta Ctrl+C. Con esos servidores arriba, `$env:NUBIA_USAR_SERVIDORES="1"` hace que los
+recorridos los usen en vez de levantar los suyos (sin volver a sembrar la base).
+
 ## Variables de entorno
 
 Ver `.env.example`. Definidas hasta ahora:
 
 | Variable | Uso |
 |---|---|
-| `SECRET_KEY` | Firma las cookies de sesión de Flask |
+| `SECRET_KEY` | Firma la cookie de sesión de Flask, donde se guarda el JWT del cliente. Obligatoria fuera de desarrollo |
 | `API_BASE_URL` | URL base del backend, p. ej. `http://localhost:5050/api/v1` |
 
 ## Convenciones
@@ -123,4 +148,5 @@ Ver `.env.example`. Definidas hasta ahora:
 - Los secretos y credenciales nunca se versionan: usar `.env` a partir de
   `.env.example`.
 - Herencia de plantillas Jinja obligatoria (`{% extends %}` / `{% block %}`)
-  con un único `base.html` cuando se reconstruyan las pantallas.
+  con un único `base.html`.
+- `nubia-web` nunca accede a MySQL: todo dato pasa por la API.

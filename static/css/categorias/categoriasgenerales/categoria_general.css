@@ -1,99 +1,7 @@
 /* Contenedor general con fondo rosado claro */
 .seccion-categorias {
     background-color: #fff4f6;
-    padding: 20px 15px;
-    width: 100%;
-    /* Efecto animado si decides fijarla o cambiar su opacidad al cargar */
-    opacity: 0;
-    transform: translateY(-10px);
-    animation: aparecerCategorias 0.6s ease forwards;
-}
-
-@keyframes aparecerCategorias {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Alineación responsive (flex-wrap para pantallas pequeñas o scroll suave en móviles) */
-.contenedor-categorias {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap; /* Se acomodan hacia abajo si no entran en pantalla */
-}
-
-@media (max-width: 768px) {
-    .contenedor-categorias {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 5px;
-        scrollbar-width: none;
-    }
-    .contenedor-categorias::-webkit-scrollbar {
-        display: none;
-    }
-}
-
-/* Estilo individual de cada tarjeta (píldora blanca) */
-.tarjeta-categoria {
-    display: flex;
-    align-items: center;
-    background-color: #ffffff;
-    padding: 6px 16px 6px 6px;
-    border-radius: 50px;
-    text-decoration: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    white-space: nowrap;
-}
-
-/* Animación al pasar el mouse */
-.tarjeta-categoria:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 6px 15px rgba(233, 30, 99, 0.15);
-    background-color: #fff0f3;
-}
-
-/* Imagen circular */
-.circulo-imagen {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin-right: 10px;
-    flex-shrink: 0;
-    border: 1px solid #fce4ec;
-}
-
-.circulo-imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-}
-
-.tarjeta-categoria:hover .circulo-imagen img {
-    transform: scale(1.1);
-}
-
-/* Texto de la categoría */
-.nombre-categoria {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: #4a4a4a;
-}
-
-/* Contenedor principal con fondo rosado claro y animación de entrada */
-.seccion-categorias {
-    background-color: #fff4f6;
-    padding: 22px 15px;
+    padding: 25px 15px;
     width: 100%;
     opacity: 0;
     transform: translateY(-10px);
@@ -107,14 +15,15 @@
     }
 }
 
-/* Estructura flexible y adaptable (Responsive) */
+/* Alineación para pantallas grandes (tarjetas grandes y separadas) */
 .contenedor-categorias {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: 24px;
+    /* Mayor separación entre cada tarjeta */
     flex-wrap: wrap;
 }
 
@@ -124,23 +33,30 @@
         justify-content: flex-start;
         overflow-x: auto;
         flex-wrap: nowrap;
-        padding-bottom: 8px;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
     }
+
     .contenedor-categorias::-webkit-scrollbar {
         display: none;
     }
+
+    .tarjeta-categoria {
+        flex: 0 0 auto;
+    }
 }
 
-/* Tarjeta individual (Diseño de píldora blanca) */
+/* Tarjeta individual (Diseño de píldora más grande) */
 .tarjeta-categoria {
     display: flex;
     align-items: center;
     background-color: #ffffff;
-    padding: 6px 18px 6px 6px;
-    border-radius: 50px;
+    padding: 8px 22px 8px 8px;
+    /* Más espacio interno */
+    border-radius: var(--radio-boton);
     text-decoration: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--sombra-tarjeta);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     white-space: nowrap;
 }
@@ -148,19 +64,22 @@
 /* Animación al pasar el mouse */
 .tarjeta-categoria:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 6px 15px rgba(233, 30, 99, 0.12);
+    box-shadow: var(--sombra-magenta);
     background-color: #fff0f3;
 }
 
-/* Contenedor circular de la imagen */
+/* Contenedor circular de la imagen (Más grande) */
 .circulo-imagen {
-    width: 46px;
-    height: 46px;
+    width: 58px;
+    /* Aumentado de tamaño */
+    height: 58px;
+    /* Aumentado de tamaño */
     border-radius: 50%;
     overflow: hidden;
-    margin-right: 12px;
+    margin-right: 14px;
+    /* Separación con el texto */
     flex-shrink: 0;
-    border: 1px solid #fce4ec;
+    border: 2px solid var(--magenta-suave);
 }
 
 .circulo-imagen img {
@@ -174,10 +93,11 @@
     transform: scale(1.1);
 }
 
-/* Texto del nombre */
+/* Texto del nombre (Más grande y legible) */
 .nombre-categoria {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 14px;
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    /* Letra más grande */
     font-weight: 600;
-    color: #4a4a4a;
+    color: var(--texto);
 }

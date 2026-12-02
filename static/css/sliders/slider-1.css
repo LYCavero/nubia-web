@@ -1,16 +1,15 @@
 :root {
-  --color-magenta: #e6007e;
-  --color-magenta-suave: #fdeaf3;
-  --color-texto: #1a1a1a;
-  --color-texto-suave: #6b6b6b;
-  --color-borde: #ececec;
+  --color-magenta: var(--magenta);
+  --color-magenta-suave: var(--magenta-suave);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
   --color-fondo: #ffffff;
-  --color-descuento-bg: #ffe1ec;
-  --color-descuento-texto: #d6006e;
-  --sombra-tarjeta: 0 2px 10px rgba(0, 0, 0, 0.06);
-  --sombra-tarjeta-hover: 0 10px 24px rgba(0, 0, 0, 0.12);
-  --radio: 14px;
-  --transicion: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  --color-descuento-bg: var(--magenta-suave);
+  --color-descuento-texto: var(--magenta);
+  --sombra-tarjeta-hover: var(--sombra-elevada);
+  --radio: var(--radio-tarjeta);
+  --transicion-carrusel: 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -19,7 +18,7 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--color-texto);
   background: #fafafa;
 }
@@ -41,7 +40,7 @@ body {
 
 .slider-titulo {
   font-size: 28px;
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   margin: 0;
   color: var(--color-texto);
@@ -81,7 +80,7 @@ body {
   padding: 4px 2px 10px;
   gap: 22px;
   will-change: transform;
-  transition: transform var(--transicion);
+  transition: transform var(--transicion-carrusel);
 }
 
 /* ---------- Flechas ---------- */
@@ -106,7 +105,7 @@ body {
   background: var(--color-magenta);
   border-color: var(--color-magenta);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(230, 0, 126, 0.35);
+  box-shadow: var(--sombra-magenta);
 }
 
 .slider-flecha:active {
@@ -171,7 +170,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: var(--radio-tarjeta);
   z-index: 1;
 }
 
@@ -246,7 +245,7 @@ body {
   color: var(--color-descuento-texto);
   background: var(--color-descuento-bg);
   padding: 2px 8px;
-  border-radius: 20px;
+  border-radius: var(--radio-tarjeta);
 }
 
 /* ---------- Botón agregar al carrito ---------- */
@@ -255,7 +254,7 @@ body {
   margin-top: auto;
   width: 100%;
   padding: 11px 12px;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   border: 1.5px solid var(--color-magenta);
   background: #fff;
   color: var(--color-magenta);
@@ -268,7 +267,7 @@ body {
 .btn-agregar:hover {
   background: var(--color-magenta);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(230, 0, 126, 0.3);
+  box-shadow: var(--sombra-magenta);
 }
 
 .btn-agregar:active {
@@ -314,7 +313,7 @@ body {
   background: var(--color-texto);
   color: #fff;
   padding: 12px 22px;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   font-size: 14px;
   opacity: 0;
   pointer-events: none;
@@ -339,17 +338,38 @@ body {
   .tarjeta {
     flex: 0 0 calc((100% - 22px) / 2);
   }
+
   .slider-titulo {
     font-size: 22px;
   }
 }
 
-@media (max-width: 460px) {
-  .tarjeta {
-    flex: 0 0 calc(100% - 30px);
+/* Pantallas chicas: Tarjeta gruesa/grande que ocupa casi todo el ancho y se desliza de 1 en 1 */
+@media (max-width: 480px) {
+  .slider-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+
+  .slider-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider-pista {
+    gap: 12px;
+    padding: 4px 0 10px;
+  }
+
+  .tarjeta {
+    /* Ocupa el 85% de la pantalla para que se vea grande, gruesa y se note la siguiente */
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+  }
+
+  /* Ocultamos las flechas laterales en celulares para priorizar el gesto táctil limpio */
   .slider-flecha {
-    width: 34px;
-    height: 34px;
+    display: none;
   }
 }

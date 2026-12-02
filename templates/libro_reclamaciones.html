@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{# Libro de reclamaciones (diseño de Abel, libro/libro.html). Se envía a
+   /libro-reclamaciones de nubia-web, que llama a POST /api/v1/public/reclamaciones.
+   El backend guarda el reclamo, genera el PDF y, si tiene SMTP configurado,
+   lo envía por correo. La sección de adjuntos del diseño original no se
+   porta: el contrato de la API no recibe archivos. #}
+
+{% block titulo %}Libro de reclamaciones{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/libro/libro.css') }}">
+{% endblock %}
+
+{# Los mensajes se muestran dentro del formulario, no arriba de la página. #}
+{% block mensajes %}{% endblock %}
+
+{% macro campo_texto(nombre, etiqueta, tipo="text", requerido=True, placeholder="Escribir...", extra="") -%}
+<div class="form-group">
+  <label for="{{ nombre }}">{{ etiqueta }}</label>
+  <input type="{{ tipo }}" id="{{ nombre }}" name="{{ nombre }}" placeholder="{{ placeholder }}"
+    value="{{ valores.get(nombre, '') }}" {% if requerido %}required{% endif %} {{ extra|safe }}>
+</div>
+{%- endmacro %}
+
+{% macro campo_opciones(nombre, etiqueta, opciones) -%}
+<div class="form-group">
+  <label for="{{ nombre }}">{{ etiqueta }}</label>
+  <select id="{{ nombre }}" name="{{ nombre }}" required>
+    <option value="">Seleccionar...</option>
+    {% for valor, texto in opciones %}
+    <option value="{{ valor }}" {% if valores.get(nombre) == valor %}selected{% endif %}>{{ texto }}</option>
+    {% endfor %}
+  </select>
+</div>
+{%- endmacro %}
+
+{% macro campo_area(nombre, etiqueta, placeholder) -%}
+<div class="form-group">
+  <label for="{{ nombre }}">{{ etiqueta }}</label>
+  <textarea id="{{ nombre }}" name="{{ nombre }}" placeholder="{{ placeholder }}" required maxlength="2000">{{ valores.get(nombre, '') }}</textarea>
+</div>
+{%- endmacro %}
+
+{% block contenido %}
+<div class="pagina-libro">
+  <div class="nubia-container">
+    <header class="nubia-header">
+      <div class="nubia-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia"></div>
+      <h1>LIBRO DE RECLAMACIONES</h1>
+      <div class="nubia-company-info">
+        <strong>RAZÓN SOCIAL:</strong> TIENDAS NUBIA S.A.C.<br>
+        <strong>RUC:</strong> 20600000001<br>
+        <strong>DIRECCIÓN:</strong> AV. COMERCIAL PRINCIPAL NRO. 123 - LIMA, PERÚ
+      </div>
+    </header>
+
+    <form class="nubia-form" action="{{ url_for('libro_reclamaciones') }}" method="post">
+      {% include "partials/_mensajes.html" %}
+
+      <div class="form-section">
+        <div class="section-title">1. Datos del consumidor reclamante</div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_opciones("tipo_documento", "Tipo de documento de identidad", [("DNI", "DNI"), ("CE", "Carné de extranjería"), ("PAS", "Pasaporte")]) }}
+          {{ campo_texto("num_documento", "Número de documento", extra='maxlength="20"') }}
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_texto("nombre", "Nombres", extra='maxlength="60"') }}
+          {{ campo_texto("apellido_paterno", "Apellido paterno", extra='maxlength="60"') }}
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_texto("apellido_materno", "Apellido materno", extra='maxlength="60"') }}
+          {{ campo_texto("telefono", "Teléfono / celular", tipo="tel", extra='maxlength="20"') }}
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_texto("correo", "Correo electrónico", tipo="email", extra='maxlength="120"') }}
+          {{ campo_texto("edad", "Edad (opcional)", tipo="number", requerido=False, extra='min="0" max="120"') }}
+        </div>
+        <div class="grid-1" style="margin-bottom: 1.25rem;">
+          {{ campo_texto("direccion", "Dirección completa", extra='maxlength="200"') }}
+        </div>
+        <div class="grid-1">
+          <div class="form-group">
+            <label for="padre_madre">Padre o madre (para menores de edad)</label>
+            <input type="text" id="padre_madre" name="padre_madre" placeholder="Escribir nombre del apoderado..."
+              value="{{ valores.get('padre_madre', '') }}" maxlength="120">
+            <span class="helper-text">** Obligatorio únicamente en caso de menores de edad.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-title">2. Detalle del reclamo y pedido</div>
+        <div class="notice-box" style="margin-top: 0; margin-bottom: 1.25rem;">
+          <p><strong>Reclamo:</strong> disconformidad relacionada a los productos o servicios.</p>
+          <p><strong>Queja:</strong> disconformidad no relacionada a los productos o servicios; o malestar o
+            descontento respecto a la atención al público.</p>
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_texto("fecha_incidente", "Fecha del incidente", tipo="date", placeholder="") }}
+          {{ campo_opciones("canal_compra", "Canal de compra / atención", [("Tienda Física", "Tienda física"), ("E-commerce / Web", "Página web / e-commerce"), ("Redes Sociales", "Redes sociales")]) }}
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_opciones("tipo_bien", "Identificación del bien contratado", [("Producto", "Producto"), ("Servicio", "Servicio")]) }}
+          {{ campo_texto("monto_reclamado", "Monto reclamado (S/)", tipo="number", requerido=False, placeholder="0.00", extra='step="0.01" min="0"') }}
+        </div>
+        <div class="grid-1" style="margin-bottom: 1.25rem;">
+          {{ campo_area("descripcion_bien", "Descripción del bien", "Detalle el nombre del producto o servicio contratado...") }}
+        </div>
+        <div class="grid-2" style="margin-bottom: 1.25rem;">
+          {{ campo_opciones("tipo_reclamo", "Tipo (queja / reclamo)", [("Reclamo", "Reclamo"), ("Queja", "Queja")]) }}
+          {{ campo_opciones("motivo", "Motivo principal", [("Calidad de producto", "Falla o defecto de producto"), ("Demora en entrega", "Retraso en la entrega"), ("Atención al cliente", "Mala atención del personal"), ("Error en cobro", "Error en monto facturado / cobrado")]) }}
+        </div>
+        <div class="grid-1" style="margin-bottom: 1.25rem;">
+          {{ campo_area("detalle_reclamo", "Detalle del reclamo o queja", "Explique detalladamente los hechos ocurridos...") }}
+        </div>
+        <div class="grid-1">
+          {{ campo_area("pedido_consumidor", "Pedido del consumidor", "¿Qué solución espera por parte de la empresa?") }}
+        </div>
+      </div>
+
+      <div class="notice-box">
+        <p>* La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es
+          requisito previo para interponer una denuncia ante Indecopi.</p>
+        <p>* El proveedor deberá dar respuesta al reclamo en un plazo no mayor a quince (15) días hábiles
+          improrrogables.</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-clear">Borrar formulario</button>
+        <button type="submit" class="btn-submit">Enviar reclamo</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

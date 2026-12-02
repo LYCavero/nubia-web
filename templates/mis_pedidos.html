@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{# Pedidos del cliente desde GET /api/v1/cliente/ordenes: número, fecha,
+   estado y total (HU11). Cada pedido enlaza a su boleta. #}
+
+{% block titulo %}Mis pedidos{% endblock %}
+
+{% block contenido %}
+<div class="pagina-contenido">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="{{ url_for('inicio') }}">Home</a><span>/</span><a href="{{ url_for('perfil') }}">Mi perfil</a><span>/</span><span>Mis pedidos</span>
+  </nav>
+
+  <h1>Mis pedidos</h1>
+
+  {% if error %}
+  <p class="mensaje-error">{{ error }}</p>
+  {% elif not ordenes %}
+  <p class="mensaje-vacio">Todavía no tienes pedidos. <a href="{{ url_for('inicio') }}#categorias">Explora el catálogo</a>.</p>
+  {% else %}
+  <section class="tarjeta-cuenta">
+    <table class="tabla-simple">
+      <thead>
+        <tr>
+          <th>Pedido</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for orden in ordenes %}
+        {% set id_orden = orden.id_orden or orden.id %}
+        {% set fecha = (orden.fecha_orden or orden.fecha or "")|string %}
+        <tr>
+          <td data-etiqueta="Pedido">{{ orden.numero or ("N.º %06d"|format(id_orden|int)) }}</td>
+          <td data-etiqueta="Fecha">{{ fecha[:10] if fecha else "—" }}</td>
+          <td data-etiqueta="Estado"><span class="estado-pedido">{{ orden.estado_envio or orden.estado or "Procesando" }}</span></td>
+          <td data-etiqueta="Total">{{ orden.total|soles }}</td>
+          <td data-etiqueta=""><a href="{{ url_for('boleta', id_orden=id_orden) }}">Ver boleta</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

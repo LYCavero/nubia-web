@@ -1,0 +1,10 @@
+{# Mensajes de Flask (flash): éxito, error o información. #}
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+{% if mensajes %}
+<div class="mensajes-flash" role="status">
+  {% for categoria, mensaje in mensajes %}
+  <p class="mensaje-flash mensaje-flash--{{ categoria }}">{{ mensaje }}</p>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}

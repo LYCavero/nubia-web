@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{# Catálogo: resultados de búsqueda (/buscar?q=) y productos de una categoría
+   (/categoria/<id>), ambos con filtro por marca (HU09). Diseño basado en
+   resultado/resultado.html y categoria-maquillaje.html de Abel; los filtros
+   son enlaces de solo lectura (sin edición de categorías desde la tienda). #}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+<div class="pagina-contenido">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="{{ url_for('inicio') }}">Home</a><span>/</span><span>{{ titulo }}</span>
+  </nav>
+
+  <h1>{{ titulo }}</h1>
+
+  {% if error %}
+  <p class="mensaje-error">{{ error }}</p>
+  {% endif %}
+
+  <div class="catalogo-layout">
+    <aside class="catalogo-filtros" aria-label="Filtros">
+      {% if categorias %}
+      <div>
+        <h2>Categorías</h2>
+        <ul>
+          {% for cat in categorias %}
+          <li><a href="{{ url_for('categoria', id_categoria=cat.id) }}"
+              class="{{ 'activo' if categoria_activa is not none and cat.id|string == categoria_activa|string }}"{% if categoria_activa is not none and cat.id|string == categoria_activa|string %} aria-current="page"{% endif %}>{{ cat.nombre }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if marcas %}
+      <div>
+        <h2>Marcas</h2>
+        <ul>
+          {% set base_args = {'id_categoria': categoria_activa} if modo == 'categoria' else {'q': texto} %}
+          {% set destino = 'categoria' if modo == 'categoria' else 'buscar' %}
+          <li><a href="{{ url_for(destino, **base_args) }}" class="{{ 'activo' if not marca_activa }}"{% if not marca_activa %} aria-current="page"{% endif %}>Todas</a></li>
+          {% for marca in marcas %}
+          <li><a href="{{ url_for(destino, marca=marca.id, **base_args) }}"
+              class="{{ 'activo' if marca_activa is not none and marca.id|string == marca_activa|string }}"{% if marca_activa is not none and marca.id|string == marca_activa|string %} aria-current="page"{% endif %}>{{ marca.nombre }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if not categorias and not marcas %}
+      <p class="catalogo-contador">Usa el buscador para encontrar tus productos favoritos.</p>
+      {% endif %}
+    </aside>
+
+    <section aria-label="Productos">
+      {% if modo == 'busqueda' and not texto and not marca_activa %}
+      <p class="mensaje-vacio">Escribe en el buscador lo que necesitas: por ejemplo, "crema" o "labial".</p>
+      {% elif not error %}
+      <p class="catalogo-contador">{{ productos|length }} {{ 'resultado' if productos|length == 1 else 'resultados' }}</p>
+      {% if productos %}
+      <ul class="catalogo-grilla">
+        {% for producto in productos %}
+        <li class="catalogo-tarjeta">
+          <a class="catalogo-tarjeta__enlace" href="{{ url_for('producto', id_producto=producto.id) }}">
+            <div class="catalogo-tarjeta__imagen">
+              <img src="{{ url_imagen_producto(producto) }}" alt="{{ producto.nombre }}" loading="lazy"
+                onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder-producto.svg') }}';">
+            </div>
+            <div class="catalogo-tarjeta__info">
+              <p class="catalogo-tarjeta__marca">{{ producto.marca or "" }}</p>
+              <p class="catalogo-tarjeta__nombre">{{ producto.nombre }}</p>
+              <p class="catalogo-tarjeta__precio">{{ producto.precio|soles }}</p>
+            </div>
+          </a>
+          <button type="button" class="btn-agregar" data-agregar-carrito="{{ producto.id }}">Agregar al carrito</button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="mensaje-vacio">
+        {% if modo == 'busqueda' %}No encontramos productos que coincidan con "{{ texto }}".
+        {% else %}Todavía no hay productos en esta categoría{% if marca_activa %} para la marca elegida{% endif %}.{% endif %}
+      </p>
+      {% endif %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

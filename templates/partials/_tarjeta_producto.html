@@ -1,41 +1,29 @@
-{# Tarjeta de producto, adaptada de legacy/templates/sliders/slider.html al
-   contrato real de GET /api/v1/public/productos.
+{# Tarjeta de producto (slider "Lo más vendido"), adaptada del diseño de Abel
+   al contrato de GET /api/v1/public/productos: id, sku, nombre, marca,
+   precio, stock, imagen, imagen_url (la imagen puede faltar: placeholder).
 
-   Espera una variable `producto` con los campos que devuelve la API:
-   id, sku, nombre, marca (texto), precio, stock, imagen (puede ser null).
-   `etiqueta` y `precio_anterior` no existen en el modelo, así que esos
-   bloques del diseño original no se portan (ver contrato de datos en
-   odd/tasks/port-diseno-tienda.md). #}
+   Sin corazón de favoritos (OBS-10): no hay función de favoritos detrás.
+   "Agregar al carrito" lo maneja static/js/carrito.js por el atributo
+   data-agregar-carrito. #}
 <li class="tarjeta" data-id="{{ producto.id }}">
   <a href="{{ url_for('producto', id_producto=producto.id) }}" class="tarjeta-enlace">
     <div class="tarjeta-imagen-wrap">
-      <button class="tarjeta-favorito" aria-label="Agregar a favoritos" type="button"
-        onclick="event.preventDefault();">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path
-            d="M12 21s-7.5-4.6-10-9.1C.6 8.8 2 5 5.6 4.2c2-.4 4 .5 5.1 2.2 1.1-1.7 3.1-2.6 5.1-2.2C19.4 5 20.8 8.8 19.4 11.9 16.9 16.4 12 21 12 21z" />
-        </svg>
-      </button>
-      <img
-        src="{% if producto.imagen %}{{ url_for('static', filename='img/productos/' ~ producto.imagen) }}{% else %}{{ url_for('static', filename='img/placeholder-producto.svg') }}{% endif %}"
-        alt="{{ producto.nombre }}" loading="lazy">
+      <img src="{{ url_imagen_producto(producto) }}" alt="{{ producto.nombre }}" loading="lazy"
+        onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder-producto.svg') }}';">
     </div>
 
     <div class="tarjeta-info">
-      <p class="tarjeta-marca">{{ producto.marca }}</p>
+      <p class="tarjeta-marca">{{ producto.marca or "" }}</p>
       <p class="tarjeta-nombre">{{ producto.nombre }}</p>
 
       <div class="tarjeta-precios">
-        <span class="precio-actual">S/ {{ "%.2f"|format(producto.precio) }}</span>
+        <span class="precio-actual">{{ producto.precio|soles }}</span>
       </div>
     </div>
   </a>
 
-  {# El botón queda fuera del enlace principal para evitar conflictos de clics.
-     "Agregar al carrito" es visual: el carrito está fuera de alcance de este
-     trabajo (ver "Alcance autorizado" en odd/tasks/port-diseno-tienda.md). #}
-  <div style="padding: 0 15px 15px 15px;">
-    <button class="btn-agregar" type="button" data-id="{{ producto.id }}">
+  <div class="tarjeta-acciones">
+    <button class="btn-agregar" type="button" data-agregar-carrito="{{ producto.id }}">
       Agregar al carrito
     </button>
   </div>

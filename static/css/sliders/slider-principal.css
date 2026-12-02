@@ -1,0 +1,708 @@
+/* =========================================================
+   NUBIA HERO - ANIMACIÓN PARALLAX
+   ========================================================= */
+
+.nubiaHeroSlider {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    /* Sin relleno: inicio.css da padding a todo <section> en pantallas chicas,
+       y ese margen dejaba ver el borde del slide vecino. */
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+
+    font-family: var(--fuente-texto);
+
+    /* Variable controlada por JavaScript */
+    --nubiaScrollX: 0px;
+}
+
+
+/* =========================================================
+   TRACK DEL SLIDER
+   ========================================================= */
+
+.nubiaHeroTrack {
+    display: flex;
+
+    width: 100%;
+    min-height: 540px;
+
+    transition:
+        transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+
+/* =========================================================
+   SLIDES
+   ========================================================= */
+
+.nubiaHeroSlide {
+    position: relative;
+
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 540px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+.nubiaHeroContenido {
+    position: relative;
+
+    width: min(1180px, 92%);
+    min-height: 540px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 43% 57%;
+    align-items: center;
+}
+
+
+/* =========================================================
+   TEXTO
+   ========================================================= */
+
+.nubiaHeroTexto {
+    position: relative;
+    z-index: 10;
+
+    padding-left: 30px;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s ease;
+
+    /*
+       El texto también se mueve ligeramente
+       con el scroll.
+    */
+    transform:
+        translateX(calc(var(--nubiaScrollX) * 0.35));
+}
+
+
+/* =========================================================
+   ETIQUETA
+   ========================================================= */
+
+.nubiaHeroEtiqueta {
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    color: var(--magenta);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+}
+
+
+/* =========================================================
+   TITULO
+   ========================================================= */
+
+.nubiaHeroTexto h1 {
+    margin: 0 0 20px;
+
+    font-family: var(--fuente-titulo);
+
+    color: var(--magenta);
+
+    font-size: clamp(38px, 4vw, 62px);
+
+    line-height: 1.08;
+
+    font-weight: 500;
+
+    letter-spacing: -2px;
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN
+   ========================================================= */
+
+.nubiaHeroTexto p {
+    max-width: 440px;
+
+    margin: 0 0 30px;
+
+    color: #555;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   BOTÓN
+   ========================================================= */
+
+.nubiaHeroBoton {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 12px 22px;
+
+    border: 1px solid var(--magenta);
+
+    border-radius: var(--radio-boton);
+
+    color: var(--magenta);
+
+    background: transparent;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nubiaHeroBoton:hover {
+    background: var(--magenta);
+
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+
+.nubiaHeroVisual {
+    position: relative;
+
+    width: 100%;
+
+    height: 500px;
+
+    /*
+       TODO EL GRUPO se mueve hacia la izquierda
+       cuando haces scroll.
+    */
+
+    transform:
+        translate3d(var(--nubiaScrollX), 0, 0);
+
+    transition:
+        transform 0.15s linear;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   CÍRCULOS
+   ========================================================= */
+
+.nubiaHeroCirculo {
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    will-change: transform;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease;
+}
+
+
+.nubiaHeroCirculo img {
+    display: block;
+
+    width: 72%;
+    height: 72%;
+
+    object-fit: contain;
+
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   PRODUCTO PRINCIPAL
+   ========================================================= */
+
+.nubiaHeroCirculo--naranja {
+    width: 280px;
+    height: 280px;
+
+    top: 60px;
+    right: 90px;
+
+    background: #ffad00;
+
+    z-index: 3;
+
+    /*
+       Movimiento adicional pequeño.
+    */
+
+    transform:
+        translate3d(calc(var(--nubiaScrollX) * 0.20),
+            0,
+            0);
+}
+
+
+/* =========================================================
+   CÍRCULO CELESTE
+   POSICIÓN PARECIDA A LA IMAGEN
+   ========================================================= */
+
+.nubiaHeroCirculo--celeste {
+    width: 180px;
+    height: 180px;
+
+    /*
+       Abajo y hacia la izquierda
+    */
+
+    top: 245px;
+    left: 80px;
+
+    background: #72dedc;
+
+    z-index: 4;
+
+    /*
+       Este se desplaza un poquito más
+       para dar sensación de profundidad.
+    */
+
+    transform:
+        translate3d(calc(var(--nubiaScrollX) * 0.55),
+            0,
+            0);
+}
+
+
+/* =========================================================
+   CÍRCULO ROSA PEQUEÑO
+   ========================================================= */
+
+.nubiaHeroCirculo--rosa {
+    width: 105px;
+    height: 105px;
+
+    top: 40px;
+    right: 5px;
+
+    background: var(--magenta-suave);
+
+    z-index: 2;
+
+    transform:
+        translate3d(calc(var(--nubiaScrollX) * 0.75),
+            0,
+            0);
+}
+
+
+/* =========================================================
+   VARIACIONES
+   ========================================================= */
+
+.nubiaHeroCirculo--morado {
+    width: 285px;
+    height: 285px;
+
+    top: 65px;
+    right: 90px;
+
+    background: #b99ae8;
+
+    z-index: 3;
+}
+
+
+.nubiaHeroCirculo--amarillo {
+    width: 110px;
+    height: 110px;
+
+    top: 35px;
+    right: 0;
+
+    background: #ffe16b;
+
+    z-index: 2;
+}
+
+
+.nubiaHeroCirculo--rosaFuerte {
+    width: 285px;
+    height: 285px;
+
+    top: 65px;
+    right: 90px;
+
+    background: #f29bc7;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   ANIMACIÓN CUANDO CAMBIA EL SLIDE
+   ========================================================= */
+
+.nubiaHeroSlide.nubiaHeroSlide--activo .nubiaHeroCirculo--naranja,
+
+.nubiaHeroSlide.nubiaHeroSlide--activo .nubiaHeroCirculo--morado,
+
+.nubiaHeroSlide.nubiaHeroSlide--activo .nubiaHeroCirculo--rosaFuerte {
+
+    animation:
+        nubiaProductoEntrada 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.nubiaHeroSlide.nubiaHeroSlide--activo .nubiaHeroCirculo--celeste {
+
+    animation:
+        nubiaCelesteEntrada 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+@keyframes nubiaProductoEntrada {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(120px) scale(0.72) rotate(8deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(0) scale(1) rotate(0);
+    }
+}
+
+
+@keyframes nubiaCelesteEntrada {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(150px) translateY(40px) scale(0.6) rotate(-12deg);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(0) translateY(0) scale(1) rotate(0);
+    }
+}
+
+
+/* =========================================================
+   FLECHAS
+   OCULTAS NORMALMENTE
+   ========================================================= */
+
+.nubiaHeroFlecha {
+    position: absolute;
+
+    top: 50%;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border: 1px solid rgba(230, 0, 126, 0.2);
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    color: var(--magenta);
+
+    font-size: 30px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 50;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* =========================================================
+   AL PASAR MOUSE POR EL SLIDER
+   APARECEN
+   ========================================================= */
+
+.nubiaHeroSlider:hover .nubiaHeroFlecha {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   POSICIÓN FLECHA IZQUIERDA
+   ========================================================= */
+
+.nubiaHeroFlecha--anterior {
+    left: 20px;
+
+    transform:
+        translate(-10px, -50%);
+}
+
+
+.nubiaHeroSlider:hover .nubiaHeroFlecha--anterior {
+
+    transform:
+        translate(0, -50%);
+}
+
+
+/* =========================================================
+   POSICIÓN FLECHA DERECHA
+   ========================================================= */
+
+.nubiaHeroFlecha--siguiente {
+    right: 20px;
+
+    transform:
+        translate(10px, -50%);
+}
+
+
+.nubiaHeroSlider:hover .nubiaHeroFlecha--siguiente {
+
+    transform:
+        translate(0, -50%);
+}
+
+
+/* =========================================================
+   HOVER DE FLECHAS
+   ========================================================= */
+
+.nubiaHeroFlecha:hover {
+    background: var(--magenta);
+
+    color: white;
+
+    transform:
+        translateY(-50%) scale(1.1);
+}
+
+
+/* =========================================================
+   INDICADORES
+   ========================================================= */
+
+.nubiaHeroIndicadores {
+    position: absolute;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    z-index: 30;
+}
+
+
+.nubiaHeroPunto {
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: #d7d7d7;
+
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.nubiaHeroPunto--activo {
+    width: 25px;
+
+    border-radius: var(--radio-campo);
+
+    background: var(--magenta);
+}
+
+
+@media (max-width: 900px) {
+
+    .nubiaHeroContenido {
+        grid-template-columns: 45% 55%;
+    }
+
+    .nubiaHeroVisual {
+        transform:
+            translate3d(var(--nubiaScrollX), 0, 0) scale(0.85);
+
+        transform-origin: center;
+    }
+
+    .nubiaHeroCirculo--naranja,
+    .nubiaHeroCirculo--morado,
+    .nubiaHeroCirculo--rosaFuerte {
+        right: 35px;
+    }
+
+    .nubiaHeroCirculo--celeste {
+        left: 10px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .nubiaHeroSlider {
+        min-height: 720px;
+    }
+
+    .nubiaHeroTrack,
+    .nubiaHeroSlide {
+        min-height: 720px;
+    }
+
+    .nubiaHeroContenido {
+        width: 90%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        padding-top: 30px;
+        padding-bottom: 70px;
+    }
+
+    .nubiaHeroTexto {
+        width: 100%;
+
+        padding-left: 0;
+
+        text-align: center;
+    }
+
+    .nubiaHeroTexto h1 {
+        font-size: 38px;
+    }
+
+    .nubiaHeroTexto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nubiaHeroVisual {
+        width: 100%;
+
+        height: 300px;
+
+        margin-top: -15px;
+
+        transform:
+            translate3d(var(--nubiaScrollX), 0, 0) scale(0.7);
+    }
+
+    .nubiaHeroCirculo--naranja,
+    .nubiaHeroCirculo--morado,
+    .nubiaHeroCirculo--rosaFuerte {
+
+        width: 260px;
+        height: 260px;
+
+        top: 20px;
+        right: 20%;
+    }
+
+    .nubiaHeroCirculo--celeste {
+
+        width: 160px;
+        height: 160px;
+
+        top: 160px;
+        left: 5%;
+    }
+
+    .nubiaHeroCirculo--rosa,
+    .nubiaHeroCirculo--amarillo {
+
+        width: 90px;
+        height: 90px;
+
+        top: 0;
+        right: 2%;
+    }
+
+    /*
+       En celular no hay hover.
+       Dejamos las flechas disponibles.
+    */
+
+    .nubiaHeroFlecha {
+        opacity: 0.7;
+
+        pointer-events: auto;
+    }
+
+    .imagenes_slider {
+        width: 600px;
+    }
+}

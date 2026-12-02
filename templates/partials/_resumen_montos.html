@@ -1,0 +1,19 @@
+{# Montos antes de confirmar: misma fórmula que POST /api/v1/cliente/ordenes
+   (subtotal + 18 % de IGV). El envío sigue la regla de Abel (gratis desde
+   S/ 150, si no S/ 10) y es informativo: se coordina en la entrega. #}
+<div class="aruma-resumen-compra__linea">
+  <span>Subtotal</span>
+  <span class="aruma-cifra" id="cifra-subtotal">{{ resumen.subtotal|soles }}</span>
+</div>
+<div class="aruma-resumen-compra__linea">
+  <span>IGV (18 %)</span>
+  <span class="aruma-cifra" id="cifra-igv">{{ resumen.igv|soles }}</span>
+</div>
+<div class="aruma-resumen-compra__linea">
+  <span>Envío</span>
+  <span class="aruma-cifra" id="cifra-envio">{% if resumen.envio == 0 %}Gratis{% else %}{{ resumen.envio|soles }} (pago contra entrega){% endif %}</span>
+</div>
+<div class="aruma-resumen-compra__total">
+  <span>Total</span>
+  <span class="aruma-cifra aruma-cifra--total" id="cifra-total">{{ resumen.total|soles }}</span>
+</div>

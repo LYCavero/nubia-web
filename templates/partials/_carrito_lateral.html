@@ -1,0 +1,35 @@
+{# Carrito lateral (diseño de Abel, carrito/carrito_lateral.html). El
+   contenido lo dibuja static/js/carrito.js con los datos de /carrito/datos,
+   una ruta proxy de nubia-web que agrega el JWT de la sesión. #}
+<div id="overlay" class="overlay-carrito"></div>
+
+<aside id="carritoLateral" class="carrito-lateral" aria-label="Carrito" aria-hidden="true">
+  <div class="carrito-header">
+    <h3>Carrito</h3>
+    <button id="btnCerrarCarrito" class="btn-cerrar" type="button" aria-label="Cerrar carrito"
+      title="Cerrar">&times;</button>
+  </div>
+
+  <div class="carrito-body" id="carritoBody">
+    <div class="carrito-vacio">
+      <div class="icono-bolsa">🛍️</div>
+      <p class="txt-mi-carrito">Mi carrito</p>
+      {% if usuario %}
+      <p class="txt-aviso">Cargando tu carrito…</p>
+      {% else %}
+      <p class="txt-aviso">Inicia sesión para ver y guardar tu carrito.</p>
+      <a class="btn-ir-compras" href="{{ url_for('login') }}">Iniciar sesión</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="carrito-footer" id="carritoFooter">
+    <div class="envio-gratis-barra">
+      <p id="textoEnvioGratis">Envío gratis por compras desde S/{{ "%.0f"|format(ENVIO_GRATIS_DESDE) }}</p>
+      <div class="barra-progreso"><div class="progreso-activo" id="progresoEnvio" style="width: 0%;"></div></div>
+    </div>
+
+    <div class="carrito-resumen" id="carritoResumen" hidden></div>
+    <a href="{{ url_for('checkout') }}" class="btn-checkout" id="btnCheckout">Ir al checkout</a>
+  </div>
+</aside>

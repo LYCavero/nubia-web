@@ -1,8 +1,8 @@
 /* Estilos mínimos de la tienda pública (home y detalle de producto). */
 
 :root {
-  --color-magenta: #c2185b;
-  --color-texto: #2b2b2b;
+  --color-magenta: var(--magenta);
+  --color-texto: var(--texto);
   --color-fondo: #faf7f8;
   --color-borde: #e8dfe2;
 }
@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--color-texto);
   background: var(--color-fondo);
 }
@@ -77,7 +77,7 @@ body {
 .mensaje-vacio {
   background: #fff;
   border: 1px solid var(--color-borde);
-  border-radius: 8px;
+  border-radius: var(--radio-chico);
   padding: 1.5rem;
   text-align: center;
   color: #555;
@@ -93,7 +93,7 @@ body {
   display: block;
   background: #fff;
   border: 1px solid var(--color-borde);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -101,7 +101,7 @@ body {
 }
 
 .tarjeta-producto:hover {
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--sombra-tarjeta);
 }
 
 .imagen-producto {
@@ -133,7 +133,7 @@ body {
   gap: 2.5rem;
   background: #fff;
   border: 1px solid var(--color-borde);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   padding: 2rem;
 }
 

@@ -1,21 +1,19 @@
 :root {
-  --rosa-principal: #ec1c8f;
-     --magenta: #e6007e;
-   --magenta-oscuro: #9c0057;
-   --magenta-brillante: #ff2f9e;
-  --rosa-claro: #fbe4f1;
-  --gris-texto: #333333;
-  --gris-suave: #6b6b6b;
+  --rosa-principal: var(--magenta);
+   --magenta-brillante: var(--magenta);
+  --rosa-claro: var(--magenta-suave);
+  --gris-texto: var(--texto);
+  --gris-suave: var(--texto-suave);
   --gris-borde: #e2e2e2;
   --gris-fondo-tarjeta: #f4f4f6;
-  --negro: #111111;
+  --negro: var(--texto);
   --blanco: #ffffff;
 }
 
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--fuente-texto);
   color: var(--gris-texto);
   background: var(--blanco);
 }
@@ -46,65 +44,10 @@ a {
    gap: 1.5rem;
  }
 
- .logo-aruma {
-   font-family: var(--fuente-display);
-   font-weight: 700;
-   font-size: 1.9rem;
-   color: var(--magenta);
-   letter-spacing: .01em;
-   position: relative;
- }
-
- .logo-aruma span {
-   display: inline-block;
-   animation: rebotarLetra 3.5s ease-in-out infinite;
- }
-
- .logo-aruma span:nth-child(1) {
-   animation-delay: 0s;
- }
-
- .logo-aruma span:nth-child(2) {
-   animation-delay: .1s;
- }
-
- .logo-aruma span:nth-child(3) {
-   animation-delay: .2s;
- }
-
- .logo-aruma span:nth-child(4) {
-   animation-delay: .3s;
- }
-
- .logo-aruma span:nth-child(5) {
-   animation-delay: .4s;
- }
-
- @keyframes rebotarLetra {
-
-   0%,
-   80%,
-   100% {
-     transform: translateY(0);
-   }
-
-   40% {
-     transform: translateY(-6px);
-   }
- }
  /* ===== Encabezado ===== */
  .encabezado {
    background: #ffffff;
-   border-bottom: 1px solid #ececec;
- }
-.logo-aruma {
-   font-size: 34px;
-   font-weight: 800;
-   color: #e6007e;
-   text-decoration: none;
-   letter-spacing: -1px;
-   flex-shrink: 0;
-   font-style: italic;
+   border-bottom: 1px solid var(--borde);
  }
  .menu-principal {
    display: flex;
@@ -152,7 +95,7 @@ a {
    display: flex;
    align-items: center;
    background: #f2f2f2;
-   border-radius: 24px;
+   border-radius: var(--radio-tarjeta);
    padding: 8px 18px;
    gap: 12px;
  }
@@ -193,7 +136,7 @@ a {
  }
 
  .buscador .icono-lupa {
-   background: #1a1a1a;
+   background: var(--texto);
    color: #fff;
    border-radius: 50%;
    width: 30px;
@@ -217,19 +160,19 @@ a {
    align-items: center;
    gap: 8px;
    text-decoration: none;
-   color: #1a1a1a;
+   color: var(--texto);
    white-space: nowrap;
  }
 
  .accion-item svg {
    flex-shrink: 0;
-   color: #1a1a1a;
+   color: var(--texto);
  }
 
  .accion-item .texto {
    font-size: 13px;
    line-height: 1.25;
-   color: #1a1a1a;
+   color: var(--texto);
  }
 
  .accion-item .texto span {
@@ -247,12 +190,12 @@ a {
  }
 
  .magenta-points .magenta {
-   color: #e6007e;
+   color: var(--magenta);
    display: block;
  }
 
  .magenta-points .points {
-   color: #1a1a1a;
+   color: var(--texto);
    display: block;
  }
 
@@ -260,7 +203,7 @@ a {
    position: relative;
    width: 38px;
    height: 38px;
-   background: #e6007e;
+   background: var(--magenta);
    border-radius: 50%;
    display: flex;
    align-items: center;
@@ -272,7 +215,7 @@ a {
    position: absolute;
    top: -4px;
    right: -4px;
-   background: #1a1a1a;
+   background: var(--texto);
    color: #fff;
    font-size: 10px;
    font-weight: 700;
@@ -292,19 +235,19 @@ a {
    padding: 14px 32px;
    max-width: 1400px;
    margin: 0 auto;
-   border-top: 1px solid #ececec;
+   border-top: 1px solid var(--borde);
  }
 
  .menu-principal a {
    text-decoration: none;
-   color: #1a1a1a;
+   color: var(--texto);
    font-size: 14.5px;
    font-weight: 500;
    white-space: nowrap;
  }
 
  .menu-principal a:hover {
-   color: #e6007e;
+   color: var(--magenta);
  }
 
  @media (max-width: 900px) {
@@ -385,7 +328,7 @@ a {
      padding: 5rem 2rem 2rem;
      transform: translateX(100%);
      transition: transform .45s cubic-bezier(.65, 0, .35, 1);
-     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+     box-shadow: var(--sombra-elevada);
      z-index: 600;
    }
 
@@ -491,7 +434,7 @@ section {
     font-size: 11px;
     font-weight: bold;
     padding: 3px 8px;
-    border-radius: 20px;
+    border-radius: var(--radio-tarjeta);
     display: inline-block;
     margin-bottom: 5px;
 }
@@ -537,11 +480,11 @@ section {
   .encabezado {
     width: 100%;
     background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--sombra-tarjeta);
     position: sticky;
     top: 0;
     z-index: 1000;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fuente-texto);
   }
 
   .contenedor-nav {
@@ -554,16 +497,6 @@ section {
     gap: 20px;
   }
 
-  /* Logo */
-  .logo-aruma {
-    font-size: 52px;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: -1px;
-  }
-  .logo-aruma span:nth-child(odd) { color: #e91e63; }
-  .logo-aruma span:nth-child(even) { color: #e91e63; }
-
   /* Buscador */
   .buscador {
     flex: 1;
@@ -572,15 +505,15 @@ section {
     display: flex;
     align-items: center;
     background: #f4f4f5;
-    border-radius: 50px;
+    border-radius: var(--radio-boton);
     padding: 8px 16px;
     border: 1px solid transparent;
     transition: all 0.3s ease;
   }
   .buscador:focus-within {
     background: #fff;
-    border-color: #e91e63;
-    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px var(--magenta-suave);
   }
   .buscador input {
     width: 100%;
@@ -637,7 +570,7 @@ section {
     font-weight: 700;
     font-size: 14px;
   }
-  .magenta-points .magenta { color: #e91e63; }
+  .magenta-points .magenta { color: var(--magenta); }
   .magenta-points .points { color: #222; }
 
   /* Carrito */
@@ -646,7 +579,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e91e63;
+    background: var(--magenta);
     color: #fff;
     width: 38px;
     height: 38px;
@@ -701,7 +634,7 @@ section {
     transition: color 0.2s;
   }
   .menu-principal li a:hover {
-    color: #e91e63;
+    color: var(--magenta);
   }
 
   /* --- RESPONSIVE DESIGN (MÓVILES) --- */
@@ -725,10 +658,6 @@ section {
     }
 
     /* Ajustes para elementos visibles en móvil */
-    .logo-aruma {
-      font-size: 22px;
-    }
-
     .acciones-nav {
       gap: 12px;
     }
@@ -742,7 +671,7 @@ section {
       left: 0;
       width: 100%;
       background: #ffffff;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      box-shadow: var(--sombra-tarjeta);
       padding: 15px;
       gap: 15px;
     }
@@ -750,13 +679,13 @@ section {
  .boton-entrar-al-sistema {
    position: relative;
    padding: .65rem 1.6rem;
-   border-radius: 50px;
+   border-radius: var(--radio-boton);
    background: linear-gradient(135deg, var(--magenta), var(--magenta-oscuro));
    color: #fff;
    font-weight: 600;
    font-size: .85rem;
    overflow: hidden;
-   box-shadow: 0 6px 18px var(--sombra-magenta);
+   box-shadow: var(--sombra-magenta);
    transition: transform .3s, box-shadow .3s;
  }
 
@@ -776,7 +705,7 @@ section {
 
  .boton-entrar-al-sistema:hover {
    transform: translateY(-3px);
-   box-shadow: 0 10px 26px var(--sombra-magenta);
+   box-shadow: var(--sombra-magenta);
  }
 
  .boton-entrar-al-sistema:hover::before {
@@ -996,7 +925,7 @@ section {
   display: flex;
   align-items: center;
   border: 1.5px solid var(--rosa-principal);
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   overflow: hidden;
   height: 48px;
 }
@@ -1023,7 +952,7 @@ section {
   min-width: 200px;
   height: 48px;
   border: none;
-  border-radius: 30px;
+  border-radius: var(--radio-boton);
   background: var(--rosa-principal);
   color: var(--blanco);
   font-size: 15px;
@@ -1034,7 +963,7 @@ section {
 }
 
 .boton-comprar:hover {
-  background: #d21680;
+  background: var(--magenta);
 }
 
 /* Fila de stock */
@@ -1070,7 +999,7 @@ section {
 /* Franja de cuotas */
 .franja-cuotas {
   background: var(--rosa-claro);
-  border-radius: 10px;
+  border-radius: var(--radio-campo);
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -1107,7 +1036,7 @@ section {
 
 .tarjeta-beneficio {
   background: var(--gris-fondo-tarjeta);
-  border-radius: 12px;
+  border-radius: var(--radio-campo);
   padding: 18px;
   display: flex;
   align-items: flex-start;

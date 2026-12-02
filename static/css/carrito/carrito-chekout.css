@@ -5,13 +5,13 @@
 
 :root {
   /* Color */
-  --aruma-rosa: #EC0C7C;
-  --aruma-rosa-oscuro: #C10A66;
-  --aruma-rosa-claro: #FDE7F3;
+  --aruma-rosa: var(--magenta);
+  --aruma-rosa-oscuro: var(--magenta-oscuro);
+  --aruma-rosa-claro: var(--magenta-suave);
   --aruma-rosa-humo: #FFF3F9;
-  --aruma-negro: #17161A;
-  --aruma-gris-900: #2B2A31;
-  --aruma-gris-600: #6E6C78;
+  --aruma-negro: var(--texto);
+  --aruma-gris-900: var(--texto);
+  --aruma-gris-600: var(--texto-suave);
   --aruma-gris-400: #A7A5B0;
   --aruma-gris-200: #E7E5EC;
   --aruma-gris-100: #F4F3F7;
@@ -20,18 +20,15 @@
   --aruma-fondo-pagina: #FAFAFC;
 
   /* Tipografía */
-  --fuente-display: 'Poppins', 'Segoe UI', sans-serif;
-  --fuente-texto: 'Inter', 'Segoe UI', sans-serif;
 
   /* Forma */
-  --radio-sm: 8px;
-  --radio-md: 14px;
-  --radio-lg: 22px;
-  --radio-pastilla: 999px;
+  --radio-sm: var(--radio-chico);
+  --radio-md: var(--radio-tarjeta);
+  --radio-lg: var(--radio-tarjeta);
+  --radio-pastilla: var(--radio-boton);
 
   /* Sombra */
-  --sombra-tarjeta: 0 2px 4px rgba(23, 22, 26, 0.04), 0 12px 28px -12px rgba(23, 22, 26, 0.10);
-  --sombra-flotante: 0 18px 40px -14px rgba(236, 12, 124, 0.35);
+  --sombra-flotante: var(--sombra-magenta);
 
   /* Movimiento */
   --curva-suave: cubic-bezier(.22, 1, .36, 1);
@@ -75,21 +72,12 @@ body.aruma-cuerpo {
   justify-content: space-between;
 }
 
-.aruma-logotipo {
-  font-family: var(--fuente-display);
-  font-weight: 800;
-  font-size: 30px;
-  letter-spacing: -0.03em;
-  color: var(--aruma-rosa);
-  text-decoration: none;
-}
-
 .aruma-sitio-seguro {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--aruma-negro);
-  font-family: var(--fuente-display);
+  font-family: var(--fuente-texto);
   font-weight: 700;
   font-size: 11px;
   line-height: 1.25;
@@ -104,5 +92,5 @@ a:focus-visible,
 input:focus-visible {
   outline: 2.5px solid var(--aruma-rosa);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--radio-chico);
 }

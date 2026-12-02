@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{# Perfil del cliente desde GET /api/v1/cliente/perfil: datos, direcciones y
+   Magenta Points (HU20). #}
+
+{% block titulo %}Mi perfil{% endblock %}
+
+{% block contenido %}
+<div class="pagina-contenido">
+  <nav class="migas" aria-label="Ruta de navegación">
+    <a href="{{ url_for('inicio') }}">Home</a><span>/</span><span>Mi perfil</span>
+  </nav>
+
+  <h1>Hola, {{ (perfil.nombre if perfil else none) or (usuario.nombre if usuario else "") }}</h1>
+
+  {% if error %}
+  <p class="mensaje-error">{{ error }}</p>
+  {% endif %}
+
+  {% if perfil %}
+  {% set puntos_cliente = perfil.puntos_fidelidad if perfil.puntos_fidelidad is not none else 0 %}
+  <section class="tarjeta-cuenta puntos-destacados" aria-label="Magenta Points">
+    <div>
+      <h2>Tus Magenta Points</h2>
+      <p style="margin:.4rem 0 0;">Ganas 1 punto por cada S/ 3 de compra.</p>
+    </div>
+    <div class="puntos-numero">{{ puntos_cliente }} pts</div>
+  </section>
+
+  <section class="tarjeta-cuenta">
+    <h2>Datos personales</h2>
+    <dl class="rejilla-cuenta">
+      <div class="dato-cuenta"><dt>Nombre</dt><dd>{{ perfil.nombre or "—" }} {{ perfil.apellido or "" }}</dd></div>
+      <div class="dato-cuenta"><dt>Correo</dt><dd>{{ perfil.email or "—" }}</dd></div>
+      <div class="dato-cuenta"><dt>Celular</dt><dd>{{ perfil.telefono or "—" }}</dd></div>
+      <div class="dato-cuenta"><dt>Documento</dt><dd>{{ perfil.tipo_documento or "" }} {{ perfil.numero_documento or "—" }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="tarjeta-cuenta">
+    <h2>Mis direcciones</h2>
+    {% set direcciones = perfil.direcciones or [] %}
+    {% if direcciones %}
+    <dl class="rejilla-cuenta">
+      {% for d in direcciones %}
+      <div class="dato-cuenta">
+        <dt>{{ 'Dirección principal' if loop.first else 'Dirección ' ~ loop.index }}</dt>
+        <dd>{{ d.calle or d.direccion or "—" }}{% if d.ciudad %}, {{ d.ciudad }}{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p>Todavía no registraste direcciones.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <div class="acciones-fila">
+    <a class="boton-nubia" href="{{ url_for('mis_pedidos') }}">Ver mis pedidos</a>
+    <a class="boton-nubia boton-nubia--secundario" href="{{ url_for('puntos') }}">Cómo funcionan los puntos</a>
+    <a class="boton-nubia boton-nubia--secundario" href="{{ url_for('logout') }}">Cerrar sesión</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{# Encabezado reducido del checkout (diseño de Abel, carrito/chekout/chekout.html)
+   con la barra de pasos. Espera `paso_activo`: 1 = carrito, 2 = datos y
+   envío, 3 = pago, 4 = boleta. Las clases conservan el prefijo aruma- de la
+   hoja de estilos original; el texto visible es de Nubia. #}
+<header class="aruma-encabezado">
+  <div class="aruma-encabezado__contenido">
+    <a href="{{ url_for('inicio') }}" class="logo-nubia"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Nubia"></a>
+    <div class="aruma-sitio-seguro">
+      <svg class="aruma-sitio-seguro__icono" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l7 3v6c0 5-3.4 8.4-7 10-3.6-1.6-7-5-7-10V5l7-3z" stroke="currentColor" stroke-width="1.6"
+          stroke-linejoin="round" />
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      <span>SITIO<br>SEGURO</span>
+    </div>
+  </div>
+</header>
+
+{% set pasos = [("carrito", "Carrito"), ("datos", "Datos"), ("envio", "Envío"), ("pago", "Pago")] %}
+<nav class="aruma-pasos" aria-label="Progreso de la compra">
+  <ol class="aruma-pasos__lista">
+    {% for clave, etiqueta in pasos %}
+    <li class="aruma-pasos__paso{% if loop.index <= paso_activo %} aruma-pasos__paso--activo{% endif %}" data-paso="{{ clave }}">
+      <span class="aruma-pasos__icono">
+        {% if clave == "carrito" %}
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        {% elif clave == "datos" %}
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7" />
+          <path d="M5 20c1.2-3.8 4.2-5.8 7-5.8s5.8 2 7 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        {% elif clave == "envio" %}
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M14 10h4l3 3v3h-7v-6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="17.5" cy="18" r="1.6" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.7" />
+          <path d="M3 10.5h18" stroke="currentColor" stroke-width="1.7" />
+        </svg>
+        {% endif %}
+      </span>
+      <span class="aruma-pasos__etiqueta">{{ etiqueta }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="aruma-pasos__linea"><span class="aruma-pasos__linea-activa" style="width: {{ [((paso_activo - 1) / 3 * 100)|round|int, 100]|min }}%"></span></div>
+</nav>
