@@ -11,9 +11,9 @@ una:
 
 | Repositorio | Rol | Remoto |
 |---|---|---|
-| `Integrador-software-Sistema-ecommerce` | Backend: API JSON + MySQL. Única pieza que habla con la base de datos. | `git@github-personal:abelmendozaanthony/Integrador-software-Sistema-ecommerce.git` |
-| `nubia-web` | Este repo. Frontend público: catálogo y compra. | `git@github-personal:LYCavero/nubia-web.git` (privado) |
-| `nubia-admin` | Frontend admin: panel interno. | `git@github-personal:LYCavero/nubia-admin.git` (privado) |
+| `Integrador-software-Sistema-ecommerce` | Backend: API JSON + MySQL. Única pieza que habla con la base de datos. | `https://github.com/abelmendozaanthony/Integrador-software-Sistema-ecommerce.git` |
+| `nubia-web` | Este repo. Frontend público: catálogo y compra. | `https://github.com/LYCavero/nubia-web.git` (privado) |
+| `nubia-admin` | Frontend admin: panel interno. | `https://github.com/LYCavero/nubia-admin.git` (privado) |
 
 Orden de arranque (nada funciona sin la capa anterior):
 
@@ -86,7 +86,7 @@ próximamente") en vez de simular una acción que no existe. Ver
 ## Puesta en marcha
 
 Guía paso a paso completa (MySQL, backend, los tres `.env`) en
-`../docs/Guia de instalacion - Nubia.md`. Resumen para quien ya tiene el
+`../docs/Guia de instalacion - Nubia.html` (la misma guía viene dentro del ZIP `../docs/Nubia - Proyecto para instalar.zip`). Resumen para quien ya tiene el
 backend corriendo:
 
 ```powershell
